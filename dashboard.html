@@ -69,6 +69,12 @@ input,select,textarea{border-radius:4px}
 
 
 .customer-hero{background:linear-gradient(120deg,#14283c,#315b75);color:#fff;border-radius:8px;padding:22px;margin-bottom:14px}.customer-hero p{color:#d5e4ef}.service-card{border:1px solid #dce4eb;background:#fff;border-radius:7px;padding:16px}.service-card h3{margin-top:0}.portal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.portal-kpi{background:#fff;border:1px solid #dce4eb;border-left:4px solid #e6a23c;padding:14px;border-radius:5px}.portal-kpi small{display:block;color:#65758a}.portal-kpi b{display:block;font-size:22px;margin-top:6px;color:#18344d}
+.portal-upi-pay{margin-top:8px;padding:9px;background:#f2f8ff;border:1px solid #d8e8f8;border-radius:6px;min-width:190px}
+.portal-upi-pay small{display:block;color:#53677d;font-size:10px;margin:4px 0}
+.portal-upi-pay input{margin:5px 0;font-size:11px;padding:8px}
+.upi-pay-link{display:inline-block;background:#12845f;color:#fff;text-decoration:none;padding:8px 11px;border-radius:4px;font-size:11px;font-weight:750}
+.portal-upi-pay button{margin:2px 0 0;padding:8px 10px}
+
 @media(max-width:600px){.portal-kpis{grid-template-columns:1fr}}
 
 /* Professional customer profile presentation */
@@ -429,6 +435,8 @@ input,select,textarea{border-radius:4px}
   </section>
   <div class="portal-kpis"><div class="portal-kpi"><small>कुल खरीदारी</small><b id="portalSalesTotal">₹0</b></div><div class="portal-kpi"><small>बाकी बकाया</small><b id="portalDue">₹0</b></div><div class="portal-kpi"><small>उपलब्ध Loyalty Points</small><b id="portalPoints">0</b></div></div>
   <section class="card"><h3>🛍️ मेरी खरीदारी की History</h3><div class="tablewrap"><table class="accounting-table"><thead><tr><th>तारीख</th><th>Bill No.</th><th>विवरण</th><th>कुल राशि</th><th>जमा</th><th>बकाया</th><th>Points</th></tr></thead><tbody id="portalSalesRows"></tbody></table></div></section>
+  <section class="card"><h3>✅ Completed Orders</h3><p class="muted">जो Orders Admin ने Completed किए हैं और जिनका Payment Paid / Not Required है।</p><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Order No.</th><th>Service / Order</th><th>तारीख</th><th>राशि</th><th>Payment Status</th><th>Remark</th></tr></thead><tbody id="portalCompletedOrderRows"></tbody></table></div></section>
+  <section class="card"><h3>🧾 Purchase History / Payment बाकी</h3><p class="muted">Completed Orders जिनका Payment अभी Pending या Verification Pending है।</p><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Order No.</th><th>Service / Order</th><th>तारीख</th><th>राशि</th><th>Payment Status</th><th>Remark</th></tr></thead><tbody id="portalPurchaseHistoryRows"></tbody></table></div></section>
   <section class="card" id="portalServices"><div class="row" style="align-items:end"><div><h3>🧾 उपलब्ध Services और Vacancies</h3><p class="muted">Service चुनें, जानकारी भरें और Application जमा करें।</p></div><div><label for="portalServiceSearch">Service खोजें</label><input id="portalServiceSearch" type="search" placeholder="नाम या विवरण लिखें..."></div><div><label for="portalServiceCategory">Category</label><select id="portalServiceCategory"><option value="all">सभी</option><option value="service">केवल Services</option><option value="vacancy">केवल Vacancies</option></select></div></div><div id="portalServiceCount" class="muted"></div><div id="portalServiceCards" class="grid"></div></section>
   <section id="portalApplicationForm" class="card hidden"><h3 id="portalFormTitle">Service बुक करें</h3><p id="portalFormDescription" class="muted"></p><p><b>Service Fee: <span id="portalFormPrice">₹0</span></b></p><div id="portalDynamicFields" class="grid"></div><div class="row"><div><label>भुगतान का तरीका</label><select id="portalPaymentMethod"><option value="pay_at_shop">दुकान पर भुगतान</option><option value="upi_to_be_verified">UPI (Admin पुष्टि करेगा)</option><option value="already_paid">पहले भुगतान कर दिया</option></select></div><div><label>Payment Reference (यदि है)</label><input id="portalPaymentReference" maxlength="100" placeholder="UPI Transaction ID / Reference"></div></div><div><button id="submitPortalApplication" class="green">Service बुक / Application जमा करें</button><button id="cancelPortalApplication" class="secondary">Cancel</button></div><p id="portalFormMsg" class="muted"></p></section>
   <section class="card" id="portalMyApplications"><div class="row" style="align-items:end"><div><h3>📨 मेरी Applications</h3><p class="muted">यहाँ आवेदन की प्रगति और Admin का जवाब देखें।</p></div><div><label for="portalApplicationSearch">Application खोजें</label><input id="portalApplicationSearch" type="search" placeholder="Application No. या Service"></div><div><label for="portalApplicationStatus">Status Filter</label><select id="portalApplicationStatus"><option value="all">सभी Status</option><option>Pending</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select></div></div><div id="portalApplicationCount" class="muted"></div><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Application No.</th><th>Service / Vacancy</th><th>जमा तारीख</th><th>Status</th><th>Admin Remark</th></tr></thead><tbody id="portalApplicationRows"></tbody></table></div></section>
@@ -1255,8 +1263,8 @@ function renderServiceAdmin(){
  if(!$('serviceAdminRows'))return;
  $('serviceAdminRows').innerHTML=services.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.category==='vacancy'?'Vacancy':'Service'}</td><td>${esc(x.template||'general')}</td><td>${x.active===false?'Inactive':'Active'}</td><td><button class="secondary" data-service-toggle="${x.id}">${x.active===false?'Activate':'Deactivate'}</button></td></tr>`).join('')||'<tr><td colspan="5">अभी कोई Service नहीं है।</td></tr>';
  $('linkCustomerSelect').innerHTML='<option value="">Customer चुनें</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)} - ${esc(c.phone||'')}</option>`).join('');
- $('applicationAdminRows').innerHTML=serviceApplications.slice().sort((a,b)=>String(b.createdDate||'').localeCompare(String(a.createdDate||''))).map(a=>`<tr><td>${esc(a.applicationNo)}</td><td>${esc(a.customerName)}</td><td>${esc(a.serviceName)}</td><td>${esc(a.mobile||'-')}</td><td>${esc(a.createdDate||'-')}</td><td>${money(a.serviceFee||0)}<br>${esc(a.paymentStatus||'Payment Pending')}</td><td><button class="secondary" data-app-view="${a.id}">Details</button></td><td>${esc(a.status||'Pending')}</td><td><select id="appStatus_${a.id}"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select><input id="appRemark_${a.id}" placeholder="Remark" value="${esc(a.adminRemark||'')}"><button data-app-update="${a.id}">Update</button></td></tr>`).join('')||'<tr><td colspan="9">कोई आवेदन नहीं आया है।</td></tr>';
- serviceApplications.forEach(a=>{const el=$('appStatus_'+a.id);if(el)el.value=a.status||'Pending'});
+ $('applicationAdminRows').innerHTML=serviceApplications.slice().sort((a,b)=>String(b.createdDate||'').localeCompare(String(a.createdDate||''))).map(a=>`<tr><td>${esc(a.applicationNo)}</td><td>${esc(a.customerName)}</td><td>${esc(a.serviceName)}</td><td>${esc(a.mobile||'-')}</td><td>${esc(a.createdDate||'-')}</td><td>${money(a.serviceFee||0)}<br>${esc(a.paymentStatus||'Payment Pending')}</td><td><button class="secondary" data-app-view="${a.id}">Details</button></td><td>${esc(a.status||'Pending')}</td><td><select id="appStatus_${a.id}"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select><select id="appPayment_${a.id}" aria-label="Payment Status"><option>Payment Pending</option><option>Verification Pending</option><option>Paid</option><option>Not Required</option><option>Refunded</option></select><input id="appRemark_${a.id}" placeholder="Remark" value="${esc(a.adminRemark||'')}"><button data-app-update="${a.id}">Update</button></td></tr>`).join('')||'<tr><td colspan="9">कोई आवेदन नहीं आया है।</td></tr>';
+ serviceApplications.forEach(a=>{const el=$('appStatus_'+a.id);if(el)el.value=a.status||'Pending';const pay=$('appPayment_'+a.id);if(pay)pay.value=a.paymentStatus||'Payment Pending'});
 }
 $('addService').onclick=async()=>{
  const name=$('serviceName').value.trim(),category=$('serviceCategory').value,template=$('serviceTemplate').value,description=$('serviceDescription').value.trim(),price=Math.max(0,Number($('servicePrice').value||0));
@@ -1267,7 +1275,7 @@ $('addService').onclick=async()=>{
 document.addEventListener('click',async e=>{
  const toggle=e.target.closest('[data-service-toggle]');if(toggle){const x=services.find(s=>s.id===toggle.dataset.serviceToggle);if(x){try{await updateDoc(doc(db,'services',x.id),{active:x.active===false,updatedAt:serverTimestamp()});await load();say('Service status अपडेट हो गया।')}catch(err){say(err.message,true)}}}
  const view=e.target.closest('[data-app-view]');if(view){const a=serviceApplications.find(x=>x.id===view.dataset.appView);if(a){const details=Object.entries(a.formData||{}).map(([k,v])=>k+': '+v).join('\n');alert('Application: '+a.applicationNo+'\nCustomer: '+a.customerName+'\nService: '+a.serviceName+'\n\n'+details)}}
- const app=e.target.closest('[data-app-update]');if(app){const id=app.dataset.appUpdate;try{await updateDoc(doc(db,'serviceApplications',id),{status:$('appStatus_'+id).value,adminRemark:$('appRemark_'+id).value.trim(),updatedAt:serverTimestamp()});await load();say('Application status अपडेट हो गया।')}catch(err){say('Application अपडेट नहीं हुआ: '+err.message,true)}}
+ const app=e.target.closest('[data-app-update]');if(app){const id=app.dataset.appUpdate;try{await updateDoc(doc(db,'serviceApplications',id),{status:$('appStatus_'+id).value,paymentStatus:$('appPayment_'+id).value,adminRemark:$('appRemark_'+id).value.trim(),updatedAt:serverTimestamp()});await load();say('Order और Payment Status अपडेट हो गया।')}catch(err){say('Application अपडेट नहीं हुआ: '+err.message,true)}}
 });
 $('saveCustomerLink').onclick=async()=>{const id=$('linkCustomerSelect').value,uid=$('linkCustomerUid').value.trim();if(!id||!uid){say('Customer और Firebase Login UID दोनों भरें।',true);return}try{await updateDoc(doc(db,'customers',id),{authUid:uid,portalLinkedAt:serverTimestamp()});$('linkCustomerUid').value='';await load();say('Customer Account सफलतापूर्वक Link हो गया।')}catch(e){say('Link नहीं हुआ: '+e.message,true)}};
 function renderPortalServiceCards(){
@@ -1276,16 +1284,50 @@ function renderPortalServiceCards(){
  $('portalServiceCount').textContent=`${filtered.length} में से ${portalServiceCache.length} उपलब्ध Service/Vacancy`;
  $('portalServiceCards').innerHTML=filtered.map(x=>`<div class="service-card"><h3>${esc(x.name)}</h3><p class="muted">${esc(x.description||'विवरण उपलब्ध नहीं है।')}</p><span class="pill">${x.category==='vacancy'?'Vacancy':'Service'}</span><p><b>Fee: ${money(x.price||0)}</b></p><p><button data-portal-service="${x.id}">${x.category==='vacancy'?'Apply करें':'सेवा लें / बुक करें'}</button></p></div>`).join('')||'<p class="muted">इस खोज या Category में कोई Service नहीं मिली। Filter बदलकर देखें।</p>';
 }
+const MERCHANT_UPI_ID='rb97720556849@ybl';
+function portalUpiPaymentAction(a){
+ const paymentStatus=a.paymentStatus||'Payment Pending';
+ if(paymentStatus!=='Payment Pending') return '';
+ const amount=Math.max(0,Number(a.serviceFee||0));
+ if(!amount) return '';
+ const note=`Technical Library ${a.applicationNo||'Order'}`;
+ const upiUrl='upi://pay?'+new URLSearchParams({pa:MERCHANT_UPI_ID,pn:'Technical Library',am:amount.toFixed(2),cu:'INR',tn:note}).toString();
+ return `<div class="portal-upi-pay"><a class="upi-pay-link" href="${esc(upiUrl)}">💳 Pay Online (UPI)</a><small>UPI ID: ${MERCHANT_UPI_ID}</small><input type="text" maxlength="100" placeholder="भुगतान के बाद UTR / Transaction ID लिखें" id="upiRef_${esc(a.id)}"><button class="green" data-submit-upi-utr="${esc(a.id)}">UTR जमा करें</button></div>`;
+}
 function renderPortalApplications(){
  const q=($('portalApplicationSearch')?.value||'').trim().toLowerCase(),status=$('portalApplicationStatus')?.value||'all';
  const filtered=portalAppsCache.filter(a=>(status==='all'||(a.status||'Pending')===status)&&(!q||String(a.applicationNo||'').toLowerCase().includes(q)||String(a.serviceName||'').toLowerCase().includes(q)));
  $('portalApplicationCount').textContent=`${filtered.length} आवेदन दिख रहे हैं (कुल ${portalAppsCache.length})`;
- $('portalApplicationRows').innerHTML=filtered.map(a=>`<tr><td><b>${esc(a.applicationNo||'-')}</b></td><td>${esc(a.serviceName)}<br><small>Fee: ${money(a.serviceFee||0)} · Payment: ${esc(a.paymentStatus||'Payment Pending')}</small></td><td>${esc(a.createdDate||'-')}</td><td><span class="pill">${esc(a.status||'Pending')}</span></td><td>${esc(a.adminRemark||'अभी कोई Remark नहीं')}</td></tr>`).join('')||'<tr><td colspan="5">इस Filter में कोई Application नहीं मिली।</td></tr>';
+ $('portalApplicationRows').innerHTML=filtered.map(a=>`<tr><td><b>${esc(a.applicationNo||'-')}</b></td><td>${esc(a.serviceName)}<br><small>Fee: ${money(a.serviceFee||0)} · Payment: ${esc(a.paymentStatus||'Payment Pending')}</small>${portalUpiPaymentAction(a)}</td><td>${esc(a.createdDate||'-')}</td><td><span class="pill">${esc(a.status||'Pending')}</span></td><td>${esc(a.adminRemark||'अभी कोई Remark नहीं')}</td></tr>`).join('')||'<tr><td colspan="5">इस Filter में कोई Application नहीं मिली।</td></tr>';
+ const completed=portalAppsCache.filter(a=>(a.status||'Pending')==='Completed'&&['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending'));
+ const unpaidCompleted=portalAppsCache.filter(a=>(a.status||'Pending')==='Completed'&&!['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending'));
+ const orderRow=a=>`<tr><td><b>${esc(a.applicationNo||'-')}</b></td><td>${esc(a.serviceName||'-')}</td><td>${esc(a.createdDate||'-')}</td><td>${money(a.serviceFee||0)}</td><td>${esc(a.paymentStatus||'Payment Pending')} ${portalUpiPaymentAction(a)}</td><td>${esc(a.adminRemark||'-')}</td></tr>`;
+ $('portalCompletedOrderRows').innerHTML=completed.map(orderRow).join('')||'<tr><td colspan="6">अभी कोई Paid Completed Order नहीं है।</td></tr>';
+ $('portalPurchaseHistoryRows').innerHTML=unpaidCompleted.map(orderRow).join('')||'<tr><td colspan="6">Payment Pending वाला Completed Order नहीं है।</td></tr>';
 }
 $('portalServiceSearch').addEventListener('input',renderPortalServiceCards);
 $('portalServiceCategory').addEventListener('change',renderPortalServiceCards);
 $('portalApplicationSearch').addEventListener('input',renderPortalApplications);
 $('portalApplicationStatus').addEventListener('change',renderPortalApplications);
+document.addEventListener('click',async e=>{
+ const submit=e.target.closest('[data-submit-upi-utr]');
+ if(!submit)return;
+ const id=submit.dataset.submitUpiUtr;
+ const input=$('upiRef_'+id);
+ const reference=(input?.value||'').trim();
+ if(!reference){alert('कृपया UPI Transaction ID / UTR भरें।');input?.focus();return;}
+ const app=portalAppsCache.find(x=>x.id===id);
+ if(!app||app.customerUid!==currentCustomerUid){alert('यह Order आपके Customer Account से जुड़ा नहीं मिला।');return;}
+ if((app.paymentStatus||'Payment Pending')!=='Payment Pending'){alert('इस Order का Payment Status बदल चुका है। कृपया Portal Refresh करें।');return;}
+ submit.disabled=true;submit.textContent='जमा हो रहा है...';
+ try{
+  await updateDoc(doc(db,'serviceApplications',id),{paymentMethod:'upi_to_be_verified',paymentReference:reference,paymentStatus:'Verification Pending',paymentSubmittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  const idx=portalAppsCache.findIndex(x=>x.id===id);
+  if(idx>=0)portalAppsCache[idx]={...portalAppsCache[idx],paymentMethod:'upi_to_be_verified',paymentReference:reference,paymentStatus:'Verification Pending'};
+  renderPortalApplications();
+  alert('UTR जमा हो गया। Admin भुगतान की जाँच करके Paid Status अपडेट करेगा।');
+ }catch(err){alert('UTR जमा नहीं हुआ: '+err.message);submit.disabled=false;submit.textContent='UTR जमा करें';}
+});
 $('refreshCustomerPortal').addEventListener('click',async()=>{const b=$('refreshCustomerPortal');b.disabled=true;b.textContent='↻ Loading...';try{await openCustomerPortal(currentCustomerUid,currentCustomerProfile)}finally{b.disabled=false;b.textContent='↻ जानकारी Refresh करें'}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-portal-scroll]');if(b){$(b.dataset.portalScroll)?.scrollIntoView({behavior:'smooth',block:'start'})}});
 
