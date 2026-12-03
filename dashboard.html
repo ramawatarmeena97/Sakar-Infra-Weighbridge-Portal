@@ -1,1488 +1,533 @@
-<!doctype html>
-<html lang="hi">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical Library | Accounting ERP & User Approval</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sakar Infra Weighbridge Portal - Dashboard</title>
+
 <style>
-:root{--navy:#101b35;--blue:#315efb;--ink:#17233d;--muted:#73809a;--line:#e7ecf4;--canvas:#f4f7fc;--green:#15966b;--red:#d94b59}
-*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
-header{background:linear-gradient(115deg,#101b35,#1b3158);color:#fff;padding:17px 4%;min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}.brand-mark{height:44px;width:44px;border-radius:13px;background:#4776ff;display:grid;place-items:center;font-weight:900}
-.brand small{display:block;color:#b8c6e2;margin-top:4px;font-size:11px}
-main{max-width:1440px;margin:24px auto;padding:0 20px}.hidden{display:none!important}
-.card,.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #1a2d4d08}
-.login{max-width:430px;margin:7vh auto;padding:28px}.login h2{margin-top:0}
-label{display:block;margin:10px 0 6px;font-size:12px;font-weight:750;color:#53627d}
-input,select{width:100%;padding:11px 12px;border:1px solid #dce3ef;border-radius:9px;background:#fbfcff;color:#1d2b45;font-size:14px}
-input:focus,select:focus{outline:none;border-color:#6b8bff;box-shadow:0 0 0 3px #315efb16}
-button{border:0;border-radius:9px;padding:10px 14px;margin:4px;background:var(--blue);color:white;font-size:12px;font-weight:700;cursor:pointer}
-button.secondary{background:#edf1f8;color:#41516e}button.green{background:#12845f}button.red{background:#c94251}
-.row{display:flex;gap:11px;align-items:end;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{margin:0;color:#697791;font-size:12px;font-weight:650}.stat b{display:block;font-size:24px;color:#172746;margin-top:9px}
-.erp-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
-.erp-sidebar{background:linear-gradient(180deg,#14213d,#192b4d);border-radius:15px;padding:15px 11px;color:white;position:sticky;top:12px}
-.sidebar-label,.sidebar-summary-title{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#91a2c2;padding:7px 10px 12px}
-.tabs{display:flex;flex-direction:column;gap:5px}.tabs button{width:100%;margin:0;text-align:left;background:transparent;color:#c4cee1;box-shadow:none;padding:12px}
-.tabs button.active{background:#315efb;color:white}.tabs button span{display:inline-block;width:23px}
-.sidebar-summary{margin-top:15px;border-top:1px solid #ffffff20;padding-top:10px}.summary-link{display:flex;justify-content:space-between;gap:8px;width:100%;margin:3px 0;background:#ffffff0b;color:#dce6ff;text-align:left;box-shadow:none;font-size:11px}.summary-link b{color:white}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:680px}td,th{text-align:left;padding:11px 12px;border-bottom:1px solid #edf0f6;font-size:12px}th{background:#f6f8fc;color:#687793;font-size:10px;text-transform:uppercase;letter-spacing:.5px}tr:last-child td{border-bottom:0}
-.pill{display:inline-block;background:#e5f8f0;color:#11815c;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}.pending{background:#fff0e8;color:#c45b31}
-.muted{color:#8490a6;font-size:11px;line-height:1.6}.hint{background:#eff5ff;color:#3156a8;border:1px solid #dce8ff;border-radius:10px;padding:12px;font-size:12px}
-#msg{padding:8px 2px;font-weight:650;font-size:13px}.balance-positive{color:#15803d}.balance-negative{color:#b91c1c}
-.popup-overlay{position:fixed;inset:0;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999}.popup-box{background:white;width:100%;max-width:420px;border-radius:16px;padding:24px;text-align:center}.popup-box h3{color:#991b1b}.popup-box p{line-height:1.6;color:#475569}
-video{width:100%;max-width:420px;border-radius:10px;background:#111}.app-footer{text-align:right;color:#9aa5b8;font-size:10px;letter-spacing:1px;margin:18px 3px 28px}
-@media(max-width:850px){.erp-layout{grid-template-columns:190px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){main{padding:0 10px}.erp-layout{display:block}.erp-sidebar{position:static;margin-bottom:12px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{font-size:11px;padding:9px}.sidebar-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-summary-title{grid-column:1/-1}.summary-link{font-size:10px;padding:8px 6px}.row>div{min-width:100%}.grid{gap:8px}.stat{padding:13px}.stat b{font-size:19px}.app-footer{text-align:center}}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Segoe UI;
+}
 
-/* Tally-inspired accounting workspace (original styling, no GST) */
-:root{--navy:#17253d;--blue:#176b87;--ink:#172033;--muted:#64748b;--canvas:#edf2f6;--line:#d9e1e8;--green:#16845b;--red:#c74646}
-header{background:#14283c;border-bottom:4px solid #e6a23c}
-.brand-mark{background:#e6a23c;color:#14283c}
-.erp-layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:0;background:#fff;border:1px solid #d5dee7;border-radius:8px;overflow:hidden;box-shadow:0 8px 28px #10243a12}
-.erp-sidebar{background:#1c3047;color:#eaf1f7;padding:15px 12px;min-height:calc(100vh - 130px)}
-.sidebar-label{color:#e6b45d;font-weight:800;letter-spacing:1.4px;font-size:11px;padding:8px 12px}
-.tabs{display:flex;flex-direction:column;gap:4px}
-.tabs button{width:100%;text-align:left;background:transparent;color:#dce7f0;border:1px solid transparent;border-radius:5px;padding:11px 12px;font-weight:600}
-.tabs button:hover,.tabs button.active{background:#29445f;border-color:#49647e;color:#fff}
-.tabs button.active{box-shadow:inset 3px 0 #e6a23c}
-.sidebar-summary{border-top:1px solid #40546a;margin-top:16px;padding-top:12px}
-.sidebar-summary-title{font-size:10px;letter-spacing:1.2px;color:#e6b45d;padding:6px 10px}
-.summary-link{background:transparent!important;color:#dce7f0!important;border:0!important;display:flex;justify-content:space-between;width:100%;padding:7px 9px!important;font-size:11px}
-.summary-link b{color:#fff}
-.erp-content{padding:18px;background:#f4f7fa;min-width:0}
-.erp-content .card{border:1px solid #dce4eb;border-radius:6px;box-shadow:0 2px 7px #152c4208}
-.erp-content h3{color:#1b3a54;border-bottom:1px solid #e7edf2;padding-bottom:9px}
-button{border-radius:4px}
-input,select,textarea{border-radius:4px}
-.accounting-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.accounting-kpi{background:#fff;border:1px solid #dce4eb;border-left:4px solid #e6a23c;padding:15px;border-radius:5px}
-.accounting-kpi small{color:#65758a;display:block;margin-bottom:7px}
-.accounting-kpi b{font-size:21px;color:#18344d}
-.accounting-table{width:100%;border-collapse:collapse}
-.accounting-table th{background:#e9eff4;color:#29445b;text-align:left;padding:10px}
-.accounting-table td{padding:9px;border-bottom:1px solid #e8edf1}
-@media(max-width:900px){.erp-layout{grid-template-columns:1fr}.erp-sidebar{min-height:0}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-summary{display:none}.accounting-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.tabs{grid-template-columns:1fr}.accounting-kpis{grid-template-columns:1fr}}
-.tally-topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#e7edf2;border:1px solid #d3dde5;color:#29445b;padding:9px 12px;margin-bottom:14px;font-size:10px;letter-spacing:.3px}
-@media print{header,.erp-sidebar,.tally-topbar,button,.app-footer{display:none!important}.erp-layout{display:block;border:0}.erp-content{padding:0;background:#fff}.section.hidden{display:none!important}.section:not(.hidden){display:block!important}.card{box-shadow:none;border:0!important}.tablewrap{overflow:visible}table{min-width:0}td,th{font-size:9px;padding:6px}}
+body {
+    min-height:100vh;
+    background:linear-gradient(135deg,#007bff,#00ffa6);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:30px;
+    color:#222;
+}
 
+.wrapper {
+    max-width:1100px;
+    width:100%;
+}
 
-.customer-hero{background:linear-gradient(120deg,#14283c,#315b75);color:#fff;border-radius:8px;padding:22px;margin-bottom:14px}.customer-hero p{color:#d5e4ef}.service-card{border:1px solid #dce4eb;background:#fff;border-radius:7px;padding:16px}.service-card h3{margin-top:0}.portal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.portal-kpi{background:#fff;border:1px solid #dce4eb;border-left:4px solid #e6a23c;padding:14px;border-radius:5px}.portal-kpi small{display:block;color:#65758a}.portal-kpi b{display:block;font-size:22px;margin-top:6px;color:#18344d}
-.portal-upi-pay{margin-top:8px;padding:9px;background:#f2f8ff;border:1px solid #d8e8f8;border-radius:6px;min-width:190px}
-.portal-upi-pay small{display:block;color:#53677d;font-size:10px;margin:4px 0}
-.portal-upi-pay input{margin:5px 0;font-size:11px;padding:8px}
-.upi-pay-link{display:inline-block;background:#12845f;color:#fff;text-decoration:none;padding:8px 11px;border-radius:4px;font-size:11px;font-weight:750}
-.portal-upi-pay button{margin:2px 0 0;padding:8px 10px}
+.header {
+    text-align:center;
+    margin-bottom:20px;
+    color:white;
+    position:relative;
+}
 
-@media(max-width:600px){.portal-kpis{grid-template-columns:1fr}}
+.logout-btn {
+    position:absolute;
+    top:0;
+    right:0;
+    padding:8px 15px;
+    background:#e74c3c;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
 
-/* Professional customer profile presentation */
-.profile-card{padding:22px}.profile-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.profile-heading h3{margin:0 0 4px}.profile-heading .muted{margin:0}.profile-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-top:12px}.profile-detail{padding:13px 4px;border-bottom:1px solid #e8edf2;min-width:0}.profile-detail span{display:block;color:#687b8e;font-size:11px;margin-bottom:6px}.profile-detail b{display:block;color:#213b50;font-size:14px;font-weight:650;overflow-wrap:anywhere}.profile-editor{margin-top:16px;padding:16px;background:#f7f9fb;border:1px solid #e0e7ed;border-radius:6px}.profile-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.profile-actions button{margin:0;min-width:130px}.profile-card #portalProfileMsg{margin:10px 0 0}.profile-card #portalProfileMsg:empty{display:none}
-@media(max-width:560px){.profile-summary,.profile-form-grid{grid-template-columns:1fr}.profile-card{padding:15px}.profile-actions button{flex:1}}
+.card {
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    margin-bottom:25px;
+}
 
+button {
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    margin:5px;
+    transition:0.2s;
+}
+
+button:hover {
+    opacity:0.85;
+    transform:translateY(-2px);
+}
+
+.blue {background:#007bff;color:white;}
+.red {background:#ff3b3b;color:white;}
+.green {background:#00c853;color:white;}
+.gray {background:#444;color:white;}
+.purple {background:#7138d8;color:white;}
+
+.slip-panel {
+    text-align:center;
+}
+
+.slip-panel button {
+    min-width:240px;
+    padding:16px 25px;
+    font-size:17px;
+    font-weight:bold;
+}
+
+/* CAMERA PANEL */
+
+.camera-panel {
+    text-align:center;
+}
+
+.camera-buttons {
+    margin:20px 0;
+}
+
+.camera-buttons button {
+    min-width:180px;
+    font-weight:bold;
+}
+
+.camera-buttons button.active {
+    background:#00c853;
+    color:white;
+    border:3px solid white;
+}
+
+.camera-frame {
+    width:100%;
+    height:500px;
+    border:3px solid white;
+    border-radius:12px;
+    background:#111;
+    overflow:hidden;
+}
+
+.camera-frame iframe {
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+.camera-status {
+    color:white;
+    margin:12px 0;
+    font-weight:bold;
+}
+
+/* VOLUME CONTROL */
+
+.volume-panel {
+    margin-top:22px;
+    padding:18px;
+    background:rgba(0,0,0,0.15);
+    border-radius:12px;
+    color:white;
+}
+
+.volume-heading {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.volume-slider {
+    width:100%;
+    max-width:500px;
+    cursor:pointer;
+    accent-color:#00ff80;
+}
+
+.volume-value {
+    font-size:20px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.footer {
+    text-align:center;
+    color:white;
+    margin-top:15px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding:12px;
+    }
+
+    .header h1 {
+        font-size:22px;
+        padding-top:40px;
+    }
+
+    button {
+        width:100%;
+        margin:6px 0;
+    }
+
+    .logout-btn {
+        width:auto;
+    }
+
+    .camera-frame {
+        height:300px;
+    }
+
+    .camera-buttons button {
+        width:100%;
+    }
+}
 </style>
-
-<style id="simple-ui-refresh">
-:root{
-  --navy:#18324b;--blue:#176b87;--ink:#203247;--muted:#718096;
-  --canvas:#f3f6f9;--line:#e1e8ef;--green:#16845b;--red:#c74646;
-}
-body{background:#f3f6f9;color:#203247;font-family:Inter,"Segoe UI",Arial,sans-serif}
-header{padding:12px 3%;min-height:66px;background:#18324b;border-bottom:3px solid #e6a23c}
-.brand-mark{height:40px;width:40px;border-radius:10px}
-main{max-width:1500px;margin:16px auto;padding:0 14px}
-.erp-layout{grid-template-columns:218px minmax(0,1fr);gap:12px;background:transparent;border:0;box-shadow:none;overflow:visible}
-.erp-sidebar{position:sticky;top:10px;min-height:0;height:calc(100vh - 90px);overflow-y:auto;border-radius:12px;padding:12px;background:#1c3047}
-.erp-sidebar .sidebar-label{padding:8px 10px 10px;color:#f1c56f}
-.tabs{gap:5px}
-.tabs>button{font-size:13px;padding:10px 11px;border-radius:7px}
-.tabs>button.active,.tabs>button:hover{background:#2d4a65;border-color:#45647f;box-shadow:inset 3px 0 #e6a23c}
-.nav-group{margin-top:7px;border:1px solid #40566c;border-radius:8px;overflow:hidden}
-.nav-group summary{cursor:pointer;list-style:none;padding:11px 10px;color:#f0d49a;font-size:12px;font-weight:750}
-.nav-group summary::-webkit-details-marker{display:none}
-.nav-group summary:after{content:"＋";float:right;color:#d8e3ed}
-.nav-group[open] summary:after{content:"−"}
-.nav-submenu{padding:3px 6px 7px;background:#172a40}
-.nav-submenu button{display:block;width:100%;margin:2px 0;padding:8px 9px;text-align:left;background:transparent;color:#dce7f0;font-size:12px;border-radius:6px}
-.nav-submenu button:hover,.nav-submenu button.active{background:#31516e;color:#fff}
-.erp-content{padding:12px;background:transparent}
-.card,.erp-content .card{border:1px solid #e0e7ee;border-radius:10px;box-shadow:0 3px 12px #18324b08;padding:16px;margin-bottom:12px}
-.erp-content h2{font-size:22px}
-.erp-content h3{font-size:16px;color:#203d55;border-bottom:1px solid #edf1f5;padding-bottom:8px}
-.tally-topbar{border-radius:8px;background:#eaf0f5;font-size:11px;padding:9px 12px}
-.accounting-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.accounting-kpi{border:1px solid #e0e7ee;border-left:3px solid #e6a23c;border-radius:8px;padding:13px}
-.accounting-kpi b{font-size:20px}
-.grid{gap:9px}
-.grid button{min-height:42px}
-button{font-size:13px;padding:10px 13px;border-radius:7px}
-button.secondary{background:#edf2f6;color:#38516a}
-input,select,textarea{border:1px solid #d9e2ea;border-radius:7px;padding:10px 11px;background:#fff;font-size:14px}
-label{font-size:12px;color:#52677b}
-.tablewrap{border-radius:8px}
-th{background:#edf2f6}
-#msg{position:sticky;top:0;z-index:20;background:#f3f6f9}
-.login{border-radius:14px;box-shadow:0 10px 30px #18324b12}
-@media(max-width:900px){
- .erp-layout{grid-template-columns:1fr}
- .erp-sidebar{position:static;height:auto;max-height:none}
- .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .nav-group{grid-column:1/-1}
- .sidebar-summary{display:none!important}
-}
-@media(max-width:560px){
- main{padding:0 8px;margin:10px auto}
- .erp-sidebar{padding:9px}
- .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tabs>button{font-size:11px;padding:9px 7px}
- .erp-content{padding:5px}
- .card,.erp-content .card{padding:12px}
- .accounting-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
- .accounting-kpi b{font-size:17px}
- .row>div{min-width:100%}
- .tally-topbar span:last-child{display:none}
-}
-</style>
-
 </head>
+
 <body>
-<header>
-  <div class="brand"><div class="brand-mark">TL</div><div><b>Technical Library</b><small>ERP Management Suite • Library & Retail</small></div></div>
-  <div id="userBar" class="hidden"><span id="who"></span><button class="secondary" id="logout">Logout</button></div>
-</header>
 
-<section id="login" class="card login">
-  <h2>Technical Library Login</h2>
-  <label>Email</label><input id="email" type="email" autocomplete="username">
-  <label>Password</label><input id="password" type="password" autocomplete="current-password">
-  <button id="loginBtn">Login</button><button id="googleBtn" class="secondary">Google से Login</button>
-  <p id="loginMsg" class="muted"></p>
-  <button id="showRegister" class="secondary">Staff User Register करें</button><button id="showCustomerRegister" class="green">Customer Account बनाएँ</button>
-  <p class="muted">नया User Register कर सकता है। Login की अनुमति Admin Approval के बाद मिलेगी।</p>
-</section>
+<div class="wrapper">
 
-<section id="register" class="card login hidden">
-  <h2>नया User Registration</h2>
-  <label>पूरा नाम</label><input id="regName" autocomplete="name" maxlength="80">
-  <label>मोबाइल नंबर</label><input id="regPhone" type="tel" autocomplete="tel" maxlength="15">
-  <label>Email</label><input id="regEmail" type="email" autocomplete="email">
-  <label>Password (कम से कम 6 अक्षर)</label><input id="regPassword" type="password" autocomplete="new-password" minlength="6">
-  <button id="registerBtn" class="green">Registration भेजें</button>
-  <button id="backToLogin" class="secondary">Login पर वापस जाएँ</button>
-  <p id="regMsg" class="muted"></p>
-</section>
+<div class="header">
+    <h1>🚚 Sakar Infra Weighbridge Portal 🚧</h1>
+    <p>Dashboard</p>
 
-<section id="customerRegister" class="card login hidden">
-  <h2>या ग्राहक अकाउंट बनाएँ</h2>
-  <p class="muted">अपना Customer Portal बनाने के लिए सही जानकारी भरें।</p>
-  <label>ग्राहक का पूरा नाम</label><input id="custRegName" maxlength="80" autocomplete="name" required>
-  <label>मोबाइल नंबर</label><input id="custRegPhone" type="tel" maxlength="15" autocomplete="tel" required>
-  <label>ईमेल</label><input id="custRegEmail" type="email" autocomplete="email" required>
-  <label>नया पासवर्ड (कम से कम 6 अक्षर)</label><input id="custRegPassword" type="password" minlength="6" autocomplete="new-password" required>
-  <label>पासवर्ड दोबारा डालें</label><input id="custRegPasswordConfirm" type="password" minlength="6" autocomplete="new-password" required>
-  <button id="customerRegisterBtn" class="green">अकाउंट बनाएँ</button>
-  <button id="customerBackLogin" class="secondary">Login पर वापस जाएँ</button>
-  <p id="custRegMsg" class="muted"></p>
-</section>
-
-<section id="pendingScreen" class="card login hidden">
-  <h2>Approval Pending</h2>
-  <p id="pendingMessage">आपका Registration Admin के पास भेज दिया गया है। Approval मिलने के बाद Login कर सकेंगे।</p>
-  <button id="pendingLogout" class="secondary">Logout</button>
-</section>
-
-<main id="app" class="hidden">
-<div id="msg"></div>
-<div class="erp-layout">
-<aside class="erp-sidebar">
-  <div class="sidebar-label">मुख्य मेन्यू</div>
-  <div class="tabs">
-    <button data-target="accounting" class="active"><span>⌂</span> डैशबोर्ड</button>
-    <button data-target="library"><span>▦</span> लाइब्रेरी फीस</button>
-    <button data-target="shopSales"><span>↗</span> दुकान बिक्री</button>
-    <button data-target="stock"><span>▤</span> स्टॉक / सामान</button>
-    <button data-target="customers"><span>♙</span> ग्राहक खाते</button>
-
-    <details class="nav-group">
-      <summary>📒 हिसाब-किताब के अन्य विकल्प</summary>
-      <div class="nav-submenu">
-        <button data-target="shopPurchases">खरीद दर्ज करें</button>
-        <button data-target="cashbook">कैश बुक</button>
-        <button data-target="bankbook">बैंक बुक</button>
-        <button data-target="creditbook">उधार बही</button>
-        <button data-target="daybook">रोज का हिसाब</button>
-        <button data-target="reports">रिपोर्ट और बैलेंस</button>
-      </div>
-    </details>
-
-    <details class="nav-group">
-      <summary>⚙️ Advanced Accounting</summary>
-      <div class="nav-submenu">
-        <button data-target="voucherEntry">Voucher Entry</button>
-        <button data-target="ledgerMasters">Ledger बनाएं</button>
-        <button data-target="ledgerbook">Ledger Summary</button>
-        <button data-target="trialBalance">Trial Balance / P&L / BS</button>
-        <button data-target="loyalty">Loyalty Points</button>
-      </div>
-    </details>
-
-    <details class="nav-group">
-      <summary>🧾 Services और Admin</summary>
-      <div class="nav-submenu">
-        <button data-target="serviceAdmin">Services / Vacancy</button>
-        <button data-target="applicationAdmin">Customer Applications</button>
-        <button data-target="customerLinkAdmin">Customer Account Linking</button>
-        <button data-target="userApproval" id="userApprovalNav">User Approval</button>
-      </div>
-    </details>
-  </div>
-  <div class="sidebar-summary hidden">
-    <div class="sidebar-summary-title">LIVE SUMMARY</div>
-    <button class="summary-link" data-target="library"><span>कुल विद्यार्थी</span><b id="total">0 / 10</b></button>
-    <button class="summary-link" data-target="library"><span>इस माह फीस जमा</span><b id="feeAmount">₹0</b></button>
-    <button class="summary-link" data-target="library"><span>फीस Pending</span><b id="feePending">0</b></button>
-    <button class="summary-link" data-target="shopSales"><span>इस माह दुकान बिक्री</span><b id="salesAmount">₹0</b></button>
-    <button class="summary-link" data-target="shopSales"><span>बिक्री की संख्या</span><b id="salesCount">0</b></button>
-    <button class="summary-link" data-target="shopPurchases"><span>इस माह दुकान खरीद</span><b id="purchaseAmount">₹0</b></button>
-    <button class="summary-link" data-target="shopPurchases"><span>खरीद की संख्या</span><b id="purchaseCount">0</b></button>
-    <button class="summary-link" data-target="reports"><span>बिक्री − खरीद</span><b id="shopDifference">₹0</b></button>
-  </div>
-</aside>
-
-<div class="erp-content">
-<div class="tally-topbar"><span><b>GATEWAY OF TECHNICAL LIBRARY</b></span><span id="todayStamp"></span><span>F1: Help&nbsp; | &nbsp;F2: Date&nbsp; | &nbsp;F4: Contra&nbsp; | &nbsp;F5: Payment&nbsp; | &nbsp;F6: Receipt</span></div>
-<section id="accounting" class="section">
-  <div class="card"><h2 style="margin-top:0;color:#18344d">Technical Library — Accounting Dashboard</h2><p class="muted">Accounting Workspace • Cash, Bank, Sales, Purchase, Party Ledgers और Inventory</p>
-    <div class="accounting-kpis">
-      <div class="accounting-kpi"><small>Cash in Hand</small><b id="accCash">₹0</b></div>
-      <div class="accounting-kpi"><small>Bank Balance</small><b id="accBank">₹0</b></div>
-      <div class="accounting-kpi"><small>इस माह Sales</small><b id="accSales">₹0</b></div>
-      <div class="accounting-kpi"><small>इस माह Purchase</small><b id="accPurchase">₹0</b></div>
-    </div>
-  </div>
-  <div class="card"><h3>Accounting Modules</h3><div class="grid">
-    <button data-target="shopSales">➕ नई बिक्री</button>
-    <button data-target="shopPurchases">📦 नई खरीद</button>
-    <button data-target="library">👥 फीस जमा करें</button>
-    <button data-target="customers">👤 ग्राहक खाता</button>
-    <button data-target="stock">📋 स्टॉक देखें</button>
-    <button data-target="reports">📊 पूरी रिपोर्ट</button>
-  </div></div>
-  <div class="card"><h3>Accounting Notes</h3><p class="muted">हर बिक्री, खरीद, फीस रसीद और ग्राहक भुगतान अपने संबंधित रजिस्टर में दर्ज करें। Cash और Bank के balances मौजूदा payment records से निकाले जाते हैं। पुराने records को बदलने से पहले backup रखें।</p></div>
-</section>
-<section id="serviceAdmin" class="section hidden">
-  <div class="card"><h3>🧾 Service / Vacancy Management</h3><p>ग्राहकों द्वारा भेजे गए आवेदन देखने के लिए नीचे बटन दबाएँ।</p><button type="button" class="green" data-target="applicationAdmin">📨 Customer Applications देखें</button></div>
-  <div class="card"><h3>🧾 नई Service / Vacancy जोड़ें</h3><div class="row">
-    <div><label>Service / Vacancy का नाम</label><input id="serviceName" placeholder="जैसे Aadhaar Update / भर्ती आवेदन"></div>
-    <div><label>Category</label><select id="serviceCategory"><option value="service">Service</option><option value="vacancy">Vacancy / भर्ती</option></select></div>
-    <div><label>Form Template</label><select id="serviceTemplate"><option value="general">General Service</option><option value="aadhaar">Aadhaar Related</option><option value="mobile">Mobile / Phone Service</option><option value="vacancy">Vacancy Application</option></select></div>
-    <div><label>Service Fee (₹)</label><input id="servicePrice" type="number" min="0" step="1" value="0" placeholder="जैसे 100"></div>
-  </div><label>विवरण / पात्रता / जरूरी निर्देश</label><input id="serviceDescription" maxlength="500" placeholder="जरूरी दस्तावेज, योग्यता, अंतिम तारीख आदि">
-  <button id="addService" class="green">Service प्रकाशित करें</button><p class="muted">ग्राहक Login के बाद सेवा चुनकर फॉर्म जमा/बुक कर सकेंगे। Fee ₹0 हो तो निःशुल्क; Vacancy की अंतिम तारीख विवरण में लिखें। यह फीचर अभी online payment gateway नहीं लेता—भुगतान Admin द्वारा verify होगा।</p></div>
-  <div class="card"><h3>Published Services / Vacancies</h3><div class="tablewrap"><table class="accounting-table"><thead><tr><th>नाम</th><th>प्रकार</th><th>Form</th><th>स्थिति</th><th>कार्य</th></tr></thead><tbody id="serviceAdminRows"></tbody></table></div></div>
-</section>
-<section id="applicationAdmin" class="section hidden">
-  <div class="card"><h3>💰 Customer Orders — बकाया और Payment Verification</h3>
-    <div class="portal-kpis"><div class="portal-kpi"><small>Payment Pending Orders</small><b id="adminPendingOrderCount">0</b></div><div class="portal-kpi"><small>Verification Pending Orders</small><b id="adminVerifyOrderCount">0</b></div><div class="portal-kpi"><small>कुल उधार / बकाया</small><b id="adminOrderDueTotal">₹0</b></div></div>
-    <p class="muted">जब तक Admin भुगतान को Paid नहीं करता, Order की पूरी राशि उधार में रहेगी। UTR जमा होने से उधार कम नहीं होगा।</p>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>Order No.</th><th>ग्राहक</th><th>Service / Order</th><th>तारीख</th><th>पूरी राशि / उधार</th><th>Payment Status</th><th>UTR / Reference</th></tr></thead><tbody id="adminOutstandingOrderRows"></tbody></table></div>
-  </div>
-  <div class="card"><h3>📨 सभी Customer Service / Vacancy Applications</h3><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Application No.</th><th>Customer</th><th>Service</th><th>Mobile</th><th>तारीख</th><th>Fee / Payment</th><th>Details</th><th>Status</th><th>Update</th></tr></thead><tbody id="applicationAdminRows"></tbody></table></div></div>
-</section>
-<section id="customerLinkAdmin" class="section hidden">
-  <div class="card"><h3>🔗 Customer Login को पुराने Customer Account से जोड़ें</h3>
-    <div class="row"><div><label>पुराना Customer Account</label><select id="linkCustomerSelect"><option value="">Customer चुनें</option></select></div><div><label>Customer का Firebase Login UID</label><input id="linkCustomerUid" placeholder="Customer Login UID"></div><div><button id="saveCustomerLink" class="green">Account Link करें</button></div></div>
-    <p class="muted">Customer Login UID Firebase Authentication के Users पेज से लें। Link होने के बाद ग्राहक अपनी पुरानी Sales History, बकाया और Loyalty Points देख सकेगा।</p>
-  </div>
-</section>
-
-<section id="userApproval" class="section hidden">
-  <div class="card">
-    <h3>👥 नए User की Approval</h3>
-    <p class="muted">यहाँ Registration करने वाले Users दिखाई देंगे। Approve करने पर उन्हें Staff के रूप में पूरे Portal का Access मिलेगा।</p>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>नाम</th><th>मोबाइल</th><th>Email</th><th>Registration तारीख</th><th>Action</th></tr></thead><tbody id="pendingUserRows"></tbody></table></div>
-  </div>
-  <div class="card">
-    <h3>स्वीकृत / अस्वीकृत Users</h3>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>नाम</th><th>Email</th><th>Status</th></tr></thead><tbody id="approvedUserRows"></tbody></table></div>
-  </div>
-</section>
-<section id="daybook" class="section hidden">
-  <div class="card"><h3>📘 Day Book / Voucher Register</h3><p class="muted">यहाँ बिक्री, खरीद, फीस, ग्राहक receipts और Cash/Bank adjustments एक तारीखवार सूची में दिखाई देंगे।</p>
-    <div class="row"><div><label>तारीख से</label><input type="date" id="dayFrom"></div><div><label>तारीख तक</label><input type="date" id="dayTo"></div><div><button id="filterDayBook">Filter</button></div><div><button class="secondary" id="resetDayBook">आज सहित सभी रिकॉर्ड</button></div><div><button class="secondary" id="printDayBook">Print Day Book</button></div></div>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>Date</th><th>Voucher Type</th><th>Particulars</th><th>Debit / Out</th><th>Credit / In</th><th>Mode</th></tr></thead><tbody id="dayBookRows"></tbody></table></div>
-  </div>
-</section>
-<section id="cashbook" class="section hidden">
-  <div class="card"><h3>₹ Cash Book</h3><p class="muted">Cash में प्राप्तियाँ Debit और Cash से भुगतान Credit में दिखते हैं। Cash से Bank जमा करना Cash Book में भुगतान है।</p>
-    <div class="accounting-kpis"><div class="accounting-kpi"><small>Cash Receipts</small><b id="cashBookIn">₹0</b></div><div class="accounting-kpi"><small>Cash Payments</small><b id="cashBookOut">₹0</b></div><div class="accounting-kpi"><small>Closing Cash</small><b id="cashBookClosing">₹0</b></div></div>
-    <div class="row"><div><label>तारीख से</label><input type="date" id="cashFrom"></div><div><label>तारीख तक</label><input type="date" id="cashTo"></div><div><button id="filterCashBook">Filter</button></div><div><button class="secondary" id="printCashBook">Print Cash Book</button></div></div>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>Date</th><th>Particulars</th><th>Voucher</th><th>Debit / Receipt</th><th>Credit / Payment</th><th>Balance</th></tr></thead><tbody id="cashBookRows"></tbody></table></div>
-  </div>
-</section>
-<section id="bankbook" class="section hidden">
-  <div class="card"><h3>▣ Bank Book</h3><p class="muted">UPI, Bank Transfer और Card/POS को Bank transactions माना जाता है। Cash जमा करने पर Bank Book में Receipt दिखाई देती है।</p>
-    <div class="accounting-kpis"><div class="accounting-kpi"><small>Bank Receipts</small><b id="bankBookIn">₹0</b></div><div class="accounting-kpi"><small>Bank Payments</small><b id="bankBookOut">₹0</b></div><div class="accounting-kpi"><small>Closing Bank</small><b id="bankBookClosing">₹0</b></div></div>
-    <div class="row"><div><label>तारीख से</label><input type="date" id="bankFrom"></div><div><label>तारीख तक</label><input type="date" id="bankTo"></div><div><button id="filterBankBook">Filter</button></div><div><button class="secondary" id="printBankBook">Print Bank Book</button></div></div>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>Date</th><th>Particulars</th><th>Voucher</th><th>Debit / Receipt</th><th>Credit / Payment</th><th>Balance</th></tr></thead><tbody id="bankBookRows"></tbody></table></div>
-  </div>
-</section>
-<section id="ledgerbook" class="section hidden">
-  <div class="card"><h3>📚 Ledger Summary / Account Balances</h3><p class="muted">यह सारांश उपलब्ध रिकॉर्ड से निकाला जाता है। Customer-wise और Supplier-wise विस्तृत लेजर Customer/Supplier Ledger स्क्रीन में उपलब्ध है।</p>
-    <div class="tablewrap"><table class="accounting-table"><thead><tr><th>Ledger Name</th><th>Group</th><th>Debit Balance</th><th>Credit Balance</th><th>Net Balance</th></tr></thead><tbody id="ledgerSummaryRows"></tbody></table></div>
-  </div>
-  <div class="card"><h3>Party Ledger खोलें</h3><p class="muted">किसी ग्राहक की तारीखवार बिक्री, प्राप्ति और भुगतान देखने के लिए Customer / Supplier Ledger खोलें।</p><button data-target="customers">Customer / Supplier Ledger पर जाएँ</button></div>
-</section>
-<section id="voucherEntry" class="section hidden">
-  <div class="card"><h3>🧾 Accounting Voucher Entry — Double Entry</h3>
-    <p class="hint">हर Voucher में Debit और Credit बराबर होना जरूरी है। सेव करने पर दोनों Ledgers, Day Book और Trial Balance अपडेट होंगे।</p>
-    <div class="row">
-      <div><label>Voucher Type</label><select id="vType"><option>Receipt</option><option>Payment</option><option>Contra</option><option>Journal</option><option>Sales</option><option>Purchase</option></select></div>
-      <div><label>Date</label><input id="vDate" type="date"></div>
-      <div><label>Amount ₹</label><input id="vAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
-      <div><label>Payment Mode</label><select id="vMode"><option value="cash">Cash</option><option value="bank">Bank / UPI / Card</option><option value="credit">Credit / Journal</option></select></div>
-    </div>
-    <div class="row">
-      <div><label>Debit Ledger (Dr)</label><select id="vDebitLedger"></select></div>
-      <div><label>Credit Ledger (Cr)</label><select id="vCreditLedger"></select></div>
-      <div><label>Narration / विवरण</label><input id="vNarration" placeholder="लेन-देन का विवरण"></div>
-    </div>
-    <button id="saveVoucher" class="green">Voucher सेव करें</button>
-  </div>
-  <div class="card"><h3>Voucher Register</h3><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Date</th><th>Voucher No.</th><th>Type</th><th>Debit Ledger</th><th>Credit Ledger</th><th>Amount</th><th>Narration</th></tr></thead><tbody id="voucherRows"></tbody></table></div></div>
-</section>
-<section id="ledgerMasters" class="section hidden">
-  <div class="card"><h3>📚 Ledger Master / नया खाता बनाएं</h3><div class="row">
-    <div><label>Ledger Name</label><input id="newLedgerName" placeholder="जैसे बिजली खर्च"></div>
-    <div><label>Group</label><select id="newLedgerGroup"><option>Cash-in-Hand</option><option>Bank Accounts</option><option>Sundry Debtors</option><option>Sundry Creditors</option><option>Sales Accounts</option><option>Purchase Accounts</option><option>Direct Expenses</option><option>Indirect Expenses</option><option>Direct Incomes</option><option>Indirect Incomes</option><option>Capital Account</option><option>Fixed Assets</option><option>Current Assets</option><option>Loans (Liability)</option></select></div>
-    <div><button id="addLedger" class="green">Ledger बनाएं</button></div>
-  </div><p class="muted">Ledger नाम अलग-अलग रखें। बने हुए Ledgers Voucher Entry में उपलब्ध होंगे।</p></div>
-  <div class="card"><h3>Ledger List</h3><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Ledger</th><th>Group</th><th>Nature</th></tr></thead><tbody id="ledgerMasterRows"></tbody></table></div></div>
-</section>
-<section id="trialBalance" class="section hidden">
-  <div class="card"><h3>⚖️ Trial Balance</h3><p class="muted">यह रिपोर्ट मौजूदा Library/Shop रिकॉर्ड और नए Double-Entry Vouchers से तैयार होती है।</p><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Ledger</th><th>Group</th><th>Debit Balance</th><th>Credit Balance</th></tr></thead><tbody id="trialBalanceRows"></tbody><tfoot><tr><th colspan="2">Total</th><th id="tbDebit">₹0</th><th id="tbCredit">₹0</th></tr></tfoot></table></div></div>
-  <div class="grid"><div class="card"><h3>Profit & Loss</h3><p>Income: <b id="plIncome">₹0</b></p><p>Expenses: <b id="plExpense">₹0</b></p><p>Net Profit / Loss: <b id="plNet">₹0</b></p></div><div class="card"><h3>Balance Sheet</h3><p>Assets: <b id="bsAssets">₹0</b></p><p>Liabilities + Capital: <b id="bsLiabilities">₹0</b></p><p class="muted">Voucher balances के आधार पर।</p></div></div>
-</section>
-<section id="customers" class="section hidden">
-  <div class="card"><h3>👤 नया Customer Account</h3><div class="row">
-    <div><label>ग्राहक का नाम</label><input id="customerName" placeholder="पूरा नाम"></div>
-    <div><label>मोबाइल नंबर</label><input id="customerPhone" placeholder="मोबाइल नंबर"></div>
-    <div><label>पता (वैकल्पिक)</label><input id="customerAddress" placeholder="पता"></div>
-    <div><button id="addCustomer" class="green">ग्राहक का खाता बनाएं</button></div>
-  </div></div>
-
-  <div class="card"><h3>💰 ग्राहक से भुगतान जमा करें</h3><div class="row">
-    <div><label>ग्राहक / Library विद्यार्थी चुनें</label><select id="receiptCustomer"><option value="">नाम चुनें</option></select></div>
-    <div><label>जमा राशि ₹</label><input id="receiptAmount" type="number" min="0.01" step="0.01"></div>
-    <div><label>भुगतान का तरीका</label><select id="receiptMode"><option value="cash">Cash</option><option value="UPI">PhonePe / UPI</option><option value="bank">Bank Transfer</option><option value="card">Card / POS</option></select></div>
-    <div><button id="saveReceipt" class="green">भुगतान जमा करें</button></div>
-  </div><p class="muted">दुकान के Customer और Technical Library के विद्यार्थी दोनों यहाँ दिखेंगे। विद्यार्थी की फीस जमा करने पर फीस Paid दर्ज होगी।</p></div>
-
-  <div class="card"><h3>💸 Customer / Supplier को भुगतान करें</h3><div class="row">
-    <div><label>किसे भुगतान करना है?</label><select id="payPartyType"><option value="customer">Customer</option><option value="supplier">Supplier</option></select></div>
-    <div><label>Customer / Supplier का नाम</label><select id="payPartyName"><option value="">पहले Customer / Supplier चुनें</option></select></div>
-    <div><label>भुगतान राशि ₹</label><input id="partyPayAmount" type="number" min="0.01" step="0.01" placeholder="राशि"></div>
-    <div><label>भुगतान का तरीका</label><select id="partyPayMode"><option value="cash">Cash</option><option value="bank">Bank Transfer</option><option value="UPI">PhonePe / UPI</option><option value="card">Card / POS</option></select></div>
-    <div><label>विवरण</label><input id="partyPayNote" placeholder="भुगतान का कारण"></div>
-    <div><button id="savePartyPayment" class="green">भुगतान सेव करें</button></div>
-  </div><p class="muted">Cash भुगतान से Cash Balance और Bank Transfer, UPI या Card/POS से Bank Balance कम होगा।</p></div>
-
-  <div class="card"><h3>📒 Customer Account / बकाया सूची</h3><div class="tablewrap"><table><thead><tr><th>ग्राहक</th><th>मोबाइल</th><th>कुल बिक्री</th><th>जमा भुगतान</th><th>बाकी बकाया</th><th>स्थिति</th><th>Payment / History</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
-  <div class="card hidden" id="customerHistoryPanel">
-    <div class="row" style="align-items:center;justify-content:space-between">
-      <div><h3 style="margin-bottom:4px">📚 Customer की पूरी History</h3><div id="customerHistoryTitle" class="muted">ग्राहक चुनें</div></div>
-      <div><button type="button" class="secondary" id="printCustomerHistory">🖨️ Ledger Print</button> <button type="button" class="green" id="whatsappCustomerLedger">📲 WhatsApp Statement</button> <button type="button" class="red" id="closeCustomerHistory">बंद करें</button></div>
-    </div>
-    <div class="row" style="margin:12px 0">
-      <div class="card"><small>कुल बिक्री</small><h3 id="historySalesTotal">₹0</h3></div>
-      <div class="card"><small>जमा भुगतान</small><h3 id="historyPaidTotal">₹0</h3></div>
-      <div class="card"><small>बाकी बकाया</small><h3 id="historyDueTotal">₹0</h3></div>
-    </div>
-    <div class="tablewrap"><table><thead><tr><th>तारीख</th><th>विवरण</th><th>बिक्री / उधार</th><th>जमा</th><th>ग्राहक को भुगतान</th><th>माध्यम</th><th>Action</th></tr></thead><tbody id="customerHistoryRows"></tbody></table></div>
-  </div>
-  <div class="card"><h3>🧾 ग्राहक लेजर / सभी लेन-देन</h3><div class="row"><div><label>ग्राहक चुनें</label><select id="ledgerCustomer"><option value="">सभी ग्राहक</option></select></div></div><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>विवरण</th><th>उधार / बिक्री</th><th>जमा</th><th>तरीका</th></tr></thead><tbody id="ledgerRows"></tbody></table></div></div>
-  <div class="card"><h3>📜 Customer / Supplier Payment History</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>प्रकार</th><th>नाम</th><th>विवरण</th><th>राशि</th><th>माध्यम</th><th>Action</th></tr></thead><tbody id="partyPaymentRows"></tbody></table></div></div>
-</section>
-
-<section id="creditbook" class="section hidden">
-  <div class="card"><h3>📒 Customer Credit Book / उधार बही</h3>
-    <p class="muted">ग्राहक की उधार बिक्री, जमा भुगतान और बाकी बकाया यहाँ अपने-आप अपडेट होंगे। Cash/PhonePe-UPI/Bank जमा करने पर Cash Book या Bank Book में भी एंट्री बनेगी।</p>
-    <h3>कुल ग्राहक बकाया: <b id="creditBookTotal">₹0</b></h3>
-    <div class="tablewrap"><table><thead><tr><th>ग्राहक</th><th>मोबाइल</th><th>कुल बिक्री</th><th>जमा</th><th>बाकी उधार</th><th>कार्य</th></tr></thead><tbody id="creditBookRows"></tbody></table></div>
-  </div>
-</section>
-
-<section id="loyalty" class="section hidden">
-  <div class="card"><h3>★ Customer Loyalty Program</h3>
-    <p class="muted">दुकान की Customer Account वाली बिक्री पर पॉइंट अपने आप जुड़ेंगे। Purchase पर पॉइंट नहीं मिलेंगे। पॉइंट कभी Expire नहीं होंगे।</p>
-    <div class="accounting-kpis">
-      <div class="accounting-kpi"><small>कुल Loyalty ग्राहक</small><b id="loyaltyCustomerCount">0</b></div>
-      <div class="accounting-kpi"><small>ग्राहकों के कुल उपलब्ध पॉइंट</small><b id="loyaltyPointsTotal">0</b></div>
-      <div class="accounting-kpi"><small>अब तक जारी पॉइंट</small><b id="loyaltyEarnedTotal">0</b></div>
-      <div class="accounting-kpi"><small>अब तक Redeem पॉइंट</small><b id="loyaltyRedeemedTotal">0</b></div>
-    </div>
-  </div>
-  <div class="card"><h3>ग्राहक के Loyalty Points</h3><div class="tablewrap"><table><thead><tr><th>ग्राहक</th><th>मोबाइल</th><th>उपलब्ध पॉइंट</th><th>रिवॉर्ड वैल्यू</th><th>न्यूनतम Redeem</th></tr></thead><tbody id="loyaltyCustomerRows"></tbody></table></div></div>
-  <div class="card"><h3>Points Transaction History</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>Sales Bill</th><th>मिले पॉइंट</th><th>इस्तेमाल पॉइंट</th><th>छूट</th><th>बैलेंस</th></tr></thead><tbody id="loyaltyTransactionRows"></tbody></table></div></div>
-</section>
-
-<section id="library" class="section hidden">
-  <div class="card"><h3>➕ विद्यार्थी जोड़ें</h3><div class="row">
-    <div><label>विद्यार्थी का नाम</label><input id="sname" placeholder="पूरा नाम"></div>
-    <div><label>WhatsApp नंबर (देश कोड सहित)</label><input id="phone" placeholder="91XXXXXXXXXX"></div>
-    <div><label>मासिक फीस ₹</label><input id="fee" type="number" min="1" value="500"></div>
-    <div><button id="addStudent">विद्यार्थी जोड़ें</button></div>
-  </div><p class="muted">अधिकतम 10 विद्यार्थी।</p></div>
-  <div class="card"><h3>👥 विद्यार्थी सूची</h3><div class="tablewrap"><table><thead><tr><th>नाम</th><th>मोबाइल</th><th>मासिक फीस</th><th>इस माह स्थिति</th><th>कार्य</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
-  <div class="card"><h3>💳 Library Fee Payment History</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>विद्यार्थी</th><th>महीना</th><th>राशि</th><th>तरीका</th></tr></thead><tbody id="feeRows"></tbody></table></div></div>
-  <div class="card"><h3>📲 फीस WhatsApp Reminder</h3><p class="muted">WhatsApp में संदेश खुलेगा; भेजने के लिए Send दबाना होगा।</p><button class="secondary" id="allReminders">सभी Pending Reminders तैयार करें</button><div id="reminders"></div></div>
-</section>
-
-<section id="shopSales" class="section hidden">
-  <div class="card"><h3>🛍️ दुकान की बिक्री दर्ज करें</h3><p><button type="button" class="secondary" id="openCustomersFromSales">➕ नया Customer Account जोड़ें</button></p><div class="row">
-    <div><label>Barcode स्कैन / दर्ज करें</label><input id="saleBarcode" placeholder="Barcode और Enter"><button type="button" class="secondary" id="scanSaleCamera">📷 कैमरे से Scan</button></div>
-    <div><label>सामान चुनें</label><select id="saleItem"><option value="">पहले Stock में सामान जोड़ें</option></select></div>
-    <div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
-    <div><label>प्रति सामान कीमत ₹</label><input id="saleRate" type="number" min="0.01" step="0.01"></div>
-    <div><label>ग्राहक का खाता</label><select id="saleCustomer"><option value="">Walk-in / बिना खाते की बिक्री</option></select></div>
-    <div><label>Payment Mode</label><select id="saleMode"><option value="cash">Cash</option><option value="UPI">PhonePe / UPI</option><option value="bank">Bank Transfer</option><option value="card">Card / POS</option><option value="credit">Credit / उधार</option></select></div>
-    <div><label>Redeem Points (वैकल्पिक)</label><input id="saleRedeemPoints" type="number" min="0" step="1" value="0" placeholder="जैसे 50"></div>
-    <div><button id="saveSale" class="green">बिक्री सेव करें</button></div>
-  </div>
-  <div class="hint" id="saleLoyaltyPreview">ग्राहक चुनने और सामान की राशि भरने पर Loyalty Points का हिसाब यहाँ दिखेगा।</div>
-  <p class="muted">Loyalty नियम: हर ₹500 की पात्र शुद्ध बिक्री पर 1 पॉइंट; 1 पॉइंट = ₹2; कम से कम 50 पॉइंट Redeem किए जा सकते हैं। पॉइंट केवल Customer Account वाली बिक्री पर मिलेंगे।</p></div>
-  <div class="card"><h3>📋 बिक्री रिकॉर्ड</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>सामान</th><th>Qty</th><th>Rate</th><th>Total</th><th>ग्राहक</th><th>Mode</th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
-</section>
-
-<section id="shopPurchases" class="section hidden">
-  <div class="card"><h3>📦 दुकान की खरीद दर्ज करें</h3><div class="row">
-    <div><label>Barcode स्कैन / दर्ज करें</label><input id="purchaseBarcode" placeholder="Barcode और Enter"><button type="button" class="secondary" id="scanPurchaseCamera">📷 कैमरे से Scan</button></div>
-    <div><label>सामान चुनें</label><select id="purchaseItem"><option value="">पहले Stock में सामान जोड़ें</option></select></div>
-    <div><label>Quantity</label><input id="purchaseQty" type="number" min="1" value="1"></div>
-    <div><label>प्रति सामान खरीद कीमत ₹</label><input id="purchaseRate" type="number" min="0.01" step="0.01"></div>
-    <div><label>Supplier / दुकानदार</label><input id="supplier" placeholder="Supplier name"></div>
-    <div><label>Payment Mode</label><select id="purchaseMode"><option value="cash">Cash</option><option value="bank">Bank Transfer</option><option value="UPI">PhonePe / UPI</option><option value="card">Card / POS</option><option value="credit">Credit / उधार</option></select></div>
-    <div><button id="savePurchase" class="green">खरीद सेव करें</button></div>
-  </div><p class="muted">कुल खरीद = Quantity × प्रति सामान खरीद कीमत। Credit खरीद से Cash/Bank balance तुरंत कम नहीं होगा।</p></div>
-  <div class="card"><h3>📋 खरीद रिकॉर्ड</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>सामान</th><th>Qty</th><th>Rate</th><th>Total</th><th>Supplier</th><th>Mode</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
-</section>
-
-<section id="stock" class="section hidden">
-  <div class="card"><h3>➕ नया सामान / Product जोड़ें</h3><div class="row">
-    <div><label>सामान का नाम</label><input id="productName" placeholder="जैसे कॉपी, पेन"></div>
-    <div><label>Barcode नंबर</label><input id="productBarcode" placeholder="Barcode (वैकल्पिक)"></div>
-    <div><label>शुरुआती स्टॉक</label><input id="openingStock" type="number" min="0" step="1" value="0"></div>
-    <div><label>कम स्टॉक Warning सीमा</label><input id="lowStock" type="number" min="0" step="1" value="5"></div>
-    <div><label>Unit</label><select id="productUnit"><option>पीस</option><option>पैकेट</option><option>दर्जन</option><option>किलो</option><option>लीटर</option><option>बॉक्स</option><option>अन्य</option></select></div>
-    <div><button id="addProduct">सामान जोड़ें</button></div>
-  </div>
-  <div id="cameraPanel" class="hidden" style="margin-top:12px"><video id="barcodeVideo" autoplay playsinline></video><p class="muted">Barcode कैमरे के सामने रखें। Scan होने पर कैमरा बंद होगा।</p><button type="button" class="red" id="stopCamera">कैमरा बंद करें</button></div>
-  <p class="muted">USB Scanner भी उपयोग कर सकते हैं; नंबर टाइप करके Enter भेजें।</p></div>
-  <div class="card"><h3>📦 उपलब्ध Stock</h3><div class="tablewrap"><table><thead><tr><th>सामान</th><th>Barcode</th><th>उपलब्ध मात्रा</th><th>कम स्टॉक सीमा</th><th>स्थिति</th></tr></thead><tbody id="stockRows"></tbody></table></div></div>
-</section>
-
-<section id="reports" class="section hidden">
-  <div class="card"><h3>📊 इस महीने का सारांश</h3><p>Library फीस जमा: <b id="rFees">₹0</b></p><p>दुकान बिक्री: <b id="rSales">₹0</b></p><p>दुकान खरीद: <b id="rPurchases">₹0</b></p><p>बिक्री − खरीद: <b id="rDiff">₹0</b></p><p class="hint">बिक्री और खरीद का अंतर शुद्ध मुनाफा नहीं है।</p></div>
-  <div class="card"><h3>💰 Cash / Net Balance</h3><div class="grid">
-    <div class="stat">हाथ में Net Cash<b id="netCashBalance">₹0</b></div><div class="stat">बैंक में जमा<b id="bankBalance">₹0</b></div><div class="stat">कुल कैश आय<b id="cashIncomeTotal">₹0</b></div><div class="stat">कुल कैश खर्च<b id="cashOutTotal">₹0</b></div>
-  </div><p class="muted">Cash में Cash receipts/sales − Cash purchases − Cash expenses − Cash से supplier/customer payment − bank deposit। Bank में bank receipts − bank purchases − customer/supplier payments।</p></div>
-  <div class="card"><h3>➖ Net Balance से भुगतान / खर्च</h3><div class="row">
-    <div><label>खर्च का विवरण</label><input id="cashExpenseNote" placeholder="बिजली बिल, किराया आदि"></div><div><label>राशि ₹</label><input id="cashExpenseAmount" type="number" min="0.01" step="0.01"></div><div><button id="saveCashExpense" class="red">भुगतान / खर्च दर्ज करें</button></div>
-  </div><p class="muted">यह भुगतान Cash Balance से घटेगा।</p></div>
-  <div class="card"><h3>🏦 बैंक में Cash जमा करें</h3><div class="row">
-    <div><label>बैंक का नाम</label><input id="bankName" placeholder="बैंक का नाम"></div><div><label>जमा राशि ₹</label><input id="bankDepositAmount" type="number" min="0.01" step="0.01"></div><div><button id="saveBankDeposit" class="green">बैंक में जमा करें</button></div>
-  </div><p class="muted">जमा रकम Cash से घटेगी और Bank Balance में जुड़ेगी।</p></div>
-  <div class="card"><h3>📒 Cash और Bank लेन-देन</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>प्रकार</th><th>विवरण</th><th>राशि</th></tr></thead><tbody id="cashTransactionRows"></tbody></table></div></div>
-</section>
-</div></div>
-<p class="app-footer">TECHNICAL LIBRARY • ERP MANAGEMENT SYSTEM • FIREBASE CLOUD</p>
-</main>
-
-<main id="customerPortal" class="hidden">
-  <div class="customer-hero"><h2 id="portalWelcome">Customer Portal</h2><p>आपकी Profile, खरीदारी, बकाया राशि, Loyalty Points और Service Applications एक ही जगह।</p><div class="row" style="margin-top:12px"><div><button type="button" class="green" data-portal-scroll="portalServices">🧾 Services देखें</button></div><div><button type="button" class="secondary" data-portal-scroll="portalMyApplications">📨 मेरी Applications</button></div><div><button type="button" class="secondary" id="refreshCustomerPortal">↻ जानकारी Refresh करें</button></div></div></div>
-  <section class="card profile-card"><div class="profile-heading"><div><h3>👤 मेरी Profile</h3><p class="muted">आपकी account जानकारी</p></div><button type="button" id="editPortalProfile" class="secondary">✎ Profile Edit करें</button></div>
-    <div id="portalProfileSummary" class="profile-summary">
-      <div class="profile-detail"><span>पूरा नाम</span><b id="portalViewName">—</b></div>
-      <div class="profile-detail"><span>मोबाइल नंबर</span><b id="portalViewPhone">—</b></div>
-      <div class="profile-detail"><span>Email</span><b id="portalViewEmail">—</b></div>
-      <div class="profile-detail"><span>पूरा पता</span><b id="portalViewAddress">—</b></div>
-    </div>
-    <div id="portalProfileEditor" class="hidden profile-editor"><div class="profile-form-grid">
-      <div><label for="portalName">पूरा नाम</label><input id="portalName" maxlength="80" autocomplete="name"></div>
-      <div><label for="portalPhone">मोबाइल नंबर</label><input id="portalPhone" type="tel" maxlength="15" autocomplete="tel"></div>
-      <div><label for="portalEmail">Email</label><input id="portalEmail" type="email" disabled></div>
-      <div><label for="portalAddress">पूरा पता</label><input id="portalAddress" maxlength="250" autocomplete="street-address"></div>
-    </div><div class="profile-actions"><button type="button" id="savePortalProfile" class="green">Changes Save करें</button><button type="button" id="cancelPortalProfile" class="secondary">Cancel</button></div></div>
-    <p id="portalProfileMsg" class="muted" role="status" aria-live="polite"></p>
-  </section>
-  <div class="portal-kpis"><div class="portal-kpi"><small>कुल खरीदारी</small><b id="portalSalesTotal">₹0</b></div><div class="portal-kpi"><small>बाकी बकाया</small><b id="portalDue">₹0</b></div><div class="portal-kpi"><small>उपलब्ध Loyalty Points</small><b id="portalPoints">0</b></div></div>
-  <section class="card"><h3>🛍️ मेरी खरीदारी की History</h3><div class="tablewrap"><table class="accounting-table"><thead><tr><th>तारीख</th><th>Bill No.</th><th>विवरण</th><th>कुल राशि</th><th>जमा</th><th>बकाया</th><th>Points</th></tr></thead><tbody id="portalSalesRows"></tbody></table></div></section>
-  <section class="card"><h3>✅ Completed Orders</h3><p class="muted">जो Orders Admin ने Completed किए हैं और जिनका Payment Paid / Not Required है।</p><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Order No.</th><th>Service / Order</th><th>तारीख</th><th>राशि</th><th>Payment Status</th><th>Remark</th></tr></thead><tbody id="portalCompletedOrderRows"></tbody></table></div></section>
-  <section class="card"><h3>🧾 Purchase History / Payment बाकी</h3><p class="muted">हर वह Order जिसका Payment Admin द्वारा Paid नहीं किया गया है, उसकी पूरी राशि बकाया में रहेगी। UTR जमा करने पर भी बकाया कम नहीं होगा।</p><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Order No.</th><th>Service / Order</th><th>तारीख</th><th>राशि</th><th>Payment Status</th><th>Remark</th></tr></thead><tbody id="portalPurchaseHistoryRows"></tbody></table></div></section>
-  <section class="card" id="portalServices"><div class="row" style="align-items:end"><div><h3>🧾 उपलब्ध Services और Vacancies</h3><p class="muted">Service चुनें, जानकारी भरें और Application जमा करें।</p></div><div><label for="portalServiceSearch">Service खोजें</label><input id="portalServiceSearch" type="search" placeholder="नाम या विवरण लिखें..."></div><div><label for="portalServiceCategory">Category</label><select id="portalServiceCategory"><option value="all">सभी</option><option value="service">केवल Services</option><option value="vacancy">केवल Vacancies</option></select></div></div><div id="portalServiceCount" class="muted"></div><div id="portalServiceCards" class="grid"></div></section>
-  <section id="portalApplicationForm" class="card hidden"><h3 id="portalFormTitle">Service बुक करें</h3><p id="portalFormDescription" class="muted"></p><p><b>Service Fee: <span id="portalFormPrice">₹0</span></b></p><div id="portalDynamicFields" class="grid"></div><div class="row"><div><label>भुगतान का तरीका</label><select id="portalPaymentMethod"><option value="pay_at_shop">दुकान पर भुगतान</option><option value="upi_to_be_verified">UPI (Admin पुष्टि करेगा)</option><option value="already_paid">पहले भुगतान कर दिया</option></select></div><div><label>Payment Reference (यदि है)</label><input id="portalPaymentReference" maxlength="100" placeholder="UPI Transaction ID / Reference"></div></div><div><button id="submitPortalApplication" class="green">Service बुक / Application जमा करें</button><button id="cancelPortalApplication" class="secondary">Cancel</button></div><p id="portalFormMsg" class="muted"></p></section>
-  <section class="card" id="portalMyApplications"><div class="row" style="align-items:end"><div><h3>📨 मेरी Applications</h3><p class="muted">यहाँ आवेदन की प्रगति और Admin का जवाब देखें।</p></div><div><label for="portalApplicationSearch">Application खोजें</label><input id="portalApplicationSearch" type="search" placeholder="Application No. या Service"></div><div><label for="portalApplicationStatus">Status Filter</label><select id="portalApplicationStatus"><option value="all">सभी Status</option><option>Pending</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select></div></div><div id="portalApplicationCount" class="muted"></div><div class="tablewrap"><table class="accounting-table"><thead><tr><th>Application No.</th><th>Service / Vacancy</th><th>जमा तारीख</th><th>Status</th><th>Admin Remark</th></tr></thead><tbody id="portalApplicationRows"></tbody></table></div></section>
-</main>
-
-<div id="stockPopup" class="popup-overlay hidden" role="dialog" aria-modal="true">
-  <div class="popup-box"><div style="font-size:40px">⚠️</div><h3>स्टॉक उपलब्ध नहीं है</h3><p id="stockPopupMessage">इस सामान का पर्याप्त स्टॉक उपलब्ध नहीं है।</p><button id="openStockFromPopup" class="green" type="button">Stock जोड़ें</button><button id="closeStockPopup" class="secondary" type="button">बंद करें</button></div>
+    <button class="logout-btn" onclick="logout()">
+        Logout
+    </button>
 </div>
 
+<!-- AUDIO CONTROL PANEL -->
+
+<div class="card">
+
+    <h2>🔊 Audio Control Panel</h2>
+    <br>
+
+    <button class="green" onclick="playAudio('vajan_sahi')">
+        Vajan Sahi Hai
+    </button>
+
+    <button class="red" onclick="playAudio('galat')">
+        Vajan Galat Hai
+    </button>
+
+    <button class="blue" onclick="playAudio('site_band')">
+        Site Nahi Chal Rahi – Gaadi Piche Karein
+    </button>
+
+    <br>
+
+    <button class="gray" onclick="pauseAudio()">⏸ Pause</button>
+    <button class="red" onclick="stopAudio()">⛔ Stop</button>
+
+    <button class="green" onclick="playAudio('gadi_aage')">
+        🚛 Gaadi Aage Lao
+    </button>
+
+    <button class="blue" onclick="playAudio('gadi_piche')">
+        🚛 Gaadi Piche Lao
+    </button>
+
+    <!-- VOLUME CONTROL -->
+
+    <div class="volume-panel">
+
+        <div class="volume-heading">
+            🔊 VOLUME ADJUSTMENT
+        </div>
+
+        <div>
+            <span>🔉 कम आवाज़</span>
+            &nbsp;&nbsp;
+            <span>🔊 ज्यादा आवाज़</span>
+        </div>
+
+        <br>
+
+        <input
+            type="range"
+            id="volumeSlider"
+            class="volume-slider"
+            min="0"
+            max="100"
+            value="100"
+            oninput="changeVolume(this.value)">
+
+        <div class="volume-value">
+            Volume: <span id="volumeValue">100%</span>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <p>
+        <b>Keyboard Shortcuts:</b>
+        1 = Sahi • 2 = Galat • 3 = Site Band • 0 = Stop
+    </p>
+
+</div>
+
+<!-- TWO CAMERA PANEL -->
+
+<div class="card camera-panel">
+
+    <h2>📹 LIVE CAMERA MONITORING</h2>
+
+    <p style="margin:15px 0;">
+        Select Camera to Watch Live
+    </p>
+
+    <div class="camera-buttons">
+
+        <!-- CAMERA 1 = RAMAWATAR -->
+
+        <button
+            id="cam1Btn"
+            class="green active"
+            onclick="selectCamera('Ramawatar')">
+            📹 CAMERA 1
+        </button>
+
+        <!-- CAMERA 2 = KASHYAP -->
+
+        <button
+            id="cam2Btn"
+            class="gray"
+            onclick="selectCamera('KASHYAP')">
+            📹 CAMERA 2
+        </button>
+
+    </div>
+
+    <div class="camera-frame">
+
+        <iframe
+            id="cameraFrame"
+            title="Sakar Infra Live Camera"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+    <p class="camera-status" id="cameraStatus">
+        📡 CAMERA 1 SELECTED
+    </p>
+
+    <button class="green" onclick="reloadCamera()">
+        🔄 RECONNECT CAMERA
+    </button>
+
+    <button class="blue" onclick="openCamera()">
+        🔍 OPEN CAMERA FULL SCREEN
+    </button>
+
+</div>
+
+<!-- WEIGHT SLIP PANEL -->
+
+<div class="card slip-panel">
+
+    <h2>📄 Weight Slip Management</h2>
+
+    <p style="margin:15px 0;">
+        Select the page you want to open
+    </p>
+
+    <button class="blue"
+        onclick="window.location.href='weight-slip.html'">
+        ⚖ WEIGHT SLIP
+    </button>
+
+    <button class="green"
+        onclick="window.location.href='second-slip.html'">
+        📋 SECOND SLIP
+    </button>
+
+</div>
+
+<!-- E-RAWANNA PANEL -->
+
+<div class="card slip-panel">
+
+    <h2>🚛 RajMines E-Rawanna Management</h2>
+
+    <p style="margin:15px 0;">
+        Check Last E-Rawanna By Vehicle Number
+    </p>
+
+    <button class="purple"
+        onclick="window.location.href='last-erawanna.html'">
+        🔍 LAST E-RAWANNA CHECK
+    </button>
+
+</div>
+
+<div class="footer">
+    © 2026 Sakar Infra | All Rights Reserved
+</div>
+
+</div>
+
+<!-- AUDIO FILES -->
+
+<audio id="vajan_sahi" src="vajan_sahi_age.mp3.mpeg"></audio>
+<audio id="galat" src="galat.mp3.mp3"></audio>
+<audio id="site_band" src="site_nahi_chal_rhi.mp3"></audio>
+<audio id="gadi_aage" src="forward.wav"></audio>
+<audio id="gadi_piche" src="backward.wav"></audio>
+
 <script>
-window.__tlLoginReady=false;
-document.addEventListener("click",function(e){
-  if(e.target && e.target.id==="loginBtn" && !window.__tlLoginReady){
-    const m=document.getElementById("loginMsg");
-    if(m)m.textContent="Firebase Login Script लोड नहीं हुई। इस HTML को file:// से न खोलें; localhost या Firebase Hosting पर चलाएँ। इंटरनेट कनेक्शन और Browser Console भी जाँचें।";
-  }
-},true);
+
+/* LOGIN SYSTEM */
+
+if(!localStorage.getItem("loggedIn")) {
+    window.location.href="index.html";
+}
+
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href="index.html";
+}
+
+/* CAMERA SETTINGS */
+
+const CAMERA_URLS = {
+
+    Ramawatar:
+    "http://192.168.0.217:1984/stream.html?src=Ramawatar",
+
+    KASHYAP:
+    "http://192.168.0.217:1984/stream.html?src=KASHYAP%20"
+
+};
+
+let selectedCamera = "Ramawatar";
+
+function selectCamera(cameraName) {
+
+    if(!CAMERA_URLS[cameraName]) return;
+
+    selectedCamera = cameraName;
+
+    const frame =
+        document.getElementById("cameraFrame");
+
+    frame.src = "about:blank";
+
+    setTimeout(function() {
+        frame.src = CAMERA_URLS[cameraName];
+    }, 150);
+
+    document.getElementById("cam1Btn").className =
+        cameraName === "Ramawatar" ? "green active" : "gray";
+
+    document.getElementById("cam2Btn").className =
+        cameraName === "KASHYAP" ? "green active" : "gray";
+
+    document.getElementById("cameraStatus").innerText =
+        cameraName === "Ramawatar"
+        ? "📡 CAMERA 1 SELECTED - RAMAWATAR"
+        : "📡 CAMERA 2 SELECTED - KASHYAP";
+}
+
+function reloadCamera() {
+    selectCamera(selectedCamera);
+}
+
+function openCamera() {
+    window.open(CAMERA_URLS[selectedCamera], "_blank");
+}
+
+// START CAMERA 1
+selectCamera("Ramawatar");
+
+/* AUDIO VOLUME SETTINGS */
+
+let currentAudio = null;
+let currentVolume = 1;
+
+function changeVolume(value) {
+
+    currentVolume = Number(value) / 100;
+
+    document.getElementById("volumeValue").innerText =
+        value + "%";
+
+    document.querySelectorAll("audio").forEach(audio => {
+        audio.volume = currentVolume;
+    });
+
+}
+
+/* AUDIO FUNCTIONS */
+
+function playAudio(id) {
+
+    if(currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    currentAudio = document.getElementById(id);
+
+    currentAudio.volume = currentVolume;
+
+    currentAudio.play().catch(error => {
+        console.log("Audio playback error:", error);
+    });
+
+}
+
+function pauseAudio() {
+
+    if(currentAudio) {
+        currentAudio.pause();
+    }
+
+}
+
+function stopAudio() {
+
+    if(currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+}
+
+/* KEYBOARD SHORTCUTS */
+
+document.addEventListener("keydown",function(e) {
+
+    if(e.key === "1") playAudio("vajan_sahi");
+    if(e.key === "2") playAudio("galat");
+    if(e.key === "3") playAudio("site_band");
+    if(e.key === "0") stopAudio();
+
+});
+
 </script>
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import{getFirestore,collection,addDoc,getDocs,doc,getDoc,setDoc,deleteDoc,serverTimestamp,runTransaction,query,where,updateDoc}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const firebaseConfig={apiKey:"AIzaSyDRCQmhrn1sknwmJ8Z9tuHrrxEWnPTXFXY",authDomain:"technical-library-8b540.firebaseapp.com",projectId:"technical-library-8b540",storageBucket:"technical-library-8b540.firebasestorage.app",messagingSenderId:"374231798767",appId:"1:374231798767:web:3f901b381355c8e5c65c1a",measurementId:"G-L2Y2PVLG0S"};
-const ADMIN_UID="dwLMUpPyjMZD3nbPBtuX3rDDfU72";
-const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),$=id=>document.getElementById(id);
-const month=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
-const dateKey=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const INR_FORMATTER=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
-const money=n=>INR_FORMATTER.format(Number.isFinite(Number(n))?Number(n):0);
-const BANK_MODES=["bank","UPI","card"];
-let students=[],fees=[],allFees=[],sales=[],allSales=[],purchases=[],allPurchases=[],products=[],customers=[],customerReceipts=[],loyaltyTransactions=[],cashTransactions=[],partyPayments=[],pendingUsers=[],approvedUsers=[],ledgers=[],vouchers=[],cameraStream=null,scanTimer=null,registrationInProgress=false,currentUserRole="admin",currentCustomerUid=null,currentCustomerProfile=null,currentPortalCustomer=null,portalActiveService=null,portalSalesCache=[],portalAppsCache=[];
-let services=[],serviceApplications=[];
-const LOYALTY_RULES={earnEvery:500,pointsPerStep:1,valuePerPoint:2,minRedeem:50,expiryMonths:null};
-
-function say(t,bad=false){$("msg").textContent=t;$("msg").style.color=bad?"#b91c1c":"#15803d"}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function wa(phone,text){let p=String(phone||"").replace(/\D/g,"");if(p.length===10)p="91"+p;return"https://wa.me/"+p+"?text="+encodeURIComponent(text)}
-function showStockPopup(message){$("stockPopupMessage").textContent=message;$("stockPopup").classList.remove("hidden")}
-function closeStockPopup(){$("stockPopup").classList.add("hidden")}
-$("closeStockPopup").onclick=closeStockPopup;
-$("openStockFromPopup").onclick=()=>{closeStockPopup();document.querySelector('[data-target="stock"]').click();window.scrollTo({top:0,behavior:"smooth"})};
-$("stockPopup").addEventListener("click",e=>{if(e.target===$("stockPopup"))closeStockPopup()});
-
-document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>{
-  const target=b.dataset.target;
-  document.querySelectorAll(".tabs [data-target]").forEach(x=>x.classList.toggle("active",x.dataset.target===target));
-  document.querySelectorAll(".summary-link[data-target]").forEach(x=>x.classList.toggle("active",x.dataset.target===target));
-  ["accounting","daybook","cashbook","bankbook","creditbook","ledgerbook","voucherEntry","ledgerMasters","trialBalance","library","shopSales","customers","loyalty","shopPurchases","stock","reports","serviceAdmin","applicationAdmin","customerLinkAdmin","userApproval"].forEach(id=>$(id).classList.toggle("hidden",id!==target));
-}));
-$("openCustomersFromSales").onclick=()=>{document.querySelector('[data-target="customers"]').click();window.scrollTo({top:0,behavior:"smooth"});$("customerName").focus()};
-function showOnly(panel){
-  ["login","register","customerRegister","pendingScreen","app","customerPortal"].forEach(id=>$(id).classList.toggle("hidden",id!==panel));
-}
-$("showRegister").onclick=()=>{showOnly("register");$("regMsg").textContent=""};
-$("showCustomerRegister").onclick=()=>{showOnly("customerRegister");$("custRegMsg").textContent=""};
-$("customerBackLogin").onclick=()=>showOnly("login");
-$("customerRegisterBtn").onclick=async()=>{
-  const name=$("custRegName").value.trim();
-  const phone=$("custRegPhone").value.trim();
-  const email=$("custRegEmail").value.trim();
-  const password=$("custRegPassword").value;
-  const confirmPassword=$("custRegPasswordConfirm").value;
-  if(!name||!phone||!email||!password||!confirmPassword){
-    $("custRegMsg").textContent="कृपया नाम, मोबाइल नंबर, ईमेल और दोनों पासवर्ड भरें।";return;
-  }
-  if(!/^\+?[0-9\s-]{10,15}$/.test(phone)){
-    $("custRegMsg").textContent="मोबाइल नंबर सही भरें।";return;
-  }
-  if(password.length<6){
-    $("custRegMsg").textContent="पासवर्ड कम से कम 6 अक्षर का होना चाहिए।";return;
-  }
-  if(password!==confirmPassword){
-    $("custRegMsg").textContent="दोनों पासवर्ड मेल नहीं खाते।";return;
-  }
-  const btn=$("customerRegisterBtn");
-  try{
-    btn.disabled=true;
-    btn.textContent="अकाउंट बनाया जा रहा है...";
-    registrationInProgress=true;
-    const cred=await createUserWithEmailAndPassword(auth,email,password);
-    await setDoc(doc(db,"customerProfiles",cred.user.uid),{
-      uid:cred.user.uid,name,phone,email,
-      createdAt:serverTimestamp(),updatedAt:serverTimestamp()
-    });
-    $("custRegPassword").value="";
-    $("custRegPasswordConfirm").value="";
-    $("custRegName").value="";
-    $("custRegPhone").value="";
-    $("custRegEmail").value="";
-    $("loginMsg").textContent="ग्राहक अकाउंट बन गया है। अब इसी ईमेल और पासवर्ड से लॉगिन करें।";
-    showOnly("login");
-    await signOut(auth);
-    registrationInProgress=false;
-  }catch(e){
-    registrationInProgress=false;
-    $("custRegMsg").textContent="ग्राहक अकाउंट नहीं बन सका: "+(e.message||e);
-  }finally{
-    btn.disabled=false;
-    btn.textContent="अकाउंट बनाएँ";
-  }
-};
-$("backToLogin").onclick=()=>{showOnly("login");$("loginMsg").textContent=""};
-$("registerBtn").onclick=async()=>{
-  const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
-  if(!name||!email||password.length<6){$("regMsg").textContent="नाम, सही Email और कम से कम 6 अक्षर का Password भरें।";return}
-  try{
-    registrationInProgress=true;
-    const cred=await createUserWithEmailAndPassword(auth,email,password);
-    await setDoc(doc(db,"pendingUsers",cred.user.uid),{uid:cred.user.uid,name,phone,email,status:"pending",createdAt:serverTimestamp()});
-    await signOut(auth);
-    registrationInProgress=false;
-    $("regPassword").value="";
-    showOnly("login");
-    $("loginMsg").textContent="Registration भेज दिया गया है। Admin Approval के बाद आप Login कर सकते हैं।";
-  }catch(e){
-    registrationInProgress=false;
-    $("regMsg").textContent="Registration नहीं हुआ: "+(e.message||e);
-  }
-};
-window.__tlLoginReady=true;
-$("loginBtn").type="button";
-$("loginBtn").onclick=async()=>{
-  const email=$("email").value.trim(),password=$("password").value;
-  const msg=$("loginMsg"),btn=$("loginBtn");
-  if(!email||!password){msg.textContent="कृपया Email और Password दोनों भरें।";return}
-  btn.disabled=true;btn.textContent="Login हो रहा है...";msg.textContent="Firebase से संपर्क किया जा रहा है...";
-  try{await signInWithEmailAndPassword(auth,email,password);msg.textContent=""}
-  catch(e){const code=e.code||"";const messages={"auth/invalid-email":"Email का Format सही नहीं है।","auth/invalid-credential":"Email या Password गलत है।","auth/user-not-found":"इस Email से User नहीं मिला।","auth/wrong-password":"Password गलत है।","auth/too-many-requests":"बहुत बार कोशिश हुई है। कुछ समय बाद दोबारा प्रयास करें।","auth/network-request-failed":"Internet या Firebase connection जाँचें।","auth/operation-not-allowed":"Firebase Console में Email/Password Sign-in चालू करें।"};msg.textContent=messages[code]||("Login नहीं हुआ: "+(e.message||code||e));}
-  finally{btn.disabled=false;btn.textContent="Login"}
-};
-$("googleBtn").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("loginMsg").textContent=e.message}};
-$("logout").onclick=()=>signOut(auth);
-$("pendingLogout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async u=>{
-  if(registrationInProgress)return;
-  if(!u){$("app").classList.add("hidden");$("userBar").classList.add("hidden");showOnly("login");return}
-  if(u.uid===ADMIN_UID){
-    currentUserRole="admin";
-    $("userApprovalNav").classList.remove("hidden");
-    showOnly("app");$("userBar").classList.remove("hidden");$("who").textContent=(u.email||"Admin")+" • Admin";await load();return;
-  }
-  try{
-    const customerProfileSnap=await getDoc(doc(db,"customerProfiles",u.uid));
-    if(customerProfileSnap.exists()){
-      currentUserRole="customer";currentCustomerUid=u.uid;currentCustomerProfile=customerProfileSnap.data();
-      $("userBar").classList.remove("hidden");$("who").textContent=(currentCustomerProfile.name||u.email||"Customer")+" • Customer";
-      await openCustomerPortal(u.uid,customerProfileSnap.data());return;
-    }
-    const profileSnap=await getDoc(doc(db,"users",u.uid));
-    if(profileSnap.exists()&&profileSnap.data().status==="approved"){
-      currentUserRole=profileSnap.data().role||"staff";
-      $("userApprovalNav").classList.add("hidden");
-      showOnly("app");$("userBar").classList.remove("hidden");$("who").textContent=(u.email||"Staff")+" • Staff";await load();return;
-    }
-    const pendingSnap=await getDoc(doc(db,"pendingUsers",u.uid));
-    $("userBar").classList.add("hidden");
-    if(pendingSnap.exists()){$("pendingMessage").textContent="आपका Registration Admin Approval के लिए Pending है। Approval मिलने के बाद Logout करके दोबारा Login करें।";showOnly("pendingScreen");}
-    else if(profileSnap.exists()&&profileSnap.data().status==="rejected"){$("pendingMessage").textContent="आपका Registration Admin द्वारा स्वीकार नहीं किया गया है। अधिक जानकारी के लिए Admin से संपर्क करें।";showOnly("pendingScreen");}
-    else{await signOut(auth);showOnly("login");$("loginMsg").textContent="इस अकाउंट को Portal की अनुमति नहीं मिली है।";}
-  }catch(e){
-    $("userBar").classList.add("hidden");showOnly("pendingScreen");
-    $("pendingMessage").textContent="User Approval जाँच नहीं हो सकी: "+e.message+" Firestore Rules जाँचें।";
-  }
-});
-
-async function load(){
-  // हर collection अलग load होता है, ताकि किसी एक collection की permission error
-  // के कारण Customer और Student की पूरी सूची खाली न रह जाए।
-  const jobs=[
-    ["students", rows=>{students=rows}],
-    ["payments", rows=>{allFees=rows;fees=rows.filter(x=>x.month===month())}],
-    ["sales", rows=>{allSales=rows;sales=rows.filter(x=>x.month===month())}],
-    ["purchases", rows=>{allPurchases=rows;purchases=rows.filter(x=>x.month===month())}],
-    ["products", rows=>{products=rows}],
-    ["customers", rows=>{customers=rows}],
-    ["customerPayments", rows=>{customerReceipts=rows}],
-    ["loyaltyTransactions", rows=>{loyaltyTransactions=rows}],
-    ["cashTransactions", rows=>{cashTransactions=rows}],
-    ["partyPayments", rows=>{partyPayments=rows}],
-    ["ledgers", rows=>{ledgers=rows}],
-    ["vouchers", rows=>{vouchers=rows}],
-    ["services", rows=>{services=rows}],
-    ["serviceApplications", rows=>{serviceApplications=rows}]
-  ];
-  const results=await Promise.allSettled(jobs.map(([name])=>getDocs(collection(db,name))));
-  const errors=[];
-  results.forEach((result,index)=>{
-    const [name,assign]=jobs[index];
-    if(result.status==="fulfilled"){
-      assign(result.value.docs.map(d=>({id:d.id,...d.data()})));
-    }else{
-      errors.push(name+": "+(result.reason?.message||"लोड नहीं हुआ"));
-      console.error("Technical Library collection load error:",name,result.reason);
-    }
-  });
-  if(currentUserRole==="admin"){
-    try{
-      const [pSnap,uSnap]=await Promise.all([getDocs(collection(db,"pendingUsers")),getDocs(collection(db,"users"))]);
-      pendingUsers=pSnap.docs.map(d=>({id:d.id,...d.data()}));
-      approvedUsers=uSnap.docs.map(d=>({id:d.id,...d.data()}));
-    }catch(e){errors.push("User Approval: "+(e.message||"लोड नहीं हुआ"))}
-  }
-  try{await ensureDefaultLedgers()}catch(e){errors.push("Ledger Master: "+(e.message||"लोड नहीं हुआ"))}
-  render();
-  renderServiceAdmin();
-  if(errors.length) say("कुछ डेटा लोड नहीं हुआ: "+errors.join(" | ")+". Firebase Firestore Rules में उस collection की read permission जाँचें।",true);
-  else say("सभी रिकॉर्ड सफलतापूर्वक लोड हो गए।");
-}
-
-function cashIncomeTotal(){
-  const saleIn=allSales.filter(x=>x.paymentMode==="cash").reduce((a,x)=>a+Number(x.paidAmount??x.total??0),0);
-  const feeIn=allFees.filter(x=>(x.paymentMode||"cash")==="cash").reduce((a,x)=>a+Number(x.amount||0),0);
-  const receiptIn=customerReceipts.filter(x=>x.paymentMode==="cash").reduce((a,x)=>a+Number(x.amount||0),0);
-  return saleIn+feeIn+receiptIn;
-}
-function bankIncomeTotal(){
-  const saleIn=allSales.filter(x=>BANK_MODES.includes(x.paymentMode)).reduce((a,x)=>a+Number(x.paidAmount??x.total??0),0);
-  const feeIn=allFees.filter(x=>BANK_MODES.includes(x.paymentMode)).reduce((a,x)=>a+Number(x.amount||0),0);
-  const receiptIn=customerReceipts.filter(x=>BANK_MODES.includes(x.paymentMode)).reduce((a,x)=>a+Number(x.amount||0),0);
-  const deposits=cashTransactions.filter(x=>x.type==="bank_deposit").reduce((a,x)=>a+Number(x.amount||0),0);
-  return saleIn+feeIn+receiptIn+deposits;
-}
-function cashOutTotal(){
-  const purchasesOut=allPurchases.filter(x=>x.paymentMode==="cash").reduce((a,x)=>a+Number(x.total||0),0);
-  const expenses=cashTransactions.filter(x=>x.type==="expense").reduce((a,x)=>a+Number(x.amount||0),0);
-  const deposits=cashTransactions.filter(x=>x.type==="bank_deposit").reduce((a,x)=>a+Number(x.amount||0),0);
-  const partyOut=partyPayments.filter(x=>x.paymentMode==="cash").reduce((a,x)=>a+Number(x.amount||0),0);
-  return purchasesOut+expenses+deposits+partyOut;
-}
-function bankOutTotal(){
-  const purchasesOut=allPurchases.filter(x=>BANK_MODES.includes(x.paymentMode)).reduce((a,x)=>a+Number(x.total||0),0);
-  const partyOut=partyPayments.filter(x=>BANK_MODES.includes(x.paymentMode)).reduce((a,x)=>a+Number(x.amount||0),0);
-  return purchasesOut+partyOut;
-}
-function currentNetCash(){return cashIncomeTotal()-cashOutTotal()}
-function currentBankBalance(){return bankIncomeTotal()-bankOutTotal()}
-
-const DEFAULT_LEDGERS=[
-  ["Cash", "Cash-in-Hand", "asset"],["Bank", "Bank Accounts", "asset"],["Sales", "Sales Accounts", "income"],
-  ["Purchase", "Purchase Accounts", "expense"],["Library Fee Income", "Direct Incomes", "income"],
-  ["General Expenses", "Indirect Expenses", "expense"],["Sundry Debtors", "Sundry Debtors", "asset"],
-  ["Sundry Creditors", "Sundry Creditors", "liability"],["Capital", "Capital Account", "capital"],
-  ["Stock", "Current Assets", "asset"]
-];
-async function ensureDefaultLedgers(){
-  // Missing system ledgers are created together; existing/custom ledgers remain untouched.
-  const existing=new Set(ledgers.map(x=>String(x.name||"").trim().toLowerCase()));
-  const missing=DEFAULT_LEDGERS.filter(([name])=>!existing.has(name.toLowerCase()));
-  if(!missing.length)return;
-  await Promise.all(missing.map(([name,group,nature])=>{
-    const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"_");
-    return setDoc(doc(db,"ledgers",id),{name,group,nature,system:true,createdAt:serverTimestamp()},{merge:true});
-  }));
-  const snap=await getDocs(collection(db,"ledgers"));
-  ledgers=snap.docs.map(d=>({id:d.id,...d.data()}));
-}
-function voucherPostingRows(){
-  const rows=[];
-  vouchers.forEach(v=>{const a=Number(v.amount||0);if(a>0){rows.push({date:v.date||"",type:v.type||"Voucher",particulars:v.narration||v.voucherNo||"Voucher",ledger:v.debitLedger,debit:a,credit:0,mode:v.mode||"credit",voucherNo:v.voucherNo});rows.push({date:v.date||"",type:v.type||"Voucher",particulars:v.narration||v.voucherNo||"Voucher",ledger:v.creditLedger,debit:0,credit:a,mode:v.mode||"credit",voucherNo:v.voucherNo})}});
-  return rows;
-}
-function ledgerPostingRows(){
-  const rows=[...voucherPostingRows()],cashOrBank=mode=>BANK_MODES.includes(mode)?"Bank":"Cash";
-  allSales.forEach(x=>{const total=Number(x.total||0),paid=Number(x.paidAmount??(x.paymentMode==="credit"?0:total)),mode=x.paymentMode||"cash",date=x.dateKey||x.date||"",desc=(x.customerName||"Walk-in")+" — "+(x.itemName||"Sales");if(total>0){if(paid>0)rows.push({date,type:"Legacy Sales",particulars:desc,ledger:cashOrBank(mode),debit:paid,credit:0,mode});if(total>paid)rows.push({date,type:"Legacy Sales",particulars:desc,ledger:"Sundry Debtors",debit:total-paid,credit:0,mode:"credit"});rows.push({date,type:"Legacy Sales",particulars:desc,ledger:"Sales",debit:0,credit:total,mode})}});
-  allPurchases.forEach(x=>{const total=Number(x.total||0),paid=Number(x.paidAmount??(x.paymentMode==="credit"?0:total)),mode=x.paymentMode||"cash",date=x.dateKey||x.date||"",desc=x.supplier||"Supplier";if(total>0){rows.push({date,type:"Legacy Purchase",particulars:desc,ledger:"Purchase",debit:total,credit:0,mode});if(paid>0)rows.push({date,type:"Legacy Purchase",particulars:desc,ledger:cashOrBank(mode),debit:0,credit:paid,mode});if(total>paid)rows.push({date,type:"Legacy Purchase",particulars:desc,ledger:"Sundry Creditors",debit:0,credit:total-paid,mode:"credit"})}});
-  allFees.forEach(x=>{const a=Number(x.amount||0),mode=x.paymentMode||"cash";if(a>0){rows.push({date:x.dateKey||"",type:"Library Fee Receipt",particulars:x.studentName||"Student",ledger:cashOrBank(mode),debit:a,credit:0,mode});rows.push({date:x.dateKey||"",type:"Library Fee Receipt",particulars:x.studentName||"Student",ledger:"Library Fee Income",debit:0,credit:a,mode})}});
-  customerReceipts.forEach(x=>{const a=Number(x.amount||0),mode=x.paymentMode||"cash";if(a>0){rows.push({date:x.dateKey||"",type:"Customer Receipt",particulars:x.customerName||"Customer",ledger:cashOrBank(mode),debit:a,credit:0,mode});rows.push({date:x.dateKey||"",type:"Customer Receipt",particulars:x.customerName||"Customer",ledger:"Sundry Debtors",debit:0,credit:a,mode})}});
-  cashTransactions.forEach(x=>{const a=Number(x.amount||0);if(a>0&&x.type==="bank_deposit"){rows.push({date:x.dateKey||"",type:"Contra",particulars:x.bankName||"Bank Deposit",ledger:"Bank",debit:a,credit:0,mode:"bank"});rows.push({date:x.dateKey||"",type:"Contra",particulars:x.bankName||"Bank Deposit",ledger:"Cash",debit:0,credit:a,mode:"cash"})}else if(a>0){rows.push({date:x.dateKey||"",type:"Expense",particulars:x.note||"Expense",ledger:"General Expenses",debit:a,credit:0,mode:"cash"});rows.push({date:x.dateKey||"",type:"Expense",particulars:x.note||"Expense",ledger:"Cash",debit:0,credit:a,mode:"cash"})}});
-  partyPayments.forEach(x=>{const a=Number(x.amount||0),mode=x.paymentMode||"cash";if(a>0){rows.push({date:x.dateKey||"",type:"Party Payment",particulars:x.partyName||"Party",ledger:"Sundry Creditors",debit:a,credit:0,mode});rows.push({date:x.dateKey||"",type:"Party Payment",particulars:x.partyName||"Party",ledger:cashOrBank(mode),debit:0,credit:a,mode})}});
-  return rows;
-}
-function accountBalances(){
-  const balances=new Map(ledgers.map(l=>[l.name,{ledger:l,debit:0,credit:0}]));
-  ledgerPostingRows().forEach(r=>{if(!balances.has(r.ledger))balances.set(r.ledger,{ledger:{name:r.ledger,group:"Unclassified",nature:"unknown"},debit:0,credit:0});const b=balances.get(r.ledger);b.debit+=r.debit;b.credit+=r.credit});
-  return [...balances.values()].map(x=>({...x,net:x.debit-x.credit}));
-}
-function renderAccountingEngine(){
-  const options='<option value="">Ledger चुनें</option>'+ledgers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(l=>`<option value="${esc(l.name)}">${esc(l.name)} — ${esc(l.group||"")}</option>`).join("");
-  ["vDebitLedger","vCreditLedger"].forEach(id=>{const old=$(id).value;$(id).innerHTML=options;if(ledgers.some(l=>l.name===old))$(id).value=old});
-  $("ledgerMasterRows").innerHTML=ledgers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.group||"-")}</td><td>${esc(l.nature||"-")}</td></tr>`).join("")||'<tr><td colspan="3">कोई Ledger नहीं मिला।</td></tr>';
-  $("voucherRows").innerHTML=vouchers.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(v=>`<tr><td>${esc(v.date||"-")}</td><td>${esc(v.voucherNo||"-")}</td><td>${esc(v.type||"")}</td><td>${esc(v.debitLedger)}</td><td>${esc(v.creditLedger)}</td><td>${money(v.amount)}</td><td>${esc(v.narration||"")}</td></tr>`).join("")||'<tr><td colspan="7">अभी कोई Double-Entry Voucher नहीं है।</td></tr>';
-  const balances=accountBalances();let td=0,tc=0;
-  $("trialBalanceRows").innerHTML=balances.map(b=>{const d=Math.max(0,b.net),c=Math.max(0,-b.net);td+=d;tc+=c;return `<tr><td>${esc(b.ledger.name)}</td><td>${esc(b.ledger.group||"")}</td><td>${d?money(d):"-"}</td><td>${c?money(c):"-"}</td></tr>`}).join("")||'<tr><td colspan="4">कोई Voucher नहीं है।</td></tr>';
-  $("tbDebit").textContent=money(td);$("tbCredit").textContent=money(tc);
-  let income=0,expense=0,assets=0,liabilities=0;
-  balances.forEach(b=>{const n=b.net,g=b.ledger.group||"",nature=b.ledger.nature||"";if(nature==="income"||/Income|Sales Accounts/.test(g))income+=-n;else if(nature==="expense"||/Expense|Purchase Accounts/.test(g))expense+=n;else if(["asset"].includes(nature)||/Cash-in-Hand|Bank Accounts|Assets|Debtors/.test(g))assets+=n;else if(["liability","capital"].includes(nature)||/Creditors|Liability|Capital/.test(g))liabilities+=-n;});
-  $("plIncome").textContent=money(income);$("plExpense").textContent=money(expense);$("plNet").textContent=money(income-expense);$("bsAssets").textContent=money(assets);$("bsLiabilities").textContent=money(liabilities+income-expense);
-}
-async function saveDoubleEntryVoucher(){
-  const type=$("vType").value,date=$("vDate").value||dateKey(),amount=Math.round(Number($("vAmount").value)*100)/100,debitLedger=$("vDebitLedger").value,creditLedger=$("vCreditLedger").value,mode=$("vMode").value,narration=$("vNarration").value.trim();
-  if(!debitLedger||!creditLedger||debitLedger===creditLedger||!Number.isFinite(amount)||amount<=0){say("दो अलग Ledgers चुनें और सही Amount भरें।",true);return}
-  if(type==="Contra"&&(!["Cash","Bank"].includes(debitLedger)||!["Cash","Bank"].includes(creditLedger))){say("Contra Voucher में Cash और Bank Ledger ही चुनें।",true);return}
-  if(type==="Receipt"&&debitLedger!==(mode==="bank"?"Bank":"Cash")){say("Receipt Voucher में चुने गए Payment Mode के अनुसार Debit Ledger Cash या Bank चुनें।",true);return}
-  if(type==="Payment"&&creditLedger!==(mode==="bank"?"Bank":"Cash")){say("Payment Voucher में चुने गए Payment Mode के अनुसार Credit Ledger Cash या Bank चुनें।",true);return}
-  if(type==="Sales"&&(creditLedger!=="Sales"||!["Cash","Bank","Sundry Debtors"].includes(debitLedger))){say("Sales Voucher में Credit Ledger 'Sales' और Debit Ledger Cash/Bank/Sundry Debtors चुनें।",true);return}
-  if(type==="Purchase"&&(debitLedger!=="Purchase"||!["Cash","Bank","Sundry Creditors"].includes(creditLedger))){say("Purchase Voucher में Debit Ledger 'Purchase' और Credit Ledger Cash/Bank/Sundry Creditors चुनें।",true);return}
-  try{
-    const voucherRef=doc(collection(db,"vouchers"));
-    await setDoc(voucherRef,{voucherNo:type.toUpperCase().slice(0,3)+"-"+voucherRef.id.slice(0,8).toUpperCase(),type,date,amount,debitLedger,creditLedger,mode,narration,createdAt:serverTimestamp(),createdBy:auth.currentUser?.uid||""});
-    $("vAmount").value="";$("vNarration").value="";await load();say("Double-Entry Voucher सेव हो गया। Debit और Credit दोनों Ledgers अपडेट हो गए।");
-  }catch(e){say("Voucher सेव नहीं हुआ: "+e.message,true)}
-}
-$("saveVoucher").onclick=saveDoubleEntryVoucher;
-$("addLedger").onclick=async()=>{const name=$("newLedgerName").value.trim(),group=$("newLedgerGroup").value;if(!name){say("Ledger का नाम भरें।",true);return}if(ledgers.some(l=>l.name.toLowerCase()===name.toLowerCase())){say("इस नाम का Ledger पहले से है।",true);return}const nature=/Income|Sales/.test(group)?"income":/Expense|Purchase/.test(group)?"expense":/Creditors|Liability/.test(group)?"liability":/Capital/.test(group)?"capital":"asset";try{const id="ledger_"+Date.now();await setDoc(doc(db,"ledgers",id),{name,group,nature,system:false,createdAt:serverTimestamp()});$("newLedgerName").value="";await load();say("नया Ledger बन गया।")}catch(e){say("Ledger सेव नहीं हुआ: "+e.message,true)}};
-
-function buildDayBook(){
-  const rows=[];
-  vouchers.forEach(v=>rows.push({date:v.date||"",type:v.type+" Voucher",particulars:(v.debitLedger+" Dr / "+v.creditLedger+" Cr — "+(v.narration||"")),out:Number(v.amount||0),in:Number(v.amount||0),mode:v.mode||"credit"}));
-  allSales.forEach(x=>rows.push({date:x.dateKey||x.date||"",type:"Sales",particulars:`${x.customerName||"Cash Customer"} — ${x.itemName||"सामान"}`,out:0,in:Number(x.paidAmount??x.total??0),mode:x.paymentMode||"-"}));
-  allPurchases.forEach(x=>rows.push({date:x.dateKey||x.date||"",type:"Purchase",particulars:x.supplierName||x.partyName||"Supplier",out:Number(x.total||0),in:0,mode:x.paymentMode||"-"}));
-  allFees.forEach(x=>rows.push({date:x.dateKey||"",type:"Library Fee Receipt",particulars:x.studentName||"विद्यार्थी",out:0,in:Number(x.amount||0),mode:x.paymentMode||"cash"}));
-  customerReceipts.forEach(x=>rows.push({date:x.dateKey||"",type:"Customer Receipt",particulars:x.customerName||"Customer",out:0,in:Number(x.amount||0),mode:x.paymentMode||"-"}));
-  cashTransactions.forEach(x=>rows.push({date:x.dateKey||"",type:x.type==="bank_deposit"?"Contra / Bank Deposit":"Expense",particulars:x.note||x.bankName||"Cash Transaction",out:Number(x.amount||0),in:0,mode:x.type==="bank_deposit"?"Cash to Bank":"cash"}));
-  partyPayments.forEach(x=>rows.push({date:x.dateKey||"",type:"Party Payment",particulars:x.partyName||"Party",out:Number(x.amount||0),in:0,mode:x.paymentMode||"-"}));
-  rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  const from=$("dayFrom")?.value||"",to=$("dayTo")?.value||"";
-  const filtered=rows.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to));
-  if($("dayBookRows"))$("dayBookRows").innerHTML=filtered.map(x=>`<tr><td>${esc(x.date||"-")}</td><td>${esc(x.type)}</td><td>${esc(x.particulars)}</td><td>${x.out?money(x.out):"-"}</td><td>${x.in?money(x.in):"-"}</td><td>${esc(x.mode)}</td></tr>`).join("")||'<tr><td colspan="6">इस अवधि में कोई Voucher नहीं मिला।</td></tr>';
-}
-function buildBookEntries(book){
-  const rows=[];
-  const isBank=book==="bank";
-  const matches=mode=>isBank?BANK_MODES.includes(mode):mode==="cash";
-  voucherPostingRows().forEach(r=>{if((isBank&&r.ledger==="Bank")||(!isBank&&r.ledger==="Cash")){rows.push({date:r.date,particulars:r.particulars,voucher:r.type,debit:r.debit,credit:r.credit})}});
-  allSales.forEach(x=>{if(matches(x.paymentMode||"cash")){const amount=Number(x.paidAmount??(x.paymentMode==="credit"?0:(x.total||0)));if(amount)rows.push({date:x.dateKey||x.date||"",particulars:(x.customerName||"Cash Customer")+" — "+(x.itemName||"Sales"),voucher:"Sales",debit:amount,credit:0})}});
-  allFees.forEach(x=>{if(matches(x.paymentMode||"cash")){const amount=Number(x.amount||0);if(amount)rows.push({date:x.dateKey||"",particulars:x.studentName||"Library Fee",voucher:"Receipt",debit:amount,credit:0})}});
-  customerReceipts.forEach(x=>{if(matches(x.paymentMode||"cash")){const amount=Number(x.amount||0);if(amount)rows.push({date:x.dateKey||"",particulars:x.customerName||"Customer Receipt",voucher:"Receipt",debit:amount,credit:0})}});
-  allPurchases.forEach(x=>{if(matches(x.paymentMode||"cash")){const amount=Number(x.paidAmount ?? (x.paymentMode==="credit" ? 0 : (x.total || 0)));if(amount)rows.push({date:x.dateKey||x.date||"",particulars:x.supplierName||x.supplier||"Supplier",voucher:"Purchase",debit:0,credit:amount})}});
-  partyPayments.forEach(x=>{if(matches(x.paymentMode||"cash")){const amount=Number(x.amount||0);if(amount)rows.push({date:x.dateKey||"",particulars:(x.partyName||"Party")+" — "+(x.note||"Payment"),voucher:"Payment",debit:0,credit:amount})}});
-  cashTransactions.forEach(x=>{
-    const amount=Number(x.amount||0);if(!amount)return;
-    if(x.type==="bank_deposit"){
-      rows.push({date:x.dateKey||"",particulars:"Cash जमा — "+(x.bankName||"Bank"),voucher:isBank?"Contra (Receipt)":"Contra (Payment)",debit:isBank?amount:0,credit:isBank?0:amount});
-    }else if(!isBank){rows.push({date:x.dateKey||"",particulars:x.note||"Cash Expense",voucher:"Payment",debit:0,credit:amount})}
-  });
-  return rows.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-}
-function renderBook(book){
-  const prefix=book==="bank"?"bank":"cash",from=$(prefix+"From")?.value||"",to=$(prefix+"To")?.value||"";
-  const rows=buildBookEntries(book),filtered=rows.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to));
-  let bal=0,ins=0,outs=0;
-  const html=filtered.map(x=>{bal+=x.debit-x.credit;ins+=x.debit;outs+=x.credit;return `<tr><td>${esc(x.date||"-")}</td><td>${esc(x.particulars)}</td><td>${esc(x.voucher)}</td><td>${x.debit?money(x.debit):"-"}</td><td>${x.credit?money(x.credit):"-"}</td><td><b>${money(bal)}</b></td></tr>`}).join("");
-  $(prefix+"BookRows").innerHTML=html||'<tr><td colspan="6">इस अवधि में कोई लेन-देन नहीं है।</td></tr>';
-  $(prefix+"BookIn").textContent=money(ins);$(prefix+"BookOut").textContent=money(outs);$(prefix+"BookClosing").textContent=money(bal);
-}
-function renderLedgerSummary(){
-  const balances=accountBalances();
-  $("ledgerSummaryRows").innerHTML=balances.map(b=>{const d=Math.max(0,b.net),c=Math.max(0,-b.net);return `<tr><td><b>${esc(b.ledger.name)}</b></td><td>${esc(b.ledger.group||"")}</td><td>${d?money(d):"-"}</td><td>${c?money(c):"-"}</td><td>${money(Math.abs(b.net))}</td></tr>`}).join("")||'<tr><td colspan="5">कोई Ledger उपलब्ध नहीं है।</td></tr>';
-  renderAccountingEngine();
-}
-function render(){
-  if($("vDate")&&!$("vDate").value)$("vDate").value=dateKey();
-  if($("todayStamp"))$("todayStamp").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
-  if($("pendingUserRows")){
-    $("pendingUserRows").innerHTML=pendingUsers.map(u=>`<tr><td>${esc(u.name||"-")}</td><td>${esc(u.phone||"-")}</td><td>${esc(u.email||"-")}</td><td>${u.createdAt?.seconds?new Date(u.createdAt.seconds*1000).toLocaleString("en-IN"):"-"}</td><td><button class="green" data-user-approve="${esc(u.id)}">Approve</button><button class="red" data-user-reject="${esc(u.id)}">Reject</button></td></tr>`).join("")||'<tr><td colspan="5">कोई Pending Registration नहीं है।</td></tr>';
-    $("approvedUserRows").innerHTML=approvedUsers.map(u=>`<tr><td>${esc(u.name||"-")}</td><td>${esc(u.email||"-")}</td><td>${esc(u.status||"-")}</td></tr>`).join("")||'<tr><td colspan="3">अभी कोई Approved User नहीं है।</td></tr>';
-  }
-  const paidIds=new Set(fees.map(p=>p.studentId));
-  const feeTotal=fees.reduce((a,p)=>a+Number(p.amount||0),0);
-  const salesTotal=sales.reduce((a,p)=>a+Number(p.total||0),0);
-  const purchaseTotal=purchases.reduce((a,p)=>a+Number(p.total||0),0);
-  $("total").textContent=students.length+" / 10";$("feeAmount").textContent=money(feeTotal);
-  $("salesAmount").textContent=money(salesTotal);$("purchaseAmount").textContent=money(purchaseTotal);
-  $("feePending").textContent=students.filter(s=>s.active!==false&&!paidIds.has(s.id)).length;
-  $("salesCount").textContent=sales.length;$("purchaseCount").textContent=purchases.length;$("shopDifference").textContent=money(salesTotal-purchaseTotal);
-  $("rFees").textContent=money(feeTotal);$("rSales").textContent=money(salesTotal);$("rPurchases").textContent=money(purchaseTotal);$("rDiff").textContent=money(salesTotal-purchaseTotal);
-
-  const cashIn=cashIncomeTotal(),cashOut=cashOutTotal(),netCash=cashIn-cashOut,bankBal=currentBankBalance();
-  $("netCashBalance").textContent=money(netCash);$("netCashBalance").className=netCash<0?"balance-negative":"balance-positive";
-  $("bankBalance").textContent=money(bankBal);$("bankBalance").className=bankBal<0?"balance-negative":"balance-positive";
-  $("cashIncomeTotal").textContent=money(cashIn);$("cashOutTotal").textContent=money(cashOut);
-
-  $("cashTransactionRows").innerHTML=cashTransactions.slice().sort((a,b)=>String(b.dateKey||"").localeCompare(String(a.dateKey||""))).map(x=>`<tr><td>${esc(x.dateKey||"-")}</td><td>${x.type==="bank_deposit"?"बैंक में जमा":"भुगतान / खर्च"}</td><td>${esc(x.note||"-")}</td><td>${money(x.amount)}</td></tr>`).join("")||'<tr><td colspan="4">अभी कोई भुगतान या बैंक जमा रिकॉर्ड नहीं है।</td></tr>';
-
-  $("studentRows").innerHTML=students.map(s=>{
-    const done=paidIds.has(s.id),rem=`नमस्ते ${s.name}, आपकी Technical Library की ${month()} माह की ${money(s.monthlyFee||500)} फीस Pending है। कृपया फीस जमा करें। धन्यवाद।`;
-    return `<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${money(s.monthlyFee||500)}</td><td><span class="pill ${done?"":"pending"}">${done?"Paid":"Pending"}</span></td><td>${done?"":`<button class="green" data-fee="${s.id}">Cash Paid</button><a target="_blank" rel="noopener" href="${wa(s.phone,rem)}"><button class="secondary">Reminder</button></a>`}<button class="red" data-student-del="${s.id}">Delete</button></td></tr>`;
-  }).join("")||'<tr><td colspan="5">अभी विद्यार्थी नहीं हैं।</td></tr>';
-  $("feeRows").innerHTML=fees.map(p=>`<tr><td>${p.paymentDate?.seconds?new Date(p.paymentDate.seconds*1000).toLocaleString("en-IN"):"अभी"}</td><td>${esc(p.studentName)}</td><td>${esc(p.month)}</td><td>${money(p.amount)}</td><td>${esc(p.paymentMode||"cash")}</td></tr>`).join("")||'<tr><td colspan="5">इस माह फीस जमा नहीं हुई।</td></tr>';
-
-  $("saleRows").innerHTML=sales.map(x=>`<tr><td>${esc(x.dateKey)}</td><td>${esc(x.itemName)}</td><td>${x.quantity}</td><td>${money(x.rate)}</td><td>${money(x.total)}</td><td>${esc(x.customer||"-")}</td><td>${esc(x.paymentMode)}</td></tr>`).join("")||'<tr><td colspan="7">इस माह बिक्री रिकॉर्ड नहीं है।</td></tr>';
-  $("purchaseRows").innerHTML=purchases.map(x=>`<tr><td>${esc(x.dateKey)}</td><td>${esc(x.itemName)}</td><td>${x.quantity}</td><td>${money(x.rate)}</td><td>${money(x.total)}</td><td>${esc(x.supplier||"-")}</td><td>${esc(x.paymentMode)}</td></tr>`).join("")||'<tr><td colspan="7">इस माह खरीद रिकॉर्ड नहीं है।</td></tr>';
-
-  const productOptions='<option value="">सामान चुनें</option>'+products.map(x=>`<option value="${x.id}">${esc(x.name)} — उपलब्ध: ${Number(x.stockQty||0)} ${esc(x.unit||"पीस")}</option>`).join("");
-  ["saleItem","purchaseItem"].forEach(id=>{const old=$(id).value;$(id).innerHTML=productOptions;if(products.some(x=>x.id===old))$(id).value=old});
-  $("stockRows").innerHTML=products.map(x=>{const q=Number(x.stockQty||0),low=Number(x.lowStock||0),isLow=q<=low;return `<tr><td>${esc(x.name)}</td><td>${esc(x.barcode||"-")}</td><td>${q} ${esc(x.unit||"पीस")}</td><td>${low}</td><td><span class="pill ${isLow?"pending":""}">${isLow?"Low Stock":"Available"}</span></td></tr>`}).join("")||'<tr><td colspan="5">अभी कोई सामान नहीं जोड़ा गया है।</td></tr>';
-
-  ["saleCustomer","ledgerCustomer"].forEach(id=>{const old=$(id).value;$(id).innerHTML=(id==="saleCustomer"?'<option value="">Walk-in / बिना खाते की बिक्री</option>':'<option value="">सभी ग्राहक</option>')+customers.map(c=>`<option value="${c.id}">${esc(c.name)}${c.phone?" - "+esc(c.phone):""}${id==="saleCustomer"?` | ${Number(c.loyaltyPoints||0)} पॉइंट`:""}</option>`).join("");if(customers.some(c=>c.id===old))$(id).value=old});
-  updateSaleLoyaltyPreview();
-  const receiptEl=$("receiptCustomer"),receiptOld=receiptEl.value;
-  const customerOptions=customers.map(c=>{
-    const name=c.name||c.customerName||c.partyName||"बिना नाम वाला ग्राहक";
-    return `<option value="customer|${esc(c.id)}">${esc(name)}${c.phone?" - "+esc(c.phone):""}</option>`;
-  }).join("");
-  const studentOptions=students.filter(s=>s.active!==false).map(s=>{
-    const name=s.name||s.studentName||"बिना नाम वाला विद्यार्थी";
-    return `<option value="student|${esc(s.id)}">${esc(name)}${s.phone?" - "+esc(s.phone):""}</option>`;
-  }).join("");
-  receiptEl.innerHTML=`<option value="">नाम चुनें</option><optgroup label="दुकान के Customer">${customerOptions||'<option disabled>कोई दुकान Customer नहीं मिला</option>'}</optgroup><optgroup label="Technical Library विद्यार्थी">${studentOptions||'<option disabled>कोई सक्रिय विद्यार्थी नहीं मिला</option>'}</optgroup>`;
-  const validReceiptValues=[...customers.map(c=>"customer|"+c.id),...students.filter(s=>s.active!==false).map(s=>"student|"+s.id)];
-  if(validReceiptValues.includes(receiptOld))receiptEl.value=receiptOld;
-
-  const customerStats=customers.map(c=>{
-    const cs=allSales.filter(x=>x.customerId===c.id),orderApps=serviceApplications.filter(a=>a.customerUid&&a.customerUid===c.authUid&&Number(a.serviceFee||0)>0);
-    const gross=cs.reduce((a,x)=>a+Number(x.total||0),0)+orderApps.reduce((a,x)=>a+Number(x.serviceFee||0),0);
-    const paidAtSale=cs.reduce((a,x)=>a+Number(x.paidAmount??(x.paymentMode==="credit"?0:(x.total||0))),0);
-    const receipts=customerReceipts.filter(x=>x.customerId===c.id).reduce((a,x)=>a+Number(x.amount||0),0);
-    return {...c,gross,paid:paidAtSale+receipts,balance:Math.max(0,gross-paidAtSale-receipts)};
-  });
-  if($("accCash"))$("accCash").textContent=money(currentNetCash());
-  if($("accBank"))$("accBank").textContent=money(currentBankBalance());
-  if($("accSales"))$("accSales").textContent=money(sales.reduce((a,x)=>a+Number(x.total||0),0));
-  if($("accPurchase"))$("accPurchase").textContent=money(purchases.reduce((a,x)=>a+Number(x.total||0),0));
-  buildDayBook();
-  renderBook("cash");renderBook("bank");renderLedgerSummary();
-  $("customerRows").innerHTML=customerStats.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||"-")}</td><td>${money(c.gross)}</td><td>${money(c.paid)}</td><td><b>${money(c.balance)}</b></td><td><b style="color:${c.balance>0?'#b45309':'#15803d'}">${c.balance>0?(c.paid>0?'Partial / आंशिक':'Credit / उधार'):'Paid / जमा'}</b></td><td>${c.balance>0?`<button type="button" class="green" data-customer-pay="${esc(c.id)}">जमा करें</button> `:""}<button type="button" class="secondary" data-customer-history="${esc(c.id)}">History देखें</button></td></tr>`).join("")||'<tr><td colspan="7">अभी कोई ग्राहक खाता नहीं है।</td></tr>';
-  document.querySelectorAll("[data-customer-history]").forEach(b=>b.onclick=()=>showCustomerHistory(b.dataset.customerHistory));
-  $("creditBookRows").innerHTML=customerStats.filter(c=>c.balance>0).sort((a,b)=>b.balance-a.balance).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||"-")}</td><td>${money(c.gross)}</td><td>${money(c.paid)}</td><td><b>${money(c.balance)}</b></td><td><button class="green" data-customer-pay="${esc(c.id)}">भुगतान जमा करें</button> <button class="secondary" data-customer-history="${esc(c.id)}">Ledger</button></td></tr>`).join("")||'<tr><td colspan="6">कोई बकाया ग्राहक नहीं है।</td></tr>';
-  $("creditBookTotal").textContent=money(customerStats.reduce((n,c)=>n+c.balance,0));
-  document.querySelectorAll("[data-customer-pay]").forEach(b=>b.onclick=()=>recordCustomerPayment(b.dataset.customerPay));
-
-  const loyaltyEarned=loyaltyTransactions.reduce((a,x)=>a+Number(x.earnedPoints||0),0);
-  const loyaltyRedeemed=loyaltyTransactions.reduce((a,x)=>a+Number(x.redeemedPoints||0),0);
-  const loyaltyAvailable=customers.reduce((a,c)=>a+Math.max(0,Number(c.loyaltyPoints||0)),0);
-  $("loyaltyCustomerCount").textContent=customers.filter(c=>Number(c.loyaltyPoints||0)>0).length;
-  $("loyaltyPointsTotal").textContent=loyaltyAvailable.toLocaleString("en-IN");
-  $("loyaltyEarnedTotal").textContent=loyaltyEarned.toLocaleString("en-IN");
-  $("loyaltyRedeemedTotal").textContent=loyaltyRedeemed.toLocaleString("en-IN");
-  $("loyaltyCustomerRows").innerHTML=customers.slice().sort((a,b)=>Number(b.loyaltyPoints||0)-Number(a.loyaltyPoints||0)).map(c=>{const pts=Math.max(0,Number(c.loyaltyPoints||0));return `<tr><td>${esc(c.name||"-")}</td><td>${esc(c.phone||"-")}</td><td><b>${pts}</b></td><td>${money(pts*LOYALTY_RULES.valuePerPoint)}</td><td>${LOYALTY_RULES.minRedeem} पॉइंट</td></tr>`}).join("")||'<tr><td colspan="5">अभी कोई Customer Account नहीं है।</td></tr>';
-  $("loyaltyTransactionRows").innerHTML=loyaltyTransactions.slice().sort((a,b)=>String(b.dateKey||"").localeCompare(String(a.dateKey||""))).map(x=>`<tr><td>${esc(x.dateKey||"-")}</td><td>${esc(x.customerName||"-")}</td><td>${esc(x.saleId||"-")}</td><td>${Number(x.earnedPoints||0)}</td><td>${Number(x.redeemedPoints||0)}</td><td>${money(x.discountAmount||0)}</td><td>${Number(x.balanceAfter||0)}</td></tr>`).join("")||'<tr><td colspan="7">अभी Loyalty Transaction नहीं है।</td></tr>';
-
-  const ledgerId=$("ledgerCustomer").value,ledger=[];
-  allSales.filter(x=>x.customerId&&(!ledgerId||x.customerId===ledgerId)).forEach(x=>ledger.push({date:x.dateKey,name:x.customerName||"",desc:x.itemName+" × "+x.quantity,debit:Number(x.total||0),credit:Number(x.paidAmount??(x.paymentMode==="credit"?0:(x.total||0))),mode:x.paymentMode||"sale"}));
-  serviceApplications.filter(a=>Number(a.serviceFee||0)>0&&customers.some(c=>c.authUid===a.customerUid&&(!ledgerId||c.id===ledgerId))).forEach(a=>ledger.push({date:a.createdDate||"",name:a.customerName||"",desc:"Service Order — "+(a.serviceName||a.applicationNo||"Order"),debit:Number(a.serviceFee||0),credit:0,mode:"credit"}));
-  customerReceipts.filter(x=>!ledgerId||x.customerId===ledgerId).forEach(x=>ledger.push({date:x.dateKey,name:x.customerName||"",desc:x.note||"ग्राहक से भुगतान जमा",debit:0,credit:Number(x.amount||0),mode:x.paymentMode||"cash"}));
-  ledger.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  $("ledgerRows").innerHTML=ledger.map(x=>`<tr><td>${esc(x.date||"-")}</td><td>${esc(x.name)}</td><td>${esc(x.desc)}</td><td>${money(x.debit)}</td><td>${money(x.credit)}</td><td>${esc(x.mode)}</td></tr>`).join("")||'<tr><td colspan="6">इस ग्राहक का लेन-देन नहीं है।</td></tr>';
-
-  $("partyPaymentRows").innerHTML=partyPayments.slice().sort((a,b)=>String(b.dateKey||"").localeCompare(String(a.dateKey||""))).map(x=>`<tr><td>${esc(x.dateKey||"-")}</td><td>${x.partyType==="customer"?"Customer":"Supplier"}</td><td>${esc(x.partyName)}</td><td>${esc(x.note||"भुगतान")}</td><td>${money(x.amount)}</td><td>${esc(x.paymentMode)}</td><td><button class="red" data-delete-payment="partyPayments" data-delete-id="${esc(x.id)}">🗑️ Delete</button></td></tr>`).join("")||'<tr><td colspan="7">अभी कोई भुगतान रिकॉर्ड नहीं है।</td></tr>';
-
-  populatePartyPaymentDropdown();
-
-  document.querySelectorAll("[data-delete-payment]").forEach(b=>b.onclick=()=>deletePaymentEntry(b.dataset.deletePayment,b.dataset.deleteId));
-
-  document.querySelectorAll("[data-fee]").forEach(b=>b.onclick=()=>markFeePaid(b.dataset.fee));
-  document.querySelectorAll("[data-student-del]").forEach(b=>b.onclick=()=>removeStudent(b.dataset.studentDel));
-}
-
-async function deletePaymentEntry(collectionName,id){
-  if(!["customerPayments","partyPayments"].includes(collectionName)||!id)return;
-  const entry=collectionName==="customerPayments"?customerReceipts.find(x=>x.id===id):partyPayments.find(x=>x.id===id);
-  if(!entry){say("यह भुगतान रिकॉर्ड नहीं मिला।",true);return}
-  const who=entry.customerName||entry.partyName||"Party";
-  const ok=window.confirm(`क्या आप यह भुगतान रिकॉर्ड हटाना चाहते हैं?\\nनाम: ${who}\\nराशि: ${money(entry.amount)}\\n\\nहटाने पर Customer/Supplier Ledger और Cash/Bank Book दोबारा गणना होंगे।`);
-  if(!ok)return;
-  try{
-    await deleteDoc(doc(db,collectionName,id));
-    await load();
-    if(activeLedgerCustomerId)showCustomerHistory(activeLedgerCustomerId);
-    say("भुगतान एंट्री हट गई। Ledger और Cash/Bank Book अपडेट हो गए।");
-  }catch(e){say("एंट्री हट नहीं सकी: "+(e.message||e),true)}
-}
-
-function populatePartyPaymentDropdown(){
-  const type=$("payPartyType")?.value||"customer";
-  const select=$("payPartyName");
-  if(!select)return;
-  let names=[];
-  if(type==="customer"){
-    names=customers.map(x=>x.name).filter(Boolean);
-  }else{
-    // Supplier master अलग उपलब्ध नहीं है; Purchase और पुराने Supplier payment records से सभी नाम लें।
-    names=[...allPurchases.map(x=>x.supplier),...partyPayments.filter(x=>x.partyType==="supplier").map(x=>x.partyName)].filter(Boolean);
-  }
-  const unique=[...new Set(names.map(n=>String(n).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"hi"));
-  const previous=select.value;
-  select.innerHTML='<option value="">नाम चुनें</option>'+unique.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
-  if(unique.includes(previous))select.value=previous;
-  select.disabled=unique.length===0;
-  if(!unique.length)select.innerHTML='<option value="">'+(type==="customer"?"कोई Customer उपलब्ध नहीं":"कोई Supplier उपलब्ध नहीं")+'</option>';
-}
-
-let activeLedgerCustomerId=null;
-function getCustomerLedgerStatement(customerId){
-  const c=customers.find(x=>x.id===customerId);
-  if(!c)return null;
-  const name=c.name||c.customerName||"ग्राहक";
-  const rows=[];
-  const customerSales=allSales.filter(x=>x.customerId===customerId);
-  customerSales.forEach(x=>{
-    const total=Number(x.total||0);
-    const paid=Number(x.paidAmount??(x.paymentMode==="credit"?0:total));
-    rows.push({date:x.dateKey||"",desc:`बिक्री: ${x.itemName||"सामान"} × ${x.quantity||0}`,debit:total,credit:paid,out:0,mode:x.paymentMode||"-"});
-  });
-  const receipts=customerReceipts.filter(x=>x.customerId===customerId);
-  receipts.forEach(x=>rows.push({date:x.dateKey||"",desc:"ग्राहक से भुगतान जमा",debit:0,credit:Number(x.amount||0),out:0,mode:x.paymentMode||"-",deleteCollection:"customerPayments",deleteId:x.id}));
-  partyPayments.filter(x=>x.partyType==="customer"&&String(x.partyName||"").trim().toLowerCase()===String(name).trim().toLowerCase())
-    .forEach(x=>rows.push({date:x.dateKey||"",desc:x.note||"Customer को भुगतान",debit:0,credit:0,out:Number(x.amount||0),mode:x.paymentMode||"-",deleteCollection:"partyPayments",deleteId:x.id}));
-  rows.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  const gross=customerSales.reduce((a,x)=>a+Number(x.total||0),0);
-  const salePaid=customerSales.reduce((a,x)=>a+Number(x.paidAmount??(x.paymentMode==="credit"?0:(x.total||0))),0);
-  const received=receipts.reduce((a,x)=>a+Number(x.amount||0),0);
-  const paid=salePaid+received, due=Math.max(0,gross-paid);
-  return {customer:c,name,rows,gross,paid,due};
-}
-function showCustomerHistory(customerId){
-  const statement=getCustomerLedgerStatement(customerId);
-  const c=statement?.customer;
-  if(!statement){say("Customer नहीं मिला।",true);return}
-  activeLedgerCustomerId=customerId;
-  const {name,rows,gross,paid,due}=statement;
-  $("customerHistoryTitle").textContent=`${name} | मोबाइल: ${c.phone||"-"} | पता: ${c.address||"-"}`;
-  $("historySalesTotal").textContent=money(gross);
-  $("historyPaidTotal").textContent=money(paid);
-  $("historyDueTotal").textContent=money(due);
-  $("customerHistoryRows").innerHTML=rows.map(x=>`<tr><td>${esc(x.date||"-")}</td><td>${esc(x.desc)}</td><td>${x.debit?money(x.debit):"-"}</td><td>${x.credit?money(x.credit):"-"}</td><td>${x.out?money(x.out):"-"}</td><td>${esc(x.mode)}</td><td>${x.deleteId?`<button class="red" data-delete-payment="${esc(x.deleteCollection)}" data-delete-id="${esc(x.deleteId)}">🗑️ Delete</button>`:"-"}</td></tr>`).join("")||'<tr><td colspan="7">इस ग्राहक की अभी कोई History नहीं है।</td></tr>';
-  $("customerHistoryPanel").classList.remove("hidden");
-  $("customerHistoryPanel").scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("closeCustomerHistory").onclick=()=>$("customerHistoryPanel").classList.add("hidden");
-function customerLedgerMessage(statement){
-  const {customer,name,rows,gross,paid,due}=statement;
-  const lines=[
-    "TECHNICAL LIBRARY",
-    "ग्राहक लेजर स्टेटमेंट",
-    "ग्राहक: "+name,
-    "मोबाइल: "+(customer.phone||"-"),
-    "पता: "+(customer.address||"-"),
-    "--------------------------------",
-    "तारीख | विवरण | बिक्री/उधार | जमा | ग्राहक को भुगतान"
-  ];
-  rows.forEach(x=>lines.push(
-    (x.date||"-")+" | "+x.desc+" | "+
-    (x.debit?money(x.debit):"-")+" | "+
-    (x.credit?money(x.credit):"-")+" | "+
-    (x.out?money(x.out):"-")
-  ));
-  lines.push(
-    "--------------------------------",
-    "कुल बिक्री/उधार: "+money(gross),
-    "कुल जमा: "+money(paid),
-    "बाकी बकाया: "+money(due),
-    "",
-    "यह स्टेटमेंट हमारे उपलब्ध रिकॉर्ड के अनुसार है। किसी अंतर के लिए कृपया संपर्क करें।"
-  );
-  return lines.join("\\n");
-}
-$("printCustomerHistory").onclick=()=>{
-  if(!activeLedgerCustomerId){say("पहले किसी Customer की History खोलें।",true);return}
-  const st=getCustomerLedgerStatement(activeLedgerCustomerId);
-  if(!st){say("Customer Ledger उपलब्ध नहीं है।",true);return}
-  const w=window.open("","_blank","width=900,height=700");
-  if(!w){say("Print Window खुल नहीं पाई। कृपया Browser में Pop-ups Allow करें।",true);return}
-  const bodyRows=st.rows.map(x=>`<tr><td>${esc(x.date||"-")}</td><td>${esc(x.desc)}</td><td>${x.debit?money(x.debit):"-"}</td><td>${x.credit?money(x.credit):"-"}</td><td>${x.out?money(x.out):"-"}</td><td>${esc(x.mode)}</td></tr>`).join("");
-  w.document.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Customer Ledger - ${esc(st.name)}</title><style>body{font-family:Arial,sans-serif;color:#172033;padding:24px}h2{margin-bottom:4px}p{margin:5px 0}.meta{margin:18px 0}.totals{display:flex;gap:28px;margin:18px 0;font-weight:bold}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccd5df;padding:8px;text-align:left;font-size:12px}th{background:#edf2f6}.foot{margin-top:28px;font-size:11px;color:#555}@media print{button{display:none}}</style></head><body><h2>TECHNICAL LIBRARY</h2><h3>ग्राहक लेजर स्टेटमेंट</h3><div class="meta"><p><b>ग्राहक:</b> ${esc(st.name)}</p><p><b>मोबाइल:</b> ${esc(st.customer.phone||"-")}</p><p><b>पता:</b> ${esc(st.customer.address||"-")}</p><p><b>स्टेटमेंट तारीख:</b> ${new Date().toLocaleDateString("en-IN")}</p></div><div class="totals"><span>कुल बिक्री: ${money(st.gross)}</span><span>कुल जमा: ${money(st.paid)}</span><span>बाकी बकाया: ${money(st.due)}</span></div><table><thead><tr><th>तारीख</th><th>विवरण</th><th>बिक्री / उधार</th><th>जमा</th><th>ग्राहक को भुगतान</th><th>माध्यम</th></tr></thead><tbody>${bodyRows||'<tr><td colspan="6">कोई लेन-देन नहीं</td></tr>'}</tbody></table><p class="foot">यह स्टेटमेंट हमारे उपलब्ध रिकॉर्ड के अनुसार तैयार किया गया है। किसी अंतर के लिए कृपया संपर्क करें।</p><script>window.onload=()=>window.print()<\\/script></body></html>`);
-  w.document.close();
-};
-$("whatsappCustomerLedger").onclick=()=>{
-  if(!activeLedgerCustomerId){say("पहले किसी Customer की History खोलें।",true);return}
-  const st=getCustomerLedgerStatement(activeLedgerCustomerId);
-  if(!st){say("Customer Ledger उपलब्ध नहीं है।",true);return}
-  const phone=String(st.customer.phone||"").replace(/\\D/g,"");
-  if(phone.length<10){say("इस ग्राहक का सही WhatsApp मोबाइल नंबर उपलब्ध नहीं है। पहले Customer Profile में नंबर अपडेट करें।",true);return}
-  const waPhone=phone.length===10?"91"+phone:phone;
-  const url="https://wa.me/"+waPhone+"?text="+encodeURIComponent(customerLedgerMessage(st));
-  window.open(url,"_blank","noopener");
-};
-
-async function recordCustomerPayment(customerId){
-  const c=customers.find(x=>x.id===customerId);if(!c){say("Customer नहीं मिला।",true);return}
-  const statement=getCustomerLedgerStatement(customerId);
-  const due=Number(statement?.due||0);
-  if(due<=0){say("इस ग्राहक का कोई बकाया नहीं है।");return}
-  const raw=window.prompt(`ग्राहक: ${c.name}\\nबाकी बकाया: ${money(due)}\\nजमा राशि लिखें:`,String(due));
-  if(raw===null)return;
-  const amount=Math.round(Number(raw)*100)/100;
-  if(!Number.isFinite(amount)||amount<=0||amount>due){say("सही जमा राशि लिखें। राशि बकाया से अधिक नहीं हो सकती।",true);return}
-  const choice=window.prompt("भुगतान का तरीका चुनें:\\n1 = Cash\\n2 = PhonePe / UPI\\n3 = Bank Transfer\\n4 = Card / POS","1");
-  if(choice===null)return;
-  const modes={"1":"cash","2":"UPI","3":"bank","4":"card"},mode=modes[String(choice).trim()];
-  if(!mode){say("भुगतान का सही तरीका चुनें।",true);return}
-  try{
-    await addDoc(collection(db,"customerPayments"),{customerId,customerName:c.name,amount,paymentMode:mode,dateKey:dateKey(),paymentDate:serverTimestamp(),createdAt:serverTimestamp(),source:"customer_page",note:"Customer account receipt"});
-    await load();
-    say(`${money(amount)} जमा हो गए। ${mode==="cash"?"Cash Book": "Bank Book"} और Customer Ledger अपडेट हो गए।`);
-  }catch(e){say("भुगतान सेव नहीं हुआ: "+e.message,true)}
-}
-
-$("addCustomer").onclick=async()=>{
-  const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),address=$("customerAddress").value.trim();
-  if(!name){say("ग्राहक का नाम भरें।",true);return}
-  if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase()&&String(c.phone||"")===phone)){say("यह ग्राहक पहले से मौजूद है।",true);return}
-  try{await addDoc(collection(db,"customers"),{name,phone,address,loyaltyPoints:0,createdAt:serverTimestamp()});$("customerName").value=$("customerPhone").value=$("customerAddress").value="";await load();say("ग्राहक का खाता बन गया।")}
-  catch(e){say("ग्राहक सेव नहीं हुआ: "+e.message,true)}
-};
-
-$("saveReceipt").onclick=async()=>{
-  const selected=$("receiptCustomer").value,amount=Number($("receiptAmount").value),mode=$("receiptMode").value;
-  if(!selected||!Number.isFinite(amount)||amount<=0){say("Customer या Library विद्यार्थी चुनें और सही जमा राशि भरें।",true);return}
-  const [type,id]=selected.split("|");
-  try{
-    if(type==="student"){
-      const s=students.find(x=>x.id===id);if(!s){say("Library विद्यार्थी नहीं मिला।",true);return}
-      const fee=Number(s.monthlyFee||500),alreadyPaid=fees.some(p=>p.studentId===id&&p.month===month());
-      if(alreadyPaid){say("इस विद्यार्थी की इस माह की फीस पहले से Paid है।",true);return}
-      if(Math.abs(amount-fee)>0.009){say("इस महीने की पूरी Library फीस जमा करें: "+money(fee),true);return}
-      await addDoc(collection(db,"payments"),{studentId:id,studentName:s.name,amount:fee,paymentMode:mode,paymentDate:serverTimestamp(),month:month(),status:"paid"});
-      $("receiptAmount").value="";await load();say("Library विद्यार्थी की फीस खाते में जमा हो गई।");
-      if(s.phone)window.open(wa(s.phone,`नमस्ते ${s.name}, ${month()} माह की ${money(fee)} Library फीस प्राप्त हो गई है। धन्यवाद! - Technical Library`),"_blank","noopener");
-    }else if(type==="customer"){
-      const c=customers.find(x=>x.id===id);if(!c){say("Customer नहीं मिला।",true);return}
-      const custSales=allSales.filter(x=>x.customerId===id),gross=custSales.reduce((a,x)=>a+Number(x.total||0),0);
-      const paid=custSales.reduce((a,x)=>a+Number(x.paidAmount??(x.paymentMode==="credit"?0:(x.total||0))),0)+customerReceipts.filter(x=>x.customerId===id).reduce((a,x)=>a+Number(x.amount||0),0);
-      const due=Math.max(0,gross-paid);if(amount>due){say("जमा राशि बकाया से अधिक है। वर्तमान बकाया: "+money(due),true);return}
-      await addDoc(collection(db,"customerPayments"),{customerId:id,customerName:c.name,amount,paymentMode:mode,dateKey:dateKey(),paymentDate:serverTimestamp(),createdAt:serverTimestamp()});
-      $("receiptAmount").value="";await load();say("Customer का भुगतान खाते में जमा हो गया।");
-    }
-  }catch(e){say("भुगतान सेव नहीं हुआ: "+e.message,true)}
-};
-
-$("payPartyType").onchange=()=>{populatePartyPaymentDropdown();};
-
-$("savePartyPayment").onclick=async()=>{
-  const partyType=$("payPartyType").value,partyName=$("payPartyName").value.trim();
-  const amount=Number($("partyPayAmount").value),paymentMode=$("partyPayMode").value,note=$("partyPayNote").value.trim();
-  if(!partyName||!Number.isFinite(amount)||amount<=0){say("Customer / Supplier का नाम और सही भुगतान राशि भरें।",true);return}
-  const available=paymentMode==="cash"?currentNetCash():currentBankBalance();
-  if(amount>available){say((paymentMode==="cash"?"Cash":"Bank")+" Balance में पर्याप्त राशि नहीं है। उपलब्ध: "+money(available),true);return}
-  try{
-    await addDoc(collection(db,"partyPayments"),{partyType,partyName,amount,paymentMode,note,dateKey:dateKey(),createdAt:serverTimestamp()});
-    $("payPartyName").value="";$("partyPayAmount").value="";$("partyPayNote").value="";
-    await load();say(partyType==="customer"?"Customer को भुगतान सेव हो गया।":"Supplier को भुगतान सेव हो गया।");
-  }catch(e){say("भुगतान सेव नहीं हुआ: "+e.message,true)}
-};
-
-async function saveCashTransaction(type){
-  const amount=Number(type==="expense"?$("cashExpenseAmount").value:$("bankDepositAmount").value);
-  const note=type==="expense"?$("cashExpenseNote").value.trim():("बैंक जमा"+($("bankName").value.trim()?" - "+$("bankName").value.trim():""));
-  if(!Number.isFinite(amount)||amount<=0){say("कृपया सही राशि भरें।",true);return}
-  if(amount>currentNetCash()){say("Net Cash में पर्याप्त राशि नहीं है। उपलब्ध: "+money(currentNetCash()),true);return}
-  try{
-    await addDoc(collection(db,"cashTransactions"),{type,amount,note,dateKey:dateKey(),createdAt:serverTimestamp()});
-    if(type==="expense"){$("cashExpenseAmount").value="";$("cashExpenseNote").value=""}
-    else{$("bankDepositAmount").value="";$("bankName").value=""}
-    await load();say(type==="expense"?"भुगतान / खर्च दर्ज हो गया।":"बैंक जमा दर्ज हो गया। Net Cash कम और Bank Balance बढ़ गया।");
-  }catch(e){say("लेन-देन सेव नहीं हुआ: "+e.message,true)}
-}
-$("saveCashExpense").onclick=()=>saveCashTransaction("expense");
-$("saveBankDeposit").onclick=()=>saveCashTransaction("bank_deposit");
-
-$("addProduct").onclick=async()=>{
-  const name=$("productName").value.trim(),barcode=$("productBarcode").value.trim(),stock=Number($("openingStock").value),low=Number($("lowStock").value),unit=$("productUnit").value;
-  if(!name||!Number.isInteger(stock)||stock<0||!Number.isInteger(low)||low<0){say("सामान का नाम और सही पूर्ण संख्या में स्टॉक/Warning सीमा भरें।",true);return}
-  if(products.some(x=>String(x.name).toLowerCase()===name.toLowerCase())){say("यह सामान पहले से मौजूद है।",true);return}
-  if(barcode&&products.some(x=>String(x.barcode||"")===barcode)){say("यह Barcode पहले से किसी दूसरे सामान को दिया गया है।",true);return}
-  try{await addDoc(collection(db,"products"),{name,barcode,stockQty:stock,lowStock:low,unit,createdAt:serverTimestamp()});$("productName").value="";$("productBarcode").value="";$("openingStock").value=0;await load();say("नया सामान Stock में जोड़ दिया गया।")}
-  catch(e){say("सामान सेव नहीं हुआ: "+e.message,true)}
-};
-
-$("addStudent").onclick=async()=>{
-  const name=$("sname").value.trim(),phone=$("phone").value.trim(),fee=Number($("fee").value);
-  if(!name||!phone||!Number.isFinite(fee)||fee<=0){say("नाम, मोबाइल और सही फीस भरें।",true);return}
-  if(students.length>=10){say("अधिकतम 10 विद्यार्थी ही जोड़े जा सकते हैं।",true);return}
-  try{await addDoc(collection(db,"students"),{name,phone,monthlyFee:fee,active:true,createdAt:serverTimestamp()});$("sname").value="";$("phone").value="";$("fee").value=500;await load();say("विद्यार्थी जोड़ दिया गया।")}
-  catch(e){say(e.message,true)}
-};
-async function markFeePaid(id){
-  const s=students.find(x=>x.id===id);if(!s||!confirm(`${s.name} की ${month()} माह की ${money(s.monthlyFee||500)} Cash फीस Paid दर्ज करें?`))return;
-  try{await addDoc(collection(db,"payments"),{studentId:id,studentName:s.name,amount:Number(s.monthlyFee||500),paymentMode:"cash",paymentDate:serverTimestamp(),month:month(),status:"paid"});await load();window.open(wa(s.phone,`नमस्ते ${s.name}, ${month()} माह की ${money(s.monthlyFee||500)} फीस प्राप्त हो गई है। धन्यवाद! - Technical Library`),"_blank","noopener");say("फीस सेव हो गई। WhatsApp में Send दबाकर धन्यवाद संदेश भेजें।")}
-  catch(e){say(e.message,true)}
-}
-async function removeStudent(id){
-  const s=students.find(x=>x.id===id);if(!s||!confirm(s.name+" को विद्यार्थी सूची से हटाएं? पुराने payment records सुरक्षित रहेंगे।"))return;
-  try{await deleteDoc(doc(db,"students",id));await load();say("विद्यार्थी हटा दिया गया।")}catch(e){say(e.message,true)}
-}
-$("allReminders").onclick=()=>{
-  const ids=new Set(fees.map(p=>p.studentId)),pending=students.filter(s=>s.active!==false&&!ids.has(s.id));
-  $("reminders").innerHTML=pending.map(s=>`<p><a target="_blank" rel="noopener" href="${wa(s.phone,`नमस्ते ${s.name}, आपकी Technical Library की ${month()} माह की ${money(s.monthlyFee||500)} फीस Pending है। कृपया फीस जमा करें। धन्यवाद।`)}">${esc(s.name)} – WhatsApp Reminder खोलें</a></p>`).join("")||"इस महीने सभी सक्रिय विद्यार्थियों की फीस Paid है।";
-};
-
-function selectByBarcode(kind,code){
-  code=String(code||"").trim();if(!code)return;
-  const p=products.find(x=>String(x.barcode||"").trim()===code);
-  if(!p){say("इस Barcode का सामान नहीं मिला। पहले Stock Management में Product और Barcode जोड़ें।",true);return}
-  $(kind==="sales"?"saleItem":"purchaseItem").value=p.id;
-  say(`${p.name} चुना गया। उपलब्ध स्टॉक: ${p.stockQty||0} ${p.unit||"पीस"}`);
-}
-[["saleBarcode","sales"],["purchaseBarcode","purchases"]].forEach(([id,kind])=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();selectByBarcode(kind,$(id).value)}}));
-
-async function stopBarcodeCamera(){
-  if(scanTimer){clearInterval(scanTimer);scanTimer=null}
-  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
-  $("barcodeVideo").srcObject=null;$("cameraPanel").classList.add("hidden");
-}
-async function startBarcodeCamera(kind){
-  if(!("BarcodeDetector" in window)){say("इस Browser में कैमरा Barcode Scan समर्थित नहीं है। USB Barcode Scanner या Barcode नंबर का उपयोग करें।",true);return}
-  try{
-    cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-    $("barcodeVideo").srcObject=cameraStream;$("cameraPanel").classList.remove("hidden");
-    const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","codabar","itf","qr_code"]});
-    scanTimer=setInterval(async()=>{try{const codes=await detector.detect($("barcodeVideo"));if(codes.length&&codes[0].rawValue){const code=codes[0].rawValue;$(kind==="sales"?"saleBarcode":"purchaseBarcode").value=code;selectByBarcode(kind,code);await stopBarcodeCamera()}}catch(e){}},350);
-  }catch(e){await stopBarcodeCamera();say("कैमरा शुरू नहीं हुआ: "+e.message+"। HTTPS या localhost पर खोलें और Camera Permission दें।",true)}
-}
-$("scanSaleCamera").onclick=()=>startBarcodeCamera("sales");
-$("scanPurchaseCamera").onclick=()=>startBarcodeCamera("purchases");
-$("stopCamera").onclick=stopBarcodeCamera;
-
-function updateSaleLoyaltyPreview(){
-  const customer=customers.find(c=>c.id===$("saleCustomer").value);
-  const qty=Math.max(0,Number($("saleQty").value||0)),rate=Math.max(0,Number($("saleRate").value||0));
-  const gross=Math.round(qty*rate*100)/100,redeem=Math.max(0,Math.floor(Number($("saleRedeemPoints").value||0)));
-  const available=Math.max(0,Number(customer?.loyaltyPoints||0));
-  const discount=redeem*LOYALTY_RULES.valuePerPoint;
-  const net=Math.max(0,gross-discount),earned=Math.floor(net/LOYALTY_RULES.earnEvery)*LOYALTY_RULES.pointsPerStep;
-  let note=customer?`इस ग्राहक के पास ${available} पॉइंट हैं।`:`Loyalty पॉइंट पाने या इस्तेमाल करने के लिए Customer Account चुनें।`;
-  if(redeem>0){
-    if(!customer)note+=" Walk-in बिक्री में पॉइंट Redeem नहीं होंगे।";
-    else if(redeem<LOYALTY_RULES.minRedeem)note+=` कम से कम ${LOYALTY_RULES.minRedeem} पॉइंट Redeem करें।`;
-    else if(redeem>available)note+=" उपलब्ध पॉइंट से अधिक Redeem नहीं कर सकते।";
-    else if(discount>gross)note+=" Redeem छूट बिल की राशि से अधिक नहीं हो सकती।";
-    else note+=` ${redeem} पॉइंट से ${money(discount)} की छूट।`;
-  }
-  note+=` अनुमानित बिल ${money(net)}; इस बिक्री पर ${customer?earned:0} नए पॉइंट मिलेंगे।`;
-  $("saleLoyaltyPreview").textContent=note;
-}
-["saleCustomer","saleQty","saleRate","saleRedeemPoints"].forEach(id=>$(id).addEventListener("input",updateSaleLoyaltyPreview));
-$("saleCustomer").addEventListener("change",updateSaleLoyaltyPreview);
-
-async function saveShopRecord(kind){
-  const sale=kind==="sales",productId=$(sale?"saleItem":"purchaseItem").value,product=products.find(x=>x.id===productId);
-  const qty=Number($(sale?"saleQty":"purchaseQty").value),rate=Number($(sale?"saleRate":"purchaseRate").value),mode=$(sale?"saleMode":"purchaseMode").value;
-  if(!product){say("पहले Stock Management में सामान जोड़ें और यहां चुनें।",true);return}
-  if(!Number.isInteger(qty)||qty<1||!Number.isFinite(rate)||rate<=0){say("Quantity और सही Rate भरें।",true);return}
-  const grossTotal=Math.round(qty*rate*100)/100;
-  if(!sale&&mode==="cash"&&grossTotal>currentNetCash()){say("Cash में पर्याप्त राशि नहीं है। उपलब्ध Cash: "+money(currentNetCash()),true);return}
-  if(!sale&&BANK_MODES.includes(mode)&&grossTotal>currentBankBalance()){say("Bank में पर्याप्त राशि नहीं है। उपलब्ध Bank: "+money(currentBankBalance()),true);return}
-  const recordRef=doc(collection(db,kind)),productRef=doc(db,"products",productId);
-  const record={productId,itemName:product.name,unit:product.unit||"पीस",quantity:qty,rate,total:grossTotal,paymentMode:mode,dateKey:dateKey(),month:month(),transactionDate:serverTimestamp(),createdAt:serverTimestamp()};
-  let customerRef=null,loyaltyRef=null,customer=null,redeemPoints=0;
-  if(sale){
-    const cid=$("saleCustomer").value;customer=customers.find(x=>x.id===cid)||null;
-    redeemPoints=Math.max(0,Math.floor(Number($("saleRedeemPoints").value||0)));
-    if(mode==="credit"&&!customer){say("उधार बिक्री के लिए पहले Customer Account बनाकर ग्राहक चुनें।",true);return}
-    if(redeemPoints>0&&!customer){say("Loyalty Points इस्तेमाल करने के लिए Customer Account चुनें।",true);return}
-    if(redeemPoints>0&&redeemPoints<LOYALTY_RULES.minRedeem){say(`कम से कम ${LOYALTY_RULES.minRedeem} पॉइंट Redeem करें।`,true);return}
-    customerRef=customer?doc(db,"customers",customer.id):null;
-    loyaltyRef=customer?doc(collection(db,"loyaltyTransactions")):null;
-    record.customerId=customer?.id||null;record.customerName=customer?.name||"Walk-in";record.customer=customer?.name||"Walk-in";
-  }else{record.supplier=$("supplier").value.trim()}
-  try{
-    await runTransaction(db,async tx=>{
-      const productSnap=await tx.get(productRef);
-      if(!productSnap.exists())throw new Error("यह सामान Stock में नहीं मिला।");
-      let customerSnap=null,oldPoints=0,discountAmount=0,netTotal=grossTotal,earnedPoints=0,balanceAfter=0;
-      if(sale&&customerRef){
-        customerSnap=await tx.get(customerRef);
-        if(!customerSnap.exists())throw new Error("Customer Account अब उपलब्ध नहीं है।");
-        oldPoints=Math.max(0,Number(customerSnap.data().loyaltyPoints||0));
-        if(redeemPoints>oldPoints)throw new Error(`इस ग्राहक के पास केवल ${oldPoints} पॉइंट उपलब्ध हैं।`);
-        discountAmount=redeemPoints*LOYALTY_RULES.valuePerPoint;
-        if(discountAmount>grossTotal)throw new Error("Loyalty छूट बिल की राशि से अधिक नहीं हो सकती।");
-        netTotal=Math.round((grossTotal-discountAmount)*100)/100;
-        earnedPoints=Math.floor(netTotal/LOYALTY_RULES.earnEvery)*LOYALTY_RULES.pointsPerStep;
-        balanceAfter=oldPoints-redeemPoints+earnedPoints;
-      }else if(sale&&redeemPoints>0){throw new Error("Customer Account चुनें।")}
-      const current=Number(productSnap.data().stockQty||0),next=sale?current-qty:current+qty;
-      if(sale&&current<qty)throw new Error(`पर्याप्त स्टॉक नहीं है। उपलब्ध मात्रा: ${current} ${product.unit||"पीस"}`);
-      if(sale){
-        record.grossTotal=grossTotal;record.loyaltyRedeemedPoints=redeemPoints;record.loyaltyDiscount=discountAmount;record.loyaltyEarnedPoints=earnedPoints;record.total=netTotal;
-        record.paidAmount=mode==="credit"?0:netTotal;
-        if(customerRef){
-          tx.update(customerRef,{loyaltyPoints:balanceAfter,loyaltyUpdatedAt:serverTimestamp()});
-          tx.set(loyaltyRef,{customerId:customer.id,customerName:customer.name||"Customer",saleId:recordRef.id,dateKey:dateKey(),saleGrossTotal:grossTotal,saleNetTotal:netTotal,earnedPoints,redeemedPoints:redeemPoints,discountAmount,pointsDelta:earnedPoints-redeemPoints,balanceAfter,createdAt:serverTimestamp()});
-        }
-      }
-      tx.update(productRef,{stockQty:next,updatedAt:serverTimestamp()});
-      tx.set(recordRef,record);
-    });
-    $(sale?"saleItem":"purchaseItem").value="";$(sale?"saleQty":"purchaseQty").value=1;$(sale?"saleRate":"purchaseRate").value="";
-    if(sale){$("saleCustomer").value="";$("saleRedeemPoints").value="0";updateSaleLoyaltyPreview()}else $("supplier").value="";
-    await load();
-    if(sale){const pts=Number(record.loyaltyEarnedPoints||0),used=Number(record.loyaltyRedeemedPoints||0);say(`बिक्री सेव हो गई। Stock अपडेट हुआ। ${pts} पॉइंट मिले${used?` और ${used} पॉइंट इस्तेमाल हुए`:""}।`)}
-    else say("खरीद सेव हो गई और Stock बढ़ गया।");
-  }catch(e){
-    if(String(e.message||e).includes("पर्याप्त स्टॉक नहीं है"))showStockPopup("रिकॉर्ड सेव नहीं हुआ। "+e.message+"। पहले Stock Management में इस सामान की उपलब्ध मात्रा जोड़ें।");
-    else say("रिकॉर्ड सेव नहीं हुआ: "+e.message,true);
-  }
-}
-
-$("saveSale").onclick=()=>saveShopRecord("sales");
-$("savePurchase").onclick=()=>saveShopRecord("purchases");
-
-$("filterDayBook").onclick=buildDayBook;
-$("resetDayBook").onclick=()=>{$("dayFrom").value="";$("dayTo").value="";buildDayBook()};
-$("printDayBook").onclick=()=>window.print();
-
-document.addEventListener("click",async e=>{
-  const approve=e.target.closest("[data-user-approve]");
-  const reject=e.target.closest("[data-user-reject]");
-  if(!approve&&!reject)return;
-  if(currentUserRole!=="admin"){say("केवल Admin User Approval कर सकता है।",true);return}
-  const uid=(approve||reject).dataset.userApprove||(approve||reject).dataset.userReject;
-  const person=pendingUsers.find(x=>x.id===uid);
-  if(!person)return;
-  try{
-    if(approve){
-      await setDoc(doc(db,"users",uid),{uid,name:person.name||"",phone:person.phone||"",email:person.email||"",role:"staff",status:"approved",approvedAt:serverTimestamp(),approvedBy:auth.currentUser.uid});
-      await deleteDoc(doc(db,"pendingUsers",uid));
-      say("User Approve हो गया। अब वह Logout करके दोबारा Login कर सकता है।");
-    }else{
-      await setDoc(doc(db,"users",uid),{uid,name:person.name||"",phone:person.phone||"",email:person.email||"",role:"staff",status:"rejected",rejectedAt:serverTimestamp(),rejectedBy:auth.currentUser.uid});
-      await deleteDoc(doc(db,"pendingUsers",uid));
-      say("Registration Reject कर दिया गया।");
-    }
-    await load();
-  }catch(err){say("User Approval अपडेट नहीं हुआ: "+err.message,true)}
-});
-
-
-
-function serviceTemplateFields(template){
- const sets={
-  aadhaar:[['applicantName','आवेदक का पूरा नाम','text',true],['mobile','मोबाइल नंबर','tel',true],['aadhaarLast4','Aadhaar के आखिरी 4 अंक (पूरा नंबर यहाँ न लिखें)','text',true],['address','पूरा पता','text',true],['purpose','कौन-सा Aadhaar कार्य करवाना है?','text',true]],
-  mobile:[['customerName','ग्राहक का नाम','text',true],['mobile','संपर्क मोबाइल नंबर','tel',true],['phoneModel','फोन का मॉडल','text',true],['issue','फोन में क्या समस्या है?','textarea',true],['address','पता','text',false]],
-  vacancy:[['applicantName','आवेदक का पूरा नाम','text',true],['mobile','मोबाइल नंबर','tel',true],['email','Email','email',false],['dateOfBirth','जन्म तारीख','date',true],['qualification','शैक्षणिक योग्यता','text',true],['experience','अनुभव / Fresher','text',true],['address','पूरा पता','text',true]],
-  general:[['applicantName','पूरा नाम','text',true],['mobile','मोबाइल नंबर','tel',true],['address','पूरा पता','text',true],['details','आवश्यक जानकारी','textarea',true]]
- };return sets[template]||sets.general;
-}
-function renderServiceAdmin(){
- if(!$('serviceAdminRows'))return;
- $('serviceAdminRows').innerHTML=services.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.category==='vacancy'?'Vacancy':'Service'}</td><td>${esc(x.template||'general')}</td><td>${x.active===false?'Inactive':'Active'}</td><td><button class="secondary" data-service-toggle="${x.id}">${x.active===false?'Activate':'Deactivate'}</button></td></tr>`).join('')||'<tr><td colspan="5">अभी कोई Service नहीं है।</td></tr>';
- $('linkCustomerSelect').innerHTML='<option value="">Customer चुनें</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)} - ${esc(c.phone||'')}</option>`).join('');
- const unpaidOrders=serviceApplications.filter(a=>!['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending')&&Number(a.serviceFee||0)>0);
- const pendingOrders=unpaidOrders.filter(a=>(a.paymentStatus||'Payment Pending')==='Payment Pending');
- const verifyOrders=unpaidOrders.filter(a=>(a.paymentStatus||'')==='Verification Pending');
- $('adminPendingOrderCount').textContent=String(pendingOrders.length);
- $('adminVerifyOrderCount').textContent=String(verifyOrders.length);
- $('adminOrderDueTotal').textContent=money(unpaidOrders.reduce((n,a)=>n+Number(a.serviceFee||0),0));
- $('adminOutstandingOrderRows').innerHTML=unpaidOrders.slice().sort((a,b)=>String(b.createdDate||'').localeCompare(String(a.createdDate||''))).map(a=>`<tr><td><b>${esc(a.applicationNo||'-')}</b></td><td>${esc(a.customerName||'-')}<br><small>${esc(a.customerPhone||a.mobile||'')}</small></td><td>${esc(a.serviceName||'-')}</td><td>${esc(a.createdDate||'-')}</td><td><b>${money(a.serviceFee||0)}</b></td><td>${esc(a.paymentStatus||'Payment Pending')}</td><td>${esc(a.paymentReference||'—')}</td></tr>`).join('')||'<tr><td colspan="7">कोई बकाया Order नहीं है।</td></tr>';
- $('applicationAdminRows').innerHTML=serviceApplications.slice().sort((a,b)=>String(b.createdDate||'').localeCompare(String(a.createdDate||''))).map(a=>`<tr><td>${esc(a.applicationNo)}</td><td>${esc(a.customerName)}</td><td>${esc(a.serviceName)}</td><td>${esc(a.mobile||'-')}</td><td>${esc(a.createdDate||'-')}</td><td>${money(a.serviceFee||0)}<br>${esc(a.paymentStatus||'Payment Pending')}</td><td><button class="secondary" data-app-view="${a.id}">Details</button></td><td>${esc(a.status||'Pending')}</td><td><select id="appStatus_${a.id}"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select><select id="appPayment_${a.id}" aria-label="Payment Status"><option>Payment Pending</option><option>Verification Pending</option><option>Paid</option><option>Not Required</option><option>Refunded</option></select><input id="appRemark_${a.id}" placeholder="Remark" value="${esc(a.adminRemark||'')}"><button data-app-update="${a.id}">Update</button></td></tr>`).join('')||'<tr><td colspan="9">कोई आवेदन नहीं आया है।</td></tr>';
- serviceApplications.forEach(a=>{const el=$('appStatus_'+a.id);if(el)el.value=a.status||'Pending';const pay=$('appPayment_'+a.id);if(pay)pay.value=a.paymentStatus||'Payment Pending'});
-}
-$('addService').onclick=async()=>{
- const name=$('serviceName').value.trim(),category=$('serviceCategory').value,template=$('serviceTemplate').value,description=$('serviceDescription').value.trim(),price=Math.max(0,Number($('servicePrice').value||0));
- if(!name){say('Service / Vacancy का नाम लिखें।',true);return}
- try{await addDoc(collection(db,'services'),{name,category,template,description,price,active:true,createdDate:dateKey(),createdAt:serverTimestamp()});$('serviceName').value=$('serviceDescription').value='';$('servicePrice').value='0';await load();say('Service प्रकाशित हो गई।')}
- catch(e){say('Service सेव नहीं हुई: '+e.message,true)}
-};
-document.addEventListener('click',async e=>{
- const toggle=e.target.closest('[data-service-toggle]');if(toggle){const x=services.find(s=>s.id===toggle.dataset.serviceToggle);if(x){try{await updateDoc(doc(db,'services',x.id),{active:x.active===false,updatedAt:serverTimestamp()});await load();say('Service status अपडेट हो गया।')}catch(err){say(err.message,true)}}}
- const view=e.target.closest('[data-app-view]');if(view){const a=serviceApplications.find(x=>x.id===view.dataset.appView);if(a){const details=Object.entries(a.formData||{}).map(([k,v])=>k+': '+v).join('\n');alert('Application: '+a.applicationNo+'\nCustomer: '+a.customerName+'\nService: '+a.serviceName+'\n\n'+details)}}
- const app=e.target.closest('[data-app-update]');if(app){const id=app.dataset.appUpdate;try{
-  const order=serviceApplications.find(x=>x.id===id);if(!order)throw new Error('Order नहीं मिला।');
-  const nextPayment=$('appPayment_'+id).value;
-  if(nextPayment==='Paid'&&!['Paid','Not Required'].includes(order.paymentStatus||'Payment Pending')){
-    const linkedCustomer=customers.find(c=>c.authUid===order.customerUid);
-    if(!linkedCustomer)throw new Error('इस ग्राहक का Customer Account Link नहीं है। पहले Customer Login को पुराने Customer Account से Link करें।');
-    const receiptRef=doc(db,'customerPayments','serviceApp_'+id);
-    const appRef=doc(db,'serviceApplications',id);
-    const receiptMode=['upi_to_be_verified','already_paid'].includes(order.paymentMethod)?'UPI':'cash';
-    await runTransaction(db,async tx=>{
-      const fresh=await tx.get(appRef);if(!fresh.exists())throw new Error('Order उपलब्ध नहीं है।');
-      const freshData=fresh.data();if(['Paid','Not Required'].includes(freshData.paymentStatus||'Payment Pending'))return;
-      const receipt=await tx.get(receiptRef);
-      if(!receipt.exists())tx.set(receiptRef,{customerId:linkedCustomer.id,customerName:order.customerName||linkedCustomer.name,amount:Number(freshData.serviceFee||0),paymentMode:receiptMode,dateKey:dateKey(),paymentDate:serverTimestamp(),createdAt:serverTimestamp(),source:'customer_service_order',applicationId:id,note:'Service Order '+(order.applicationNo||id)+' payment verified'});
-      tx.update(appRef,{status:$('appStatus_'+id).value,paymentStatus:'Paid',paymentVerifiedBy:auth.currentUser?.uid||'',paymentVerifiedAt:serverTimestamp(),adminRemark:$('appRemark_'+id).value.trim(),updatedAt:serverTimestamp()});
-    });
-  }else{
-    await updateDoc(doc(db,'serviceApplications',id),{status:$('appStatus_'+id).value,paymentStatus:nextPayment,adminRemark:$('appRemark_'+id).value.trim(),updatedAt:serverTimestamp()});
-  }
-  await load();say(nextPayment==='Paid'?'Payment Paid हुआ। उधार समाप्त और Customer Ledger अपडेट हो गया।':'Order और Payment Status अपडेट हो गया।');
- }catch(err){say('Application अपडेट नहीं हुआ: '+err.message,true)}}
-});
-$('saveCustomerLink').onclick=async()=>{const id=$('linkCustomerSelect').value,uid=$('linkCustomerUid').value.trim();if(!id||!uid){say('Customer और Firebase Login UID दोनों भरें।',true);return}try{await updateDoc(doc(db,'customers',id),{authUid:uid,portalLinkedAt:serverTimestamp()});$('linkCustomerUid').value='';await load();say('Customer Account सफलतापूर्वक Link हो गया।')}catch(e){say('Link नहीं हुआ: '+e.message,true)}};
-function renderPortalServiceCards(){
- const q=($('portalServiceSearch')?.value||'').trim().toLowerCase(),cat=$('portalServiceCategory')?.value||'all';
- const filtered=portalServiceCache.filter(x=>(cat==='all'||(x.category==='vacancy'?'vacancy':'service')===cat)&&(!q||String(x.name||'').toLowerCase().includes(q)||String(x.description||'').toLowerCase().includes(q)));
- $('portalServiceCount').textContent=`${filtered.length} में से ${portalServiceCache.length} उपलब्ध Service/Vacancy`;
- $('portalServiceCards').innerHTML=filtered.map(x=>`<div class="service-card"><h3>${esc(x.name)}</h3><p class="muted">${esc(x.description||'विवरण उपलब्ध नहीं है।')}</p><span class="pill">${x.category==='vacancy'?'Vacancy':'Service'}</span><p><b>Fee: ${money(x.price||0)}</b></p><p><button data-portal-service="${x.id}">${x.category==='vacancy'?'Apply करें':'सेवा लें / बुक करें'}</button></p></div>`).join('')||'<p class="muted">इस खोज या Category में कोई Service नहीं मिली। Filter बदलकर देखें।</p>';
-}
-const MERCHANT_UPI_ID='rb97720556849@ybl';
-function portalUpiPaymentAction(a){
- const paymentStatus=a.paymentStatus||'Payment Pending';
- if(paymentStatus!=='Payment Pending') return '';
- const amount=Math.max(0,Number(a.serviceFee||0));
- if(!amount) return '';
- const note=`Technical Library ${a.applicationNo||'Order'}`;
- const upiUrl='upi://pay?'+new URLSearchParams({pa:MERCHANT_UPI_ID,pn:'Technical Library',am:amount.toFixed(2),cu:'INR',tn:note}).toString();
- return `<div class="portal-upi-pay"><a class="upi-pay-link" href="${esc(upiUrl)}">💳 Pay Online (UPI)</a><small>UPI ID: ${MERCHANT_UPI_ID}</small><input type="text" maxlength="100" placeholder="भुगतान के बाद UTR / Transaction ID लिखें" id="upiRef_${esc(a.id)}"><button class="green" data-submit-upi-utr="${esc(a.id)}">UTR जमा करें</button></div>`;
-}
-function renderPortalApplications(){
- const q=($('portalApplicationSearch')?.value||'').trim().toLowerCase(),status=$('portalApplicationStatus')?.value||'all';
- const filtered=portalAppsCache.filter(a=>(status==='all'||(a.status||'Pending')===status)&&(!q||String(a.applicationNo||'').toLowerCase().includes(q)||String(a.serviceName||'').toLowerCase().includes(q)));
- $('portalApplicationCount').textContent=`${filtered.length} आवेदन दिख रहे हैं (कुल ${portalAppsCache.length})`;
- $('portalApplicationRows').innerHTML=filtered.map(a=>`<tr><td><b>${esc(a.applicationNo||'-')}</b></td><td>${esc(a.serviceName)}<br><small>Fee: ${money(a.serviceFee||0)} · Payment: ${esc(a.paymentStatus||'Payment Pending')}</small>${portalUpiPaymentAction(a)}</td><td>${esc(a.createdDate||'-')}</td><td><span class="pill">${esc(a.status||'Pending')}</span></td><td>${esc(a.adminRemark||'अभी कोई Remark नहीं')}</td></tr>`).join('')||'<tr><td colspan="5">इस Filter में कोई Application नहीं मिली।</td></tr>';
- const completed=portalAppsCache.filter(a=>(a.status||'Pending')==='Completed'&&['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending'));
- const unpaidCompleted=portalAppsCache.filter(a=>Number(a.serviceFee||0)>0&&!['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending'));
- const orderRow=a=>`<tr><td><b>${esc(a.applicationNo||'-')}</b></td><td>${esc(a.serviceName||'-')}</td><td>${esc(a.createdDate||'-')}</td><td>${money(a.serviceFee||0)}</td><td>${esc(a.paymentStatus||'Payment Pending')} ${portalUpiPaymentAction(a)}</td><td>${esc(a.adminRemark||'-')}</td></tr>`;
- $('portalCompletedOrderRows').innerHTML=completed.map(orderRow).join('')||'<tr><td colspan="6">अभी कोई Paid Completed Order नहीं है।</td></tr>';
- $('portalPurchaseHistoryRows').innerHTML=unpaidCompleted.map(orderRow).join('')||'<tr><td colspan="6">कोई बकाया Order नहीं है।</td></tr>';
-}
-$('portalServiceSearch').addEventListener('input',renderPortalServiceCards);
-$('portalServiceCategory').addEventListener('change',renderPortalServiceCards);
-$('portalApplicationSearch').addEventListener('input',renderPortalApplications);
-$('portalApplicationStatus').addEventListener('change',renderPortalApplications);
-document.addEventListener('click',async e=>{
- const submit=e.target.closest('[data-submit-upi-utr]');
- if(!submit)return;
- const id=submit.dataset.submitUpiUtr;
- const input=$('upiRef_'+id);
- const reference=(input?.value||'').trim();
- if(!reference){alert('कृपया UPI Transaction ID / UTR भरें।');input?.focus();return;}
- const app=portalAppsCache.find(x=>x.id===id);
- if(!app||app.customerUid!==currentCustomerUid){alert('यह Order आपके Customer Account से जुड़ा नहीं मिला।');return;}
- if((app.paymentStatus||'Payment Pending')!=='Payment Pending'){alert('इस Order का Payment Status बदल चुका है। कृपया Portal Refresh करें।');return;}
- submit.disabled=true;submit.textContent='जमा हो रहा है...';
- try{
-  await updateDoc(doc(db,'serviceApplications',id),{paymentMethod:'upi_to_be_verified',paymentReference:reference,paymentStatus:'Verification Pending',paymentSubmittedAt:serverTimestamp(),updatedAt:serverTimestamp()});
-  const idx=portalAppsCache.findIndex(x=>x.id===id);
-  if(idx>=0)portalAppsCache[idx]={...portalAppsCache[idx],paymentMethod:'upi_to_be_verified',paymentReference:reference,paymentStatus:'Verification Pending'};
-  renderPortalApplications();
-  alert('UTR जमा हो गया। Admin भुगतान की जाँच करके Paid Status अपडेट करेगा।');
- }catch(err){alert('UTR जमा नहीं हुआ: '+err.message);submit.disabled=false;submit.textContent='UTR जमा करें';}
-});
-$('refreshCustomerPortal').addEventListener('click',async()=>{const b=$('refreshCustomerPortal');b.disabled=true;b.textContent='↻ Loading...';try{await openCustomerPortal(currentCustomerUid,currentCustomerProfile)}finally{b.disabled=false;b.textContent='↻ जानकारी Refresh करें'}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-portal-scroll]');if(b){$(b.dataset.portalScroll)?.scrollIntoView({behavior:'smooth',block:'start'})}});
-
-function renderPortalProfileSummary(profile={}){
- $('portalViewName').textContent=profile.name||'नाम उपलब्ध नहीं';
- $('portalViewPhone').textContent=profile.phone||'मोबाइल उपलब्ध नहीं';
- $('portalViewEmail').textContent=profile.email||auth.currentUser?.email||'Email उपलब्ध नहीं';
- $('portalViewAddress').textContent=profile.address||'पता उपलब्ध नहीं';
-}
-function closePortalProfileEditor(){ $('portalProfileEditor').classList.add('hidden');$('portalProfileSummary').classList.remove('hidden');$('editPortalProfile').classList.remove('hidden'); }
-$('editPortalProfile').onclick=()=>{ $('portalProfileMsg').textContent='';$('portalProfileSummary').classList.add('hidden');$('portalProfileEditor').classList.remove('hidden');$('editPortalProfile').classList.add('hidden');$('portalName').focus(); };
-$('cancelPortalProfile').onclick=()=>{ $('portalName').value=currentCustomerProfile?.name||'';$('portalPhone').value=currentCustomerProfile?.phone||'';$('portalEmail').value=currentCustomerProfile?.email||auth.currentUser?.email||'';$('portalAddress').value=currentCustomerProfile?.address||'';$('portalProfileMsg').textContent='';closePortalProfileEditor(); };
-async function openCustomerPortal(uid,profile){
- showOnly('customerPortal');currentCustomerProfile=profile||{};$('portalWelcome').textContent='नमस्ते, '+(profile.name||'Customer');$('portalName').value=profile.name||'';$('portalPhone').value=profile.phone||'';$('portalEmail').value=profile.email||auth.currentUser?.email||'';$('portalAddress').value=profile.address||'';renderPortalProfileSummary({...profile,email:profile.email||auth.currentUser?.email||''});closePortalProfileEditor();$('portalProfileMsg').textContent='';
- try{
-  const linked=await getDocs(query(collection(db,'customers'),where('authUid','==',uid)));currentPortalCustomer=linked.docs.length?{id:linked.docs[0].id,...linked.docs[0].data()}:null;
-  const svc=await getDocs(query(collection(db,'services'),where('active','==',true)));const activeServices=svc.docs.map(d=>({id:d.id,...d.data()}));
-  portalServiceCache=activeServices;renderPortalServiceCards();
-  const apps=await getDocs(query(collection(db,'serviceApplications'),where('customerUid','==',uid)));portalAppsCache=apps.docs.map(d=>({id:d.id,...d.data()}));renderPortalApplications();
-  if(currentPortalCustomer){
-    const cid=currentPortalCustomer.id;const [ss,pp,lt]=await Promise.all([getDocs(query(collection(db,'sales'),where('customerId','==',cid))),getDocs(query(collection(db,'customerPayments'),where('customerId','==',cid))),getDocs(query(collection(db,'loyaltyTransactions'),where('customerId','==',cid)))]);
-    portalSalesCache=ss.docs.map(d=>({id:d.id,...d.data()}));const pays=pp.docs.map(d=>d.data());const total=portalSalesCache.reduce((n,x)=>n+Number(x.total||0),0);const paid=portalSalesCache.reduce((n,x)=>n+Number(x.paidAmount??(x.paymentMode==='credit'?0:x.total||0)),0)+pays.reduce((n,x)=>n+Number(x.amount||0),0);$('portalSalesTotal').textContent=money(total);const serviceDue=portalAppsCache.filter(a=>Number(a.serviceFee||0)>0&&!['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending')).reduce((n,a)=>n+Number(a.serviceFee||0),0);$('portalDue').textContent=money(Math.max(0,total-paid)+serviceDue);$('portalPoints').textContent=String(Number(currentPortalCustomer.loyaltyPoints||0));
-    $('portalSalesRows').innerHTML=portalSalesCache.map(x=>`<tr><td>${esc(x.dateKey||x.date||'-')}</td><td>${esc(x.billNo||x.id)}</td><td>${esc(x.itemName||x.description||'Shop Sale')}</td><td>${money(x.total)}</td><td>${money(x.paidAmount??(x.paymentMode==='credit'?0:x.total||0))}</td><td>${money(Math.max(0,Number(x.total||0)-Number(x.paidAmount??(x.paymentMode==='credit'?0:x.total||0))))}</td><td>${Number(x.loyaltyEarnedPoints||0)}</td></tr>`).join('')||'<tr><td colspan="7">अभी खरीदारी की History नहीं है।</td></tr>';
-  }else{const serviceDue=portalAppsCache.filter(a=>Number(a.serviceFee||0)>0&&!['Paid','Not Required'].includes(a.paymentStatus||'Payment Pending')).reduce((n,a)=>n+Number(a.serviceFee||0),0);$('portalSalesTotal').textContent='₹0';$('portalDue').textContent=money(serviceDue);$('portalPoints').textContent='0';$('portalSalesRows').innerHTML='<tr><td colspan="7">पुरानी बिक्री देखने के लिए Admin से अपना Customer Account Link करवाएँ।</td></tr>'}
- }catch(e){$('portalProfileMsg').textContent='Portal जानकारी लोड नहीं हुई: '+e.message}
-}
-$('savePortalProfile').onclick=async()=>{const btn=$('savePortalProfile');try{const name=$('portalName').value.trim(),phone=$('portalPhone').value.trim(),address=$('portalAddress').value.trim();if(!name||!phone||!address){$('portalProfileMsg').textContent='नाम, मोबाइल और पता जरूरी हैं।';return}if(!/^[+0-9()\-\s]{10,15}$/.test(phone)){ $('portalProfileMsg').textContent='कृपया सही मोबाइल नंबर लिखें।';$('portalPhone').focus();return}btn.disabled=true;btn.textContent='Saving...';await setDoc(doc(db,'customerProfiles',currentCustomerUid),{name,phone,address,updatedAt:serverTimestamp()},{merge:true});currentCustomerProfile={...currentCustomerProfile,name,phone,address,email:$('portalEmail').value};$('portalWelcome').textContent='नमस्ते, '+name;renderPortalProfileSummary(currentCustomerProfile);closePortalProfileEditor();$('portalProfileMsg').textContent='Profile सफलतापूर्वक अपडेट हो गई।'}catch(e){$('portalProfileMsg').textContent='Profile अपडेट नहीं हुई: '+e.message}finally{btn.disabled=false;btn.textContent='Changes Save करें'}};
-function openPortalService(idOrService){const svc=(idOrService&&typeof idOrService==='object')?idOrService:(services.find(x=>x.id===idOrService)||portalServiceCache.find(x=>x.id===idOrService));if(!svc)return;portalActiveService=svc;$('portalFormTitle').textContent=svc.name+(svc.category==='vacancy'?' — Vacancy Application':' — Service Booking');$('portalFormDescription').textContent=svc.description||'फॉर्म भरकर सेवा बुक करें। Admin आवेदन और भुगतान की पुष्टि करेगा।';$('portalFormPrice').textContent=money(svc.price||0);$('portalPaymentMethod').value='pay_at_shop';$('portalPaymentReference').value='';const fields=serviceTemplateFields(svc.template);$('portalDynamicFields').innerHTML=fields.map(([key,label,type,required])=>`<div><label>${esc(label)}${required?' *':''}</label>${type==='textarea'?`<textarea id="pf_${key}" rows="3" style="width:100%;padding:10px;border:1px solid #dce3ef"></textarea>`:`<input id="pf_${key}" type="${type}" ${type==='text'?'maxlength="250"':''}>`}</div>`).join('');$('portalApplicationForm').classList.remove('hidden');$('portalFormMsg').textContent='';$('portalApplicationForm').scrollIntoView({behavior:'smooth'})}
-let portalServiceCache=[];
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-portal-service]');if(b){try{const snap=await getDoc(doc(db,'services',b.dataset.portalService));if(snap.exists())openPortalService({id:snap.id,...snap.data()})}catch(err){$('portalProfileMsg').textContent=err.message}}});
-$('cancelPortalApplication').onclick=()=>$('portalApplicationForm').classList.add('hidden');
-$('submitPortalApplication').onclick=async()=>{if(!portalActiveService)return;const submitBtn=$('submitPortalApplication');if(submitBtn.disabled)return;const fields=serviceTemplateFields(portalActiveService.template),data={};for(const [key,label,type,required] of fields){const input=$('pf_'+key),v=input?.value?.trim()||'';if(required&&!v){$('portalFormMsg').textContent=label+' भरना जरूरी है।';input?.focus();return}if(type==='email'&&v&&input&&!input.checkValidity()){ $('portalFormMsg').textContent='कृपया सही Email लिखें।';input.focus();return }data[key]=v}try{submitBtn.disabled=true;submitBtn.textContent='जमा हो रहा है...';$('portalFormMsg').textContent='कृपया प्रतीक्षा करें, आपका आवेदन जमा हो रहा है।';const applicationNo='TL-'+Date.now().toString().slice(-8);const paymentMethod=$('portalPaymentMethod').value,paymentReference=$('portalPaymentReference').value.trim(),serviceFee=Math.max(0,Number(portalActiveService.price||0));const paymentStatus=serviceFee===0?'Not Required':'Payment Pending';await addDoc(collection(db,'serviceApplications'),{applicationNo,customerUid:currentCustomerUid,customerName:$('portalName').value.trim(),customerPhone:$('portalPhone').value.trim(),serviceId:portalActiveService.id,serviceName:portalActiveService.name,serviceFee,paymentMethod,paymentReference,paymentStatus,category:portalActiveService.category,mobile:data.mobile||data.phone||$('portalPhone').value.trim(),formData:data,status:'Pending',createdDate:dateKey(),createdAt:serverTimestamp()});$('portalFormMsg').textContent='बुकिंग / Application जमा हो गई। आपका नंबर: '+applicationNo+'। Payment स्थिति: '+paymentStatus;$('portalApplicationForm').classList.add('hidden');await openCustomerPortal(currentCustomerUid,currentCustomerProfile)}catch(e){$('portalFormMsg').textContent='Application जमा नहीं हुई: '+e.message}finally{submitBtn.disabled=false;submitBtn.textContent='Service बुक / Application जमा करें'}};
-$('logout').onclick=()=>{currentCustomerUid=null;currentCustomerProfile=null;currentPortalCustomer=null;signOut(auth)};
-
-["filterCashBook","filterBankBook"].forEach(id=>$(id).onclick=()=>{renderBook(id==="filterCashBook"?"cash":"bank")});
-["printCashBook","printBankBook"].forEach(id=>$(id).onclick=()=>window.print());
-$("filterDayBook").onclick=buildDayBook;
-$("resetDayBook").onclick=()=>{$("dayFrom").value="";$("dayTo").value="";buildDayBook()};
-</script>
 </body>
 </html>
