@@ -35,18 +35,18 @@
 <div class="video-grid" id="cameraGrid">
 <article class="camera" id="camera1">
 <div class="camera-head"><h3>Camera 1</h3><span class="cam-label" id="label1"></span></div>
-<div class="viewport" id="viewport1"><iframe title="Camera 1 live player" id="frame1" src="about:blank" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="drag-layer" title="Drag to position the zoomed picture"></div><div class="cover" id="cover1" hidden></div></div>
+<div class="viewport" id="viewport1"><iframe title="Camera 1 live player" id="frame1" src="about:blank" allow="autoplay; fullscreen; local-network; loopback-network" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="drag-layer" title="Drag to position the zoomed picture"></div><div class="cover" id="cover1" hidden></div></div>
 <div class="camera-controls"><button data-reconnect="1">Reconnect</button><button data-open="1">Open ↗</button><button data-full="1">Full screen</button><div class="zoom-control"><label for="zoom1">Zoom</label><input id="zoom1" type="range" min="100" max="300" step="5" value="100"><span id="zoomValue1">100%</span></div><button data-reset="1">Reset</button></div>
 <p class="camera-state" id="state1">Ready</p>
 </article>
 <article class="camera" id="camera2">
 <div class="camera-head"><h3>Camera 2</h3><span class="cam-label" id="label2"></span></div>
-<div class="viewport" id="viewport2"><iframe title="Camera 2 live player" id="frame2" src="about:blank" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="drag-layer" title="Drag to position the zoomed picture"></div><div class="cover" id="cover2" hidden></div></div>
+<div class="viewport" id="viewport2"><iframe title="Camera 2 live player" id="frame2" src="about:blank" allow="autoplay; fullscreen; local-network; loopback-network" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="drag-layer" title="Drag to position the zoomed picture"></div><div class="cover" id="cover2" hidden></div></div>
 <div class="camera-controls"><button data-reconnect="2">Reconnect</button><button data-open="2">Open ↗</button><button data-full="2">Full screen</button><div class="zoom-control"><label for="zoom2">Zoom</label><input id="zoom2" type="range" min="100" max="300" step="5" value="100"><span id="zoomValue2">100%</span></div><button data-reset="2">Reset</button></div>
 <p class="camera-state" id="state2">Ready</p>
 </article>
 </div>
-<div class="tools"><button class="green" id="reloadBoth">Reconnect visible cameras</button><a class="action" id="openBridge" href="#" target="_blank" rel="noopener noreferrer">Open go2rtc ↗</a><button id="checkBridge">Check bridge</button></div>
+<div class="tools"><button class="green" id="reloadBoth">Connect / reconnect cameras</button><a class="action" id="openBridge" href="#" target="_blank" rel="noopener noreferrer">Open go2rtc ↗</a><button id="checkBridge">Check bridge</button></div>
 <details class="settings" id="settings">
 <summary>Camera connection settings</summary>
 <form id="settingsForm">
@@ -56,8 +56,8 @@
 <label>Camera 2 stream name<input id="name2" required maxlength="120" autocomplete="off" list="knownStreams"></label>
 <datalist id="knownStreams"></datalist>
 </div>
-<div class="form-actions"><button class="blue" type="submit">Save &amp; reconnect</button><button type="button" id="useLocal">Use this PC</button><button type="button" id="useOld">Use old LAN address</button></div>
-<p class="muted">Enter the exact stream names from the go2rtc WebUI. The old KASHYAP name may contain a trailing space. Do not put camera passwords or RTSP URLs here.</p><p id="settingsState" class="status" role="status"></p>
+<div class="form-actions"><button class="blue" type="submit">Save &amp; reconnect</button><button type="button" id="useLocal">Use this PC</button><button type="button" id="useOld">Use LAN · 192.168.0.204</button></div>
+<p class="muted">Enter the exact stream names from the go2rtc WebUI. On this PC use 127.0.0.1:1984; on another PC on this Wi-Fi use the current LAN IP. The old KASHYAP name may contain a trailing space. Do not put camera passwords or RTSP URLs here.</p><p id="settingsState" class="status" role="status"></p>
 </form>
 </details>
 </section>
@@ -79,7 +79,8 @@ const $ = id=>document.getElementById(id);
 const isLoopback = ['127.0.0.1','localhost'].includes(location.hostname);
 const bridgeDefault = 'http://127.0.0.1:1984';
 const oldLAN = 'http://192.168.0.217:1984';
-const defaultConfig = {base:isLoopback?bridgeDefault:oldLAN,names:['Ramawatar','KASHYAP']};
+const currentLAN = 'http://192.168.0.204:1984';
+const defaultConfig = {base:bridgeDefault,names:['Ramawatar','KASHYAP']};
 const key = 'sakar.camera.settings.v3';
 function readSaved(k){try{return localStorage.getItem(k)}catch{return null}}
 function writeSaved(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
@@ -91,21 +92,47 @@ function validBase(input){
 function validName(s){return typeof s==='string'&&s.trim().length>0&&s.length<=120&&!/[\x00-\x1f\x7f]/.test(s)}
 let config={...defaultConfig,names:[...defaultConfig.names]};
 let hasCustom=false;
-try{const raw=JSON.parse(readSaved(key)||'null'); if(raw&&Array.isArray(raw.names)&&raw.names.length===2&&raw.names.every(validName)){config={base:validBase(raw.base),names:raw.names};hasCustom=true}}catch{}
+try{
+  const raw=JSON.parse(readSaved(key)||'null');
+  if(raw&&Array.isArray(raw.names)&&raw.names.length===2&&raw.names.every(validName)){
+    const base=validBase(raw.base);
+    // The old DHCP IP is obsolete. Migrate the known previous value only.
+    config={base:base===oldLAN?bridgeDefault:base,names:raw.names};
+    hasCustom=true;
+    if(base===oldLAN)writeSaved(key,JSON.stringify(config));
+  }
+}catch{}
 if(readSaved('loggedIn')!=='true')location.replace('index.html');
 $('logout').addEventListener('click',()=>{try{localStorage.removeItem('loggedIn')}catch{}location.href='index.html'});
 let mode='both';
+let connectionRequested=location.protocol!=='https:';
 const cam={1:{zoom:100,x:0,y:0,loaded:false,timer:null,request:0},2:{zoom:100,x:0,y:0,loaded:false,timer:null,request:0}};
 function urlFor(n){const u=new URL('/stream.html',config.base);u.searchParams.set('src',config.names[n-1]);return u.href}
-function blocked(){return location.protocol==='https:'&&new URL(config.base).protocol==='http:'}
+function localAddress(host){
+  if(host==='localhost'||host==='[::1]'||host.endsWith('.local'))return true;
+  const m=host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if(!m)return false;
+  const a=Number(m[1]),b=Number(m[2]);
+  return a===127||a===10||(a===192&&b===168)||(a===172&&b>=16&&b<=31)||(a===169&&b===254);
+}
+function requiresLocalConnect(){
+  return location.protocol==='https:'&&localAddress(new URL(config.base).hostname);
+}
+function blocked(){
+  const base=new URL(config.base);
+  // Do not embed ordinary insecure public HTTP origins in a secure page.
+  // Loopback and local-network requests are left to the browser's own permissions.
+  return location.protocol==='https:'&&base.protocol==='http:'&&!localAddress(base.hostname);
+}
 function visible(n){return mode==='both'||mode===String(n)}
 function state(n,s){$('state'+n).textContent=s}
 function populateSettings(){$('bridge').value=config.base;$('name1').value=config.names[0];$('name2').value=config.names[1]}
 function refreshLabels(){
   for(const n of [1,2])$('label'+n).textContent=config.names[n-1];
   $('openBridge').href=config.base+'/';
-  $('browserNotice').hidden=!blocked();
-  if(blocked())$('browserNotice').textContent='This dashboard is HTTPS but go2rtc is HTTP. Embedded video may be blocked by the browser. Use the local START_PORTAL.cmd, an authorized HTTPS go2rtc address, or Open to view each camera in its own tab.';
+  $('browserNotice').hidden=!(blocked()||requiresLocalConnect());
+  if(blocked())$('browserNotice').textContent='This HTTPS dashboard cannot embed an ordinary insecure HTTP service. Use a trusted HTTPS bridge or the local portal.';
+  else if(requiresLocalConnect())$('browserNotice').textContent='Click Connect / reconnect cameras. Chrome may ask for local-network or loopback permission. Allow only for your own Sakar Infra portal. This PC uses 127.0.0.1, so its changing Wi-Fi IP does not matter. If your browser blocks the player, use Open or START_PORTAL.cmd.';
 }
 function applyZoom(n){
   const c=cam[n],v=$('viewport'+n),scale=c.zoom/100;
@@ -122,7 +149,11 @@ function releaseCamera(n){
 function connect(n){
   if(!visible(n))return;
   releaseCamera(n);const c=cam[n];const f=$('frame'+n);const cover=$('cover'+n);
-  if(blocked()){cover.textContent='Use the local portal or Open to view this camera.';cover.hidden=false;state(n,'HTTP player not embedded on HTTPS page');return}
+  if(blocked()){cover.textContent='Use a trusted HTTPS bridge or the local portal for this HTTP address.';cover.hidden=false;state(n,'Insecure public HTTP address not embedded');return}
+  if(requiresLocalConnect()&&!connectionRequested){
+    cover.textContent='Click Connect / reconnect cameras below to start live viewing.';
+    cover.hidden=false;state(n,'Waiting for operator connection');return;
+  }
   cover.hidden=true;state(n,'Opening player…');
   const request=c.request;
   f.src=urlFor(n);
@@ -137,7 +168,7 @@ function showMode(next){
     if(hidden){releaseCamera(n);el.hidden=true}else{const wasHidden=el.hidden;el.hidden=false;applyZoom(n);if(wasHidden||!cam[n].loaded)connect(n)}
   }
 }
-function reconnectVisible(){for(const n of [1,2])if(visible(n))connect(n)}
+function reconnectVisible(){connectionRequested=true;for(const n of [1,2])if(visible(n))connect(n)}
 for(const n of [1,2]){
   $('zoom'+n).addEventListener('input',e=>{cam[n].zoom=Number(e.target.value);applyZoom(n)});
   const layer=$('viewport'+n).querySelector('.drag-layer');
@@ -148,14 +179,14 @@ for(const n of [1,2]){
   layer.addEventListener('wheel',e=>{e.preventDefault();cam[n].zoom=Math.max(100,Math.min(300,cam[n].zoom+(e.deltaY<0?10:-10)));applyZoom(n)},{passive:false});
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>showMode(b.dataset.mode)));
-document.querySelectorAll('[data-reconnect]').forEach(b=>b.addEventListener('click',()=>connect(Number(b.dataset.reconnect))));
+document.querySelectorAll('[data-reconnect]').forEach(b=>b.addEventListener('click',()=>{connectionRequested=true;connect(Number(b.dataset.reconnect))}));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>window.open(urlFor(Number(b.dataset.open)),'_blank','noopener,noreferrer')));
 document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',async()=>{const n=Number(b.dataset.full);if(blocked()){window.open(urlFor(n),'_blank','noopener,noreferrer');return}try{await $('viewport'+n).requestFullscreen();applyZoom(n)}catch{window.open(urlFor(n),'_blank','noopener,noreferrer')}}));
 document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>reset(Number(b.dataset.reset))));
 window.addEventListener('resize',()=>[1,2].forEach(applyZoom));
 $('reloadBoth').addEventListener('click',reconnectVisible);
 $('useLocal').addEventListener('click',()=>{$('bridge').value=bridgeDefault});
-$('useOld').addEventListener('click',()=>{$('bridge').value=oldLAN});
+$('useOld').addEventListener('click',()=>{$('bridge').value=currentLAN});
 $('settingsForm').addEventListener('submit',e=>{
   e.preventDefault();
   try{
@@ -171,7 +202,7 @@ async function checkBridge(initial){
   const el=$('bridgeState');el.className='muted';
   const base=new URL(config.base);
   if(!isLoopback||!['localhost','127.0.0.1'].includes(base.hostname)||base.port!=='1984'||base.protocol!=='http:'){
-    el.textContent='Bridge: '+base.host+' · open go2rtc to verify streams';return;
+    el.textContent='Bridge: '+base.host+' · '+(requiresLocalConnect()?'click Connect cameras; the browser may ask permission':'open go2rtc to verify streams');return;
   }
   el.textContent='Checking local go2rtc…';
   try{
