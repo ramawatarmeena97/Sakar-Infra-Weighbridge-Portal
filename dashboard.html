@@ -1,725 +1,251 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Sakar Infra Weighbridge Portal - Dashboard</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakar Infra Weighbridge Portal — Dashboard</title>
 <style>
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Segoe UI;
-}
-
-body {
-    min-height:100vh;
-    background:linear-gradient(135deg,#007bff,#00ffa6);
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    padding:30px;
-    color:#222;
-}
-
-.wrapper {
-    max-width:1100px;
-    width:100%;
-}
-
-.header {
-    text-align:center;
-    margin-bottom:20px;
-    color:white;
-    position:relative;
-}
-
-.logout-btn {
-    position:absolute;
-    top:0;
-    right:0;
-    padding:8px 15px;
-    background:#e74c3c;
-    color:white;
-    border:none;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:14px;
-}
-
-.card {
-    background:rgba(255,255,255,0.15);
-    backdrop-filter:blur(10px);
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.25);
-    margin-bottom:25px;
-}
-
-button {
-    padding:12px 22px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:15px;
-    margin:5px;
-    transition:0.2s;
-}
-
-button:hover {
-    opacity:0.85;
-    transform:translateY(-2px);
-}
-
-.blue {background:#007bff;color:white;}
-.red {background:#ff3b3b;color:white;}
-.green {background:#00c853;color:white;}
-.gray {background:#444;color:white;}
-.purple {background:#7138d8;color:white;}
-
-.slip-panel {
-    text-align:center;
-}
-
-.slip-panel button {
-    min-width:240px;
-    padding:16px 25px;
-    font-size:17px;
-    font-weight:bold;
-}
-
-/* AUDIO AND CAMERA SIDE-BY-SIDE ON DESKTOP */
-
-.top-dashboard-grid {
-    display:grid;
-    grid-template-columns:minmax(280px, 0.85fr) minmax(0, 1.5fr);
-    gap:18px;
-    align-items:start;
-}
-
-.top-dashboard-grid > .card {
-    min-width:0;
-    margin-bottom:25px;
-}
-
-.audio-panel {
-    height:fit-content;
-}
-
-@media(max-width:850px) {
-    .top-dashboard-grid {
-        grid-template-columns:1fr;
-        gap:0;
-    }
-}
-
-/* CAMERA PANEL */
-
-.camera-panel {
-    text-align:center;
-}
-
-.camera-buttons {
-    margin:20px 0;
-}
-
-.camera-buttons button {
-    min-width:180px;
-    font-weight:bold;
-}
-
-.camera-buttons button.active {
-    background:#00c853;
-    color:white;
-    border:3px solid white;
-}
-
-.camera-buttons {
-    margin:14px 0;
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:8px;
-}
-
-.camera-buttons button {
-    min-width:130px;
-    font-weight:bold;
-}
-
-.camera-buttons button.active {
-    background:#00c853;
-    color:white;
-    border:2px solid white;
-}
-
-.camera-frame {
-    width:100%;
-    height:360px;
-    border:3px solid white;
-    border-radius:12px;
-    background:#111;
-    overflow:hidden;
-    position:relative;
-    cursor:grab;
-    touch-action:none;
-}
-
-.camera-frame iframe {
-    display:block;
-    width:100%;
-    height:100%;
-    border:none;
-    transform:translate(var(--camera-pan-x, 0px), var(--camera-pan-y, 0px)) scale(var(--camera-zoom, 1));
-    transform-origin:center center;
-    pointer-events:none;
-}
-
-.camera-drag-layer {
-    position:absolute;
-    inset:0;
-    z-index:2;
-    cursor:grab;
-    touch-action:none;
-    background:transparent;
-}
-
-.camera-drag-layer.dragging {
-    cursor:grabbing;
-}
-.camera-zoom-controls {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:8px;
-    margin:12px auto;
-    color:white;
-}
-.camera-zoom-controls button {
-    padding:7px 13px;
-    margin:0;
-}
-.camera-zoom-controls input[type="range"] {
-    width:150px;
-    cursor:pointer;
-    accent-color:#00ff80;
-}
-.camera-zoom-value {
-    min-width:48px;
-    font-weight:bold;
-    font-size:13px;
-}
-
-.camera-status {
-    color:white;
-    margin:12px 0;
-    font-weight:bold;
-}
-
-@media(max-width:700px) {
-    .camera-frame {
-        height:300px;
-    }
-}
-
-/* VOLUME CONTROL */
-
-.volume-panel {
-    margin-top:22px;
-    padding:18px;
-    background:rgba(0,0,0,0.15);
-    border-radius:12px;
-    color:white;
-}
-
-.volume-heading {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    margin-bottom:15px;
-    font-size:18px;
-    font-weight:bold;
-}
-
-.volume-slider {
-    width:100%;
-    max-width:500px;
-    cursor:pointer;
-    accent-color:#00ff80;
-}
-
-.volume-value {
-    font-size:20px;
-    font-weight:bold;
-    margin-top:10px;
-}
-
-.footer {
-    text-align:center;
-    color:white;
-    margin-top:15px;
-}
-
-@media(max-width:600px) {
-    body {
-        padding:12px;
-    }
-
-    .header h1 {
-        font-size:22px;
-        padding-top:40px;
-    }
-
-    button {
-        width:100%;
-        margin:6px 0;
-    }
-
-    .logout-btn {
-        width:auto;
-    }
-
-    .camera-frame {
-        height:300px;
-    }
-
-    .camera-buttons button {
-        width:100%;
-    }
-}
+:root{color-scheme:dark;--bg:#0c1521;--panel:#172536;--border:#31445a;--text:#e9f1f8;--muted:#a2b6c8;--blue:#2563eb;--green:#12815c;--danger:#aa3d47}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}button,input{font:inherit}button,a.action{border:1px solid transparent;border-radius:8px;padding:10px 14px;cursor:pointer;background:#293d53;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:600}button:hover,a.action:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #70afff;outline-offset:2px}button[aria-pressed=true]{background:var(--blue);border-color:#93c5fd}.blue{background:var(--blue)}.green{background:var(--green)}.red{background:var(--danger)}.purple{background:#7655a9}.muted{color:var(--muted);font-size:13px;line-height:1.5}header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0 22px}.identity{display:flex;gap:12px;align-items:center}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#213b56;color:#80c2ff;font-weight:800}h1{font-size:22px;line-height:1.2;margin:0 0 4px}h2{font-size:18px;margin:0}h3{font-size:15px;margin:0}.wrapper{max-width:1520px;margin:auto;padding:0 24px 20px}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}.audio-actions{display:grid;gap:9px}.audio-actions button{justify-content:flex-start;text-align:left;min-height:44px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}.volume{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}.volume label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}.volume input{width:100%;accent-color:#6db7ff}.status{margin:12px 0 0;min-height:20px;color:var(--muted);line-height:1.45;font-size:13px}.modes{display:flex;flex-wrap:wrap;gap:6px}.modes button{font-size:13px;padding:8px 12px}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.video-grid.single{grid-template-columns:1fr}.camera{min-width:0;border:1px solid var(--border);border-radius:10px;background:#101c29;overflow:hidden}.camera[hidden]{display:none}.camera-head{padding:11px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}.cam-label{color:#a7c9ec;font-size:12px;word-break:break-word;white-space:pre-wrap}.viewport{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#070c13}.viewport iframe{width:100%;height:100%;display:block;border:0;transform:translate(var(--x,0px),var(--y,0px)) scale(var(--zoom,1));transform-origin:center;}.viewport .drag-layer{position:absolute;inset:0;cursor:grab;touch-action:none;display:none}.viewport.zoomed .drag-layer{display:block}.drag-layer:active{cursor:grabbing}.cover{position:absolute;inset:0;background:#0a1420;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;color:var(--muted);line-height:1.5;font-size:13px}.cover[hidden]{display:none}.camera-controls{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px}.camera-controls button{font-size:12px;padding:8px 10px}.zoom-control{display:flex;gap:7px;align-items:center;flex:1;min-width:155px}.zoom-control input{width:100%;min-width:50px;accent-color:#70afff}.camera-state{margin:0 12px 10px;min-height:20px;font-size:12px;color:var(--muted)}.notice{padding:12px;border-radius:8px;background:#263247;border:1px solid #526783;font-size:13px;line-height:1.5;margin:12px 0}.notice[hidden]{display:none}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools button,.tools a{font-size:13px}.settings{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}.settings summary{cursor:pointer;font-weight:600}.settings-form{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:12px 0}.settings label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}.settings input:not([type=range]){min-width:0;width:100%;padding:10px;background:#0c1724;border:1px solid var(--border);color:var(--text);border-radius:7px}.settings .form-actions{display:flex;gap:8px;flex-wrap:wrap}.below{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.nav-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.nav-actions a{flex:1;min-width:135px}.footer{color:#8196a9;font-size:12px;margin-top:18px;text-align:center}.online{color:#7ee6b6}.warn{color:#facc80}
+@media(max-width:1050px){.layout{grid-template-columns:240px minmax(0,1fr)}.video-grid{grid-template-columns:1fr}.settings-form{grid-template-columns:1fr 1fr}.settings-form label:first-child{grid-column:1/-1}}
+@media(max-width:740px){.wrapper{padding:0 12px 16px}.layout,.below{grid-template-columns:1fr}.camera-panel{grid-row:1}.settings-form{grid-template-columns:1fr}.settings-form label:first-child{grid-column:auto}h1{font-size:17px}.card{padding:14px}.brand-mark{width:36px;height:36px}.identity{gap:9px}.audio-actions{grid-template-columns:1fr 1fr}.audio-actions button:last-child{grid-column:1/-1}.camera-head{align-items:flex-start}}
 </style>
 </head>
-
 <body>
-
 <div class="wrapper">
-
-<div class="header">
-    <h1>🚚 Sakar Infra Weighbridge Portal 🚧</h1>
-    <p>Dashboard</p>
-
-    <button class="logout-btn" onclick="logout()">
-        Logout
-    </button>
+<header><div class="identity"><div class="brand-mark">SI</div><div><h1>Sakar Infra Weighbridge Portal</h1><div class="muted">Camera Monitoring &amp; Weighbridge Operations</div></div></div><button id="logout" type="button">Logout</button></header>
+<div class="layout">
+<section class="card audio-panel" aria-labelledby="audioTitle">
+<div class="card-head"><h2 id="audioTitle">Audio Control Panel</h2></div>
+<div class="audio-actions">
+<button class="green" data-audio="vajan_sahi">1 · Vajan Sahi Hai</button>
+<button class="red" data-audio="galat">2 · Vajan Galat Hai</button>
+<button class="blue" data-audio="site_band">3 · Site Nahi Chal Rahi – Gaadi Piche Karein</button>
+<button data-audio="gadi_aage">Gaadi Aage Lao</button>
+<button data-audio="gadi_piche">Gaadi Piche Lao</button>
 </div>
+<div class="two"><button id="pauseAudio" type="button">⏸ Pause</button><button class="red" id="stopAudio" type="button">0 · Stop</button></div>
+<div class="volume"><label for="volume">Volume <strong id="volumeValue">100%</strong></label><input id="volume" type="range" min="0" max="100" value="100"><p class="status" id="audioState" role="status">Ready</p></div>
+<p class="muted">Keyboard: 1 = Sahi · 2 = Galat · 3 = Site Band · 0 = Stop</p>
+</section>
 
-<!-- AUDIO + CAMERA DESKTOP LAYOUT -->
-
-<div class="top-dashboard-grid">
-
-<!-- AUDIO CONTROL PANEL -->
-
-<div class="card audio-panel">
-
-    <h2>🔊 Audio Control Panel</h2>
-    <br>
-
-    <button class="green" onclick="playAudio('vajan_sahi')">
-        Vajan Sahi Hai
-    </button>
-
-    <button class="red" onclick="playAudio('galat')">
-        Vajan Galat Hai
-    </button>
-
-    <button class="blue" onclick="playAudio('site_band')">
-        Site Nahi Chal Rahi – Gaadi Piche Karein
-    </button>
-
-    <br>
-
-    <button class="gray" onclick="pauseAudio()">⏸ Pause</button>
-    <button class="red" onclick="stopAudio()">⛔ Stop</button>
-
-    <button class="green" onclick="playAudio('gadi_aage')">
-        🚛 Gaadi Aage Lao
-    </button>
-
-    <button class="blue" onclick="playAudio('gadi_piche')">
-        🚛 Gaadi Piche Lao
-    </button>
-
-    <!-- VOLUME CONTROL -->
-
-    <div class="volume-panel">
-
-        <div class="volume-heading">
-            🔊 VOLUME ADJUSTMENT
-        </div>
-
-        <div>
-            <span>🔉 कम आवाज़</span>
-            &nbsp;&nbsp;
-            <span>🔊 ज्यादा आवाज़</span>
-        </div>
-
-        <br>
-
-        <input
-            type="range"
-            id="volumeSlider"
-            class="volume-slider"
-            min="0"
-            max="100"
-            value="100"
-            oninput="changeVolume(this.value)">
-
-        <div class="volume-value">
-            Volume: <span id="volumeValue">100%</span>
-        </div>
-
-    </div>
-
-    <br><br>
-
-    <p>
-        <b>Keyboard Shortcuts:</b>
-        1 = Sahi • 2 = Galat • 3 = Site Band • 0 = Stop
-    </p>
-
+<section class="card camera-panel" aria-labelledby="cameraTitle">
+<div class="card-head"><div><h2 id="cameraTitle">Live Camera Monitoring</h2><div class="muted" id="bridgeState" role="status">Checking setup…</div></div><div class="modes" aria-label="Camera view"><button data-mode="both" aria-pressed="true">Both cameras</button><button data-mode="1" aria-pressed="false">Camera 1</button><button data-mode="2" aria-pressed="false">Camera 2</button></div></div>
+<div class="notice" id="browserNotice" hidden></div>
+<div class="video-grid" id="cameraGrid">
+<article class="camera" id="camera1">
+<div class="camera-head"><h3>Camera 1</h3><span class="cam-label" id="label1"></span></div>
+<div class="viewport" id="viewport1"><iframe title="Camera 1 live player" id="frame1" src="about:blank" allow="autoplay; fullscreen; local-network; loopback-network" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="drag-layer" title="Drag to position the zoomed picture"></div><div class="cover" id="cover1" hidden></div></div>
+<div class="camera-controls"><button data-reconnect="1">Reconnect</button><button data-open="1">Open ↗</button><button data-full="1">Full screen</button><div class="zoom-control"><label for="zoom1">Zoom</label><input id="zoom1" type="range" min="100" max="300" step="5" value="100"><span id="zoomValue1">100%</span></div><button data-reset="1">Reset</button></div>
+<p class="camera-state" id="state1">Ready</p>
+</article>
+<article class="camera" id="camera2">
+<div class="camera-head"><h3>Camera 2</h3><span class="cam-label" id="label2"></span></div>
+<div class="viewport" id="viewport2"><iframe title="Camera 2 live player" id="frame2" src="about:blank" allow="autoplay; fullscreen; local-network; loopback-network" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="drag-layer" title="Drag to position the zoomed picture"></div><div class="cover" id="cover2" hidden></div></div>
+<div class="camera-controls"><button data-reconnect="2">Reconnect</button><button data-open="2">Open ↗</button><button data-full="2">Full screen</button><div class="zoom-control"><label for="zoom2">Zoom</label><input id="zoom2" type="range" min="100" max="300" step="5" value="100"><span id="zoomValue2">100%</span></div><button data-reset="2">Reset</button></div>
+<p class="camera-state" id="state2">Ready</p>
+</article>
 </div>
-
-<!-- TWO CAMERA PANEL -->
-
-<div class="card camera-panel">
-
-    <h2>📹 LIVE CAMERA MONITORING</h2>
-
-    <p style="margin:15px 0;">
-        Select Camera to Watch Live
-    </p>
-
-    <div class="camera-buttons">
-        <button id="cam1Btn" class="green active"
-                onclick="selectCamera('Ramawatar')">
-            📹 CAMERA 1
-        </button>
-
-        <button id="cam2Btn" class="gray"
-                onclick="selectCamera('KASHYAP')">
-            📹 CAMERA 2
-        </button>
-    </div>
-
-    <div class="camera-frame" id="cameraViewport">
-        <iframe
-            id="cameraFrame"
-            title="Sakar Infra Live Camera"
-            allow="autoplay; fullscreen"
-            allowfullscreen>
-        </iframe>
-        <div
-            id="cameraDragLayer"
-            class="camera-drag-layer"
-            title="Zoom ke baad tasveer ko mouse se kheenchkar manpasand jagah par le jayein">
-        </div>
-    </div>
-
-    <div class="camera-zoom-controls">
-        <button class="gray" type="button" onclick="adjustCameraZoom(-10)">−</button>
-        <span>🔍 Zoom</span>
-        <input
-            type="range"
-            id="cameraZoomSlider"
-            min="100"
-            max="300"
-            step="5"
-            value="100"
-            oninput="setCameraZoom(this.value)">
-        <button class="gray" type="button" onclick="adjustCameraZoom(10)">+</button>
-        <span class="camera-zoom-value" id="cameraZoomValue">100%</span>
-        <button class="blue" type="button" onclick="resetCameraZoom()">Reset</button>
-    </div>
-
-    <p class="camera-status" id="cameraStatus">
-        📡 CAMERA 1 SELECTED - RAMAWATAR
-    </p>
-
-    <button class="green" onclick="reloadCamera()">
-        🔄 RECONNECT CAMERA
-    </button>
-
-    <button class="blue" onclick="openCamera()">
-        🔍 OPEN CAMERA FULL SCREEN
-    </button>
-
+<div class="tools"><button class="green" id="reloadBoth">Connect / reconnect cameras</button><a class="action" id="openBridge" href="#" target="_blank" rel="noopener noreferrer">Open go2rtc ↗</a><button id="checkBridge">Check bridge</button></div>
+<details class="settings" id="settings">
+<summary>Camera connection settings</summary>
+<form id="settingsForm">
+<div class="settings-form">
+<label>go2rtc address<input id="bridge" type="url" required autocomplete="off" placeholder="http://127.0.0.1:1984"></label>
+<label>Camera 1 stream name<input id="name1" required maxlength="120" autocomplete="off" list="knownStreams"></label>
+<label>Camera 2 stream name<input id="name2" required maxlength="120" autocomplete="off" list="knownStreams"></label>
+<datalist id="knownStreams"></datalist>
 </div>
-
-</div><!-- end top-dashboard-grid -->
-
-<!-- WEIGHT SLIP PANEL -->
-
-<div class="card slip-panel">
-
-    <h2>📄 Weight Slip Management</h2>
-
-    <p style="margin:15px 0;">
-        Select the page you want to open
-    </p>
-
-    <button class="blue"
-        onclick="window.location.href='weight-slip.html'">
-        ⚖ WEIGHT SLIP
-    </button>
-
-    <button class="green"
-        onclick="window.location.href='second-slip.html'">
-        📋 SECOND SLIP
-    </button>
-
+<div class="form-actions"><button class="blue" type="submit">Save &amp; reconnect</button><button type="button" id="useLocal">Use this PC</button><button type="button" id="useOld">Use LAN · 192.168.0.204</button></div>
+<p class="muted">Enter the exact stream names from the go2rtc WebUI. On this PC use 127.0.0.1:1984; on another PC on this Wi-Fi use the current LAN IP. Your confirmed Camera 2 stream name is KASHYAP followed by exactly one space. This is intentional; do not delete it. Do not put camera passwords or RTSP URLs here.</p><p id="settingsState" class="status" role="status"></p>
+</form>
+</details>
+</section>
 </div>
-
-<!-- E-RAWANNA PANEL -->
-
-<div class="card slip-panel">
-
-    <h2>🚛 RajMines E-Rawanna Management</h2>
-
-    <p style="margin:15px 0;">
-        Check Last E-Rawanna By Vehicle Number
-    </p>
-
-    <button class="purple"
-        onclick="window.location.href='last-erawanna.html'">
-        🔍 LAST E-RAWANNA CHECK
-    </button>
-
+<div class="below">
+<section class="card"><h2>Weight Slip Management</h2><div class="nav-actions"><a class="action blue" href="weight-slip.html">Weight slip</a><a class="action green" href="second-slip.html">Second slip</a></div></section>
+<section class="card"><h2>RajMines E-Rawanna Management</h2><div class="nav-actions"><a class="action purple" href="last-erawanna.html">Last E-Rawanna check</a></div></section>
 </div>
-
-<div class="footer">
-    © 2026 Sakar Infra | All Rights Reserved
+<div class="footer">© 2026 Sakar Infra</div>
 </div>
-
-</div>
-
-<!-- AUDIO FILES -->
-
-<audio id="vajan_sahi" src="vajan_sahi_age.mp3.mpeg"></audio>
-<audio id="galat" src="galat.mp3.mp3"></audio>
-<audio id="site_band" src="site_nahi_chal_rhi.mp3"></audio>
-<audio id="gadi_aage" src="forward.wav"></audio>
-<audio id="gadi_piche" src="backward.wav"></audio>
-
+<audio id="vajan_sahi" preload="none" src="vajan_sahi_age.mp3.mpeg"></audio>
+<audio id="galat" preload="none" src="galat.mp3.mp3"></audio>
+<audio id="site_band" preload="none" src="site_nahi_chal_rhi.mp3"></audio>
+<audio id="gadi_aage" preload="none" src="forward.wav"></audio>
+<audio id="gadi_piche" preload="none" src="backward.wav"></audio>
 <script>
-
-/* LOGIN SYSTEM */
-
-if(!localStorage.getItem("loggedIn")) {
-    window.location.href="index.html";
+'use strict';
+const $ = id=>document.getElementById(id);
+const isLoopback = ['127.0.0.1','localhost'].includes(location.hostname);
+const bridgeDefault = 'http://127.0.0.1:1984';
+const oldLAN = 'http://192.168.0.217:1984';
+const currentLAN = 'http://192.168.0.204:1984';
+const defaultConfig = {revision:2,base:bridgeDefault,names:['Ramawatar','KASHYAP ']};
+const key = 'sakar.camera.settings.v3';
+function readSaved(k){try{return localStorage.getItem(k)}catch{return null}}
+function writeSaved(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+function validBase(input){
+  const u = new URL(input.trim());
+  if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('Enter only the HTTP(S) go2rtc address and port, without username, password or path.');
+  return u.origin;
 }
-
-function logout() {
-    localStorage.removeItem("loggedIn");
-    window.location.href="index.html";
+function validName(s){return typeof s==='string'&&s.trim().length>0&&s.length<=120&&!/[\x00-\x1f\x7f]/.test(s)}
+let config={...defaultConfig,names:[...defaultConfig.names]};
+let hasCustom=false;
+try{
+  const raw=JSON.parse(readSaved(key)||'null');
+  if(raw&&Array.isArray(raw.names)&&raw.names.length===2&&raw.names.every(validName)){
+    const base=validBase(raw.base);
+    // The old DHCP IP is obsolete. Migrate the known previous value only.
+    const names=raw.names.slice();
+    // One-time repair of the old default: the confirmed stream key has one trailing space.
+    if(raw.revision!==2&&names[1]==='KASHYAP')names[1]='KASHYAP ';
+    config={revision:2,base:base===oldLAN?bridgeDefault:base,names};
+    hasCustom=true;
+    if(base===oldLAN||raw.revision!==2)writeSaved(key,JSON.stringify(config));
+  }
+}catch{}
+if(readSaved('loggedIn')!=='true')location.replace('index.html');
+$('logout').addEventListener('click',()=>{try{localStorage.removeItem('loggedIn')}catch{}location.href='index.html'});
+let mode='both';
+let connectionRequested=location.protocol!=='https:';
+const cam={1:{zoom:100,x:0,y:0,loaded:false,timer:null,request:0},2:{zoom:100,x:0,y:0,loaded:false,timer:null,request:0}};
+function urlFor(n){const u=new URL('/stream.html',config.base);u.searchParams.set('src',config.names[n-1]);return u.href}
+function localAddress(host){
+  if(host==='localhost'||host==='[::1]'||host.endsWith('.local'))return true;
+  const m=host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if(!m)return false;
+  const a=Number(m[1]),b=Number(m[2]);
+  return a===127||a===10||(a===192&&b===168)||(a===172&&b>=16&&b<=31)||(a===169&&b===254);
 }
-
-/* CAMERA SETTINGS - ONE CAMERA AT A TIME */
-
-const CAMERA_URLS = {
-    Ramawatar: "http://192.168.0.217:1984/stream.html?src=Ramawatar",
-    KASHYAP: "http://192.168.0.217:1984/stream.html?src=KASHYAP%20"
-};
-
-let selectedCamera = "Ramawatar";
-
-function selectCamera(cameraName) {
-    if (!CAMERA_URLS[cameraName]) return;
-
-    selectedCamera = cameraName;
-
-    const frame = document.getElementById("cameraFrame");
-    frame.src = "about:blank";
-
-    setTimeout(function() {
-        frame.src = CAMERA_URLS[cameraName];
-    }, 150);
-
-    document.getElementById("cam1Btn").className =
-        cameraName === "Ramawatar" ? "green active" : "gray";
-
-    document.getElementById("cam2Btn").className =
-        cameraName === "KASHYAP" ? "green active" : "gray";
-
-    document.getElementById("cameraStatus").innerText =
-        cameraName === "Ramawatar"
-        ? "📡 CAMERA 1 SELECTED - RAMAWATAR"
-        : "📡 CAMERA 2 SELECTED - KASHYAP";
+function requiresLocalConnect(){
+  return location.protocol==='https:'&&localAddress(new URL(config.base).hostname);
 }
-
-function reloadCamera() {
-    selectCamera(selectedCamera);
+function blocked(){
+  const base=new URL(config.base);
+  // Do not embed ordinary insecure public HTTP origins in a secure page.
+  // Loopback and local-network requests are left to the browser's own permissions.
+  return location.protocol==='https:'&&base.protocol==='http:'&&!localAddress(base.hostname);
 }
-
-function openCamera() {
-    window.open(CAMERA_URLS[selectedCamera], "_blank");
+function visible(n){return mode==='both'||mode===String(n)}
+function state(n,s){$('state'+n).textContent=s}
+function populateSettings(){$('bridge').value=config.base;$('name1').value=config.names[0];$('name2').value=config.names[1]}
+function refreshLabels(){
+  for(const n of [1,2]){const name=config.names[n-1];$('label'+n).textContent=name===name.trimEnd()?name:name.trimEnd()+' (trailing space)';}
+  $('openBridge').href=config.base+'/';
+  $('browserNotice').hidden=!(blocked()||requiresLocalConnect());
+  if(blocked())$('browserNotice').textContent='This HTTPS dashboard cannot embed an ordinary insecure HTTP service. Use a trusted HTTPS bridge or the local portal.';
+  else if(requiresLocalConnect())$('browserNotice').textContent='Click Connect / reconnect cameras. Chrome may ask for local-network or loopback permission. Allow only for your own Sakar Infra portal. This PC uses 127.0.0.1, so its changing Wi-Fi IP does not matter. If your browser blocks the player, use Open or START_PORTAL.cmd.';
 }
-
-/* SELECTED CAMERA ZOOM + DRAG TO POSITION */
-let cameraZoom = 100;
-let cameraPanX = 0;
-let cameraPanY = 0;
-let cameraDragActive = false;
-let cameraDragStartX = 0;
-let cameraDragStartY = 0;
-let cameraPanStartX = 0;
-let cameraPanStartY = 0;
-
-function applyCameraView() {
-    const frame = document.getElementById("cameraFrame");
-    frame.style.setProperty("--camera-zoom", cameraZoom / 100);
-    frame.style.setProperty("--camera-pan-x", cameraPanX + "px");
-    frame.style.setProperty("--camera-pan-y", cameraPanY + "px");
+function applyZoom(n){
+  const c=cam[n],v=$('viewport'+n),scale=c.zoom/100;
+  const maxX=v.clientWidth*(scale-1)/2,maxY=v.clientHeight*(scale-1)/2;
+  c.x=Math.max(-maxX,Math.min(maxX,c.x));c.y=Math.max(-maxY,Math.min(maxY,c.y));
+  v.style.setProperty('--zoom',scale);v.style.setProperty('--x',c.x+'px');v.style.setProperty('--y',c.y+'px');
+  v.classList.toggle('zoomed',c.zoom>100);$('zoom'+n).value=c.zoom;$('zoomValue'+n).textContent=c.zoom+'%';
 }
-
-function setCameraZoom(value) {
-    cameraZoom = Math.max(100, Math.min(300, Number(value)));
-    document.getElementById("cameraZoomSlider").value = cameraZoom;
-    document.getElementById("cameraZoomValue").innerText = cameraZoom + "%";
-    applyCameraView();
+function reset(n){Object.assign(cam[n],{zoom:100,x:0,y:0});applyZoom(n)}
+function releaseCamera(n){
+  const c=cam[n];c.request++;clearTimeout(c.timer);c.timer=null;c.loaded=false;
+  const f=$('frame'+n); f.onload=null; f.src='about:blank'; $('cover'+n).hidden=true;
 }
-
-function adjustCameraZoom(change) {
-    setCameraZoom(cameraZoom + change);
+function connect(n){
+  if(!visible(n))return;
+  releaseCamera(n);const c=cam[n];const f=$('frame'+n);const cover=$('cover'+n);
+  if(blocked()){cover.textContent='Use a trusted HTTPS bridge or the local portal for this HTTP address.';cover.hidden=false;state(n,'Insecure public HTTP address not embedded');return}
+  if(requiresLocalConnect()&&!connectionRequested){
+    cover.textContent='Click Connect / reconnect cameras below to start live viewing.';
+    cover.hidden=false;state(n,'Waiting for operator connection');return;
+  }
+  cover.hidden=true;state(n,'Opening player…');
+  const request=c.request;
+  f.src=urlFor(n);
+  f.onload=()=>{if(request!==c.request)return;clearTimeout(c.timer);c.loaded=true;state(n,'Player loaded — confirm that live video is visible.');};
+  c.timer=setTimeout(()=>{if(request===c.request&&!c.loaded)state(n,'Player taking longer than expected. Check go2rtc or reconnect.')},9000);
 }
-
-function resetCameraZoom() {
-    cameraZoom = 100;
-    cameraPanX = 0;
-    cameraPanY = 0;
-    setCameraZoom(100);
-    applyCameraView();
+function showMode(next){
+  mode=next;$('cameraGrid').classList.toggle('single',next!=='both');
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===next));
+  for(const n of [1,2]){
+    const el=$('camera'+n);const hidden=!visible(n);
+    if(hidden){releaseCamera(n);el.hidden=true}else{const wasHidden=el.hidden;el.hidden=false;applyZoom(n);if(wasHidden||!cam[n].loaded)connect(n)}
+  }
 }
-
-const cameraDragLayer = document.getElementById("cameraDragLayer");
-
-cameraDragLayer.addEventListener("pointerdown", function(event) {
-    cameraDragActive = true;
-    cameraDragStartX = event.clientX;
-    cameraDragStartY = event.clientY;
-    cameraPanStartX = cameraPanX;
-    cameraPanStartY = cameraPanY;
-    cameraDragLayer.classList.add("dragging");
-    cameraDragLayer.setPointerCapture(event.pointerId);
+function reconnectVisible(){connectionRequested=true;for(const n of [1,2])if(visible(n))connect(n)}
+for(const n of [1,2]){
+  $('zoom'+n).addEventListener('input',e=>{cam[n].zoom=Number(e.target.value);applyZoom(n)});
+  const layer=$('viewport'+n).querySelector('.drag-layer');
+  let drag=null;
+  layer.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,oldX:cam[n].x,oldY:cam[n].y};layer.setPointerCapture(e.pointerId)});
+  layer.addEventListener('pointermove',e=>{if(!drag)return;cam[n].x=drag.oldX+e.clientX-drag.x;cam[n].y=drag.oldY+e.clientY-drag.y;applyZoom(n)});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])layer.addEventListener(type,()=>drag=null);
+  layer.addEventListener('wheel',e=>{e.preventDefault();cam[n].zoom=Math.max(100,Math.min(300,cam[n].zoom+(e.deltaY<0?10:-10)));applyZoom(n)},{passive:false});
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>showMode(b.dataset.mode)));
+document.querySelectorAll('[data-reconnect]').forEach(b=>b.addEventListener('click',()=>{connectionRequested=true;connect(Number(b.dataset.reconnect))}));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>window.open(urlFor(Number(b.dataset.open)),'_blank','noopener,noreferrer')));
+document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',async()=>{const n=Number(b.dataset.full);if(blocked()){window.open(urlFor(n),'_blank','noopener,noreferrer');return}try{await $('viewport'+n).requestFullscreen();applyZoom(n)}catch{window.open(urlFor(n),'_blank','noopener,noreferrer')}}));
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>reset(Number(b.dataset.reset))));
+window.addEventListener('resize',()=>[1,2].forEach(applyZoom));
+$('reloadBoth').addEventListener('click',reconnectVisible);
+$('useLocal').addEventListener('click',()=>{$('bridge').value=bridgeDefault});
+$('useOld').addEventListener('click',()=>{$('bridge').value=currentLAN});
+$('settingsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  try{
+    const names=[$('name1').value,$('name2').value];
+    if(!names.every(validName))throw Error('Both exact stream names are required.');
+    if(names[0]===names[1])throw Error('Select two different stream names.');
+    config={revision:2,base:validBase($('bridge').value),names};hasCustom=true;
+    const saved=writeSaved(key,JSON.stringify(config));$('settingsState').textContent=saved?'Saved on this browser.':'Applied for this session; browser storage is unavailable.';
+    refreshLabels();reconnectVisible();checkBridge(false);
+  }catch(e){$('settingsState').textContent=e.message}
 });
-
-cameraDragLayer.addEventListener("pointermove", function(event) {
-    if (!cameraDragActive) return;
-    cameraPanX = cameraPanStartX + (event.clientX - cameraDragStartX);
-    cameraPanY = cameraPanStartY + (event.clientY - cameraDragStartY);
-    applyCameraView();
+async function checkBridge(initial){
+  const el=$('bridgeState');el.className='muted';
+  const base=new URL(config.base);
+  if(!isLoopback||!['localhost','127.0.0.1'].includes(base.hostname)||base.port!=='1984'||base.protocol!=='http:'){
+    el.textContent='Bridge: '+base.host+' · '+(requiresLocalConnect()?'click Connect cameras; the browser may ask permission':'open go2rtc to verify streams');return;
+  }
+  el.textContent='Checking local go2rtc…';
+  try{
+    const response=await fetch('/api/bridge-status',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if(!response.ok)throw Error('status not available');
+    const data=await response.json();
+    if(data.state!=='running'){el.textContent=data.message||'Local go2rtc unavailable';el.classList.add('warn');return}
+    const names=Array.isArray(data.names)?data.names.filter(validName):[];
+    $('knownStreams').replaceChildren(...names.map(n=>{const o=document.createElement('option');o.value=n;return o}));
+    if(initial&&!hasCustom){
+      config.names=config.names.map(n=>{if(names.includes(n))return n;const matches=names.filter(k=>k.trim().toLowerCase()===n.trim().toLowerCase());return matches.length===1?matches[0]:n});
+      populateSettings();refreshLabels();
+    }
+    const missing=config.names.filter(n=>!names.includes(n));
+    el.textContent=missing.length?'go2rtc running · stream missing: '+missing.map(n=>JSON.stringify(n)).join(', '):'go2rtc running · both stream names found';
+    el.classList.add(missing.length?'warn':'online');if(missing.length)$('settings').open=true;
+  }catch{el.textContent='Bridge status unavailable. Open go2rtc to verify; this does not confirm video.';el.classList.add('warn')}
+}
+$('checkBridge').addEventListener('click',()=>checkBridge(false));
+let currentAudio=null,currentVolume=1;
+function audioStatus(s){$('audioState').textContent=s}
+async function playAudio(id){
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0}
+  const audio=$(id);currentAudio=audio;audio.volume=currentVolume;
+  try{await audio.play();if(currentAudio===audio)audioStatus('Playing: '+document.querySelector('[data-audio="'+id+'"]').textContent)}
+  catch{if(currentAudio===audio)audioStatus('Playback failed. Check the audio file and Windows sound output.')}
+}
+function pauseAudio(){if(currentAudio){currentAudio.pause();audioStatus('Paused')}}
+function stopAudio(){if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null}audioStatus('Stopped')}
+for(const audio of document.querySelectorAll('audio'))audio.addEventListener('ended',()=>{if(currentAudio===audio){currentAudio=null;audioStatus('Ready')}});
+document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',()=>playAudio(b.dataset.audio)));
+$('pauseAudio').addEventListener('click',pauseAudio);$('stopAudio').addEventListener('click',stopAudio);
+$('volume').addEventListener('input',e=>{currentVolume=Number(e.target.value)/100;$('volumeValue').textContent=e.target.value+'%';document.querySelectorAll('audio').forEach(a=>a.volume=currentVolume)});
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select,button,[contenteditable]'))return;
+  const ids={'1':'vajan_sahi','2':'galat','3':'site_band'};
+  if(ids[e.key])playAudio(ids[e.key]);if(e.key==='0')stopAudio();
 });
-
-function stopCameraDrag() {
-    cameraDragActive = false;
-    cameraDragLayer.classList.remove("dragging");
-}
-
-cameraDragLayer.addEventListener("pointerup", stopCameraDrag);
-cameraDragLayer.addEventListener("pointercancel", stopCameraDrag);
-
-/* MOUSE WHEEL ZOOM - ZOOM TOWARD THE POINTER */
-cameraDragLayer.addEventListener("wheel", function(event) {
-    event.preventDefault();
-
-    const viewport = document.getElementById("cameraViewport");
-    const rect = viewport.getBoundingClientRect();
-
-    // Cursor position measured from the centre of the camera viewport.
-    const pointerX = event.clientX - (rect.left + rect.width / 2);
-    const pointerY = event.clientY - (rect.top + rect.height / 2);
-
-    const oldScale = cameraZoom / 100;
-    const step = event.deltaY < 0 ? 10 : -10;
-    const nextZoom = Math.max(100, Math.min(300, cameraZoom + step));
-    const newScale = nextZoom / 100;
-
-    if (newScale === oldScale) return;
-
-    // Keep the image point under the mouse cursor stationary while zooming.
-    cameraPanX = pointerX - (pointerX - cameraPanX) * (newScale / oldScale);
-    cameraPanY = pointerY - (pointerY - cameraPanY) * (newScale / oldScale);
-
-    cameraZoom = nextZoom;
-    document.getElementById("cameraZoomSlider").value = cameraZoom;
-    document.getElementById("cameraZoomValue").innerText = cameraZoom + "%";
-    applyCameraView();
-}, { passive: false });
-
-// START CAMERA 1 BY DEFAULT
-selectCamera("Ramawatar");
-setCameraZoom(100);
-
-/* AUDIO VOLUME SETTINGS */
-
-let currentAudio = null;
-let currentVolume = 1;
-
-function changeVolume(value) {
-
-    currentVolume = Number(value) / 100;
-
-    document.getElementById("volumeValue").innerText =
-        value + "%";
-
-    document.querySelectorAll("audio").forEach(audio => {
-        audio.volume = currentVolume;
-    });
-
-}
-
-/* AUDIO FUNCTIONS */
-
-function playAudio(id) {
-
-    if(currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-    }
-
-    currentAudio = document.getElementById(id);
-
-    currentAudio.volume = currentVolume;
-
-    currentAudio.play().catch(error => {
-        console.log("Audio playback error:", error);
-    });
-
-}
-
-function pauseAudio() {
-
-    if(currentAudio) {
-        currentAudio.pause();
-    }
-
-}
-
-function stopAudio() {
-
-    if(currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-    }
-
-}
-
-/* KEYBOARD SHORTCUTS */
-
-document.addEventListener("keydown",function(e) {
-
-    if(e.key === "1") playAudio("vajan_sahi");
-    if(e.key === "2") playAudio("galat");
-    if(e.key === "3") playAudio("site_band");
-    if(e.key === "0") stopAudio();
-
-});
-
+populateSettings();refreshLabels();
+checkBridge(true).finally(()=>showMode(mode));
 </script>
-
 </body>
 </html>
